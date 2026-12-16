@@ -68,19 +68,35 @@ def pct_chg(curr: float | None, prev: float | None) -> float | None:
     return round(((curr - prev) / prev) * 100.0, 2)
 
 
-def build_auto_note(date_str: str, spy: float | None, spy_chg: float | None, spx: float | None) -> str:
+def build_auto_note(
+    date_str: str,
+    spy: float | None,
+    spy_chg: float | None,
+    spx: float | None,
+    qqq: float | None = None,
+) -> str:
     notes = [f"06:00 BJT 自动采集 ({date_str} 收盘)"]
     if spy is not None:
         if spy < 670:
-            notes.append(f"SPY {spy:.2f} 已进入 A姐 660~670 缺口回补目标区")
+            notes.append(f"A姐: SPY {spy:.2f} 进入 660~670 缺口区")
         elif spy < 678:
-            notes.append(f"SPY {spy:.2f} 考验 A姐 678~673 小支撑带")
+            notes.append(f"A姐: SPY {spy:.2f} 考验 678~673 支撑")
         elif spy < 690:
-            notes.append(f"SPY {spy:.2f} 位于 A姐 690 防线下方")
+            notes.append(f"A姐: SPY {spy:.2f} 位于 690 下方")
         else:
-            notes.append(f"SPY {spy:.2f} 重返 690 上方，观察是否伴随放量阳线")
-    if spx is not None and spy_chg is not None:
-        notes.append(f"SPX {spx:,.2f} (SPY {spy_chg:+.2f}%)")
+            notes.append(f"A姐: SPY {spy:.2f} 重返 690 上方")
+    if spx is not None:
+        if spx < 6800:
+            notes.append(f"Rhino: SPX {spx:,.2f} 失守 6800 生死线")
+        else:
+            notes.append(f"Rhino: SPX {spx:,.2f} 守在 6800 上方")
+    if qqq is not None:
+        if qqq >= 640:
+            notes.append(f"猫姐: QQQ {qqq:.2f} 收复 640 撤对冲线")
+        else:
+            notes.append(f"猫姐: QQQ {qqq:.2f} 低于 640 维持轻对冲")
+    if spy_chg is not None:
+        notes.append(f"SPY {spy_chg:+.2f}%")
     return "；".join(notes)
 
 
@@ -129,7 +145,7 @@ def main() -> int:
         "qqqChg": qqq_chg,
         "dji": dji_c,
         "vix": vix_c,
-        "note": build_auto_note(latest_date, spy_c, spy_chg, spx_c),
+        "note": build_auto_note(latest_date, spy_c, spy_chg, spx_c, qqq_c),
     }
 
     # Format JS object row compactly matching existing index.html style
