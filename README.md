@@ -1,4 +1,4 @@
-# 星穹美股投研工作台 · Starlight US Desk
+# 璇玑点位观测台 · Xuanji US Market Desk
 
 在线访问地址：https://zhujiawei1233-ux.github.io/starlight-us-desk/
 

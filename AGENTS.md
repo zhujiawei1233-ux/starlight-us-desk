@@ -1,6 +1,6 @@
-# 星穹美股投研工作台同步说明
+# 璇玑点位观测台同步说明
 
-- 本仓库托管「星穹美股投研工作台」在线版：https://zhujiawei1233-ux.github.io/starlight-us-desk/
+- 本仓库托管「璇玑点位观测台」在线版：https://zhujiawei1233-ux.github.io/starlight-us-desk/
 - 主文件为仓库根目录下的 `index.html`（通过 GitHub Pages 从 `main` 分支自动发布）。
 - 严格规则：
   1. **点位体系隔离**：不同博主使用的基准标的（如 A姐使用 SPY/QQQ/个股技术位，其他博主可能使用 SPX/ES/IXIC/NDX）必须严格标注 `system` 与 `benchmark`，严禁跨频道混用点位。

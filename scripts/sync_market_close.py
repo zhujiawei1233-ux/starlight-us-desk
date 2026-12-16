@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Daily US Market Close Sync for Starlight US Market Desk (星穹美股研判台).
+Daily US Market Close Sync for Xuanji US Market Desk (璇玑点位观测台).
 Runs at 06:00 Beijing Time (22:00 UTC Mon–Fri) via GitHub Actions.
 Fetches official closing prices for SPX (^GSPC), SPY, IXIC (^IXIC), QQQ, DJI (^DJI), and VIX (^VIX),
 then updates INITIAL_DATA.marketHistory and INITIAL_DATA.meta inside index.html.
