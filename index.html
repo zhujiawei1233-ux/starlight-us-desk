@@ -1237,9 +1237,9 @@
                   <div class="card-sub" id="chartSubText">左侧为真实日K线与成交量（红跌放量、绿涨缩量），右侧为下周多路径分叉推演</div>
                 </div>
                 <div class="pill-group">
-                  <button class="pill-btn active" data-sym="SPY" onclick="setChartSymbol('SPY')">SPY (A姐体系)</button>
-                  <button class="pill-btn" data-sym="SPX" onclick="setChartSymbol('SPX')">SPX (Rhino体系)</button>
-                  <button class="pill-btn" data-sym="QQQ" onclick="setChartSymbol('QQQ')">QQQ (猫姐体系)</button>
+                  <button class="pill-btn active" data-sym="SPY" onclick="setChartSymbol('SPY')">SPY (A姐·中短)</button>
+                  <button class="pill-btn" data-sym="SPX" onclick="setChartSymbol('SPX')">SPX (Rhino·★高权重)</button>
+                  <button class="pill-btn" data-sym="QQQ" onclick="setChartSymbol('QQQ')">QQQ (猫姐·中短)</button>
                   <button class="pill-btn" data-sym="IXIC" onclick="setChartSymbol('IXIC')">IXIC 纳指综合</button>
                 </div>
               </div>
@@ -1656,33 +1656,39 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-16 10:55 BJT",
+        updatedAt: "2026-12-16 11:02 BJT",
         asOfDate: "2026-12-16",
         lastMarketDate: "2026-12-15",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
       },
       bloggers: [
         {
-          id: "alpha-jie",
-          name: "A姐（美股Alpha姐）",
-          shortName: "A姐",
-          channel: "Trade with Alpha · YouTube",
-          color: "#5bc0eb",
-          system: "SPY / QQQ / 个股技术位（独立点位体系）",
-          style: "量价结构 + 缺口回补 + 美联储流动性节奏",
-          status: "active",
-          note: "⚠️ 点位体系独立，严禁与猫姐、Rhino、CM、Jin 等频道点位混用。"
-        },
-        {
           id: "rhino",
           name: "犀牛哥（Rhino）",
           shortName: "Rhino",
           channel: "美股犀牛 · 每日大盘与期权结构",
           color: "#36c99b",
+          weightTier: "core",
+          weightBadge: "★ 核心高权重 · 最稳当",
+          roleTag: "大盘总阀门",
           system: "SPX 标普500 + 做市商 Gamma 结构（独立体系）",
           style: "三巫日期权名义敞口 + 做市商 Gamma（区别于 CTA）+ 季节性窗口",
           status: "active",
-          note: "⚠️ 以 SPX 指数与做市商 Gamma 水平为核心标尺，与 A姐 SPY / 猫姐 QQQ 体系严格分轨对照。"
+          note: "★ 研判台核心高权重定锚（最稳当）：以 SPX 指数与做市商 Gamma 为大盘总阀门，与中短期及长线频道严格分轨。"
+        },
+        {
+          id: "alpha-jie",
+          name: "A姐（美股Alpha姐）",
+          shortName: "A姐",
+          channel: "Trade with Alpha · YouTube",
+          color: "#5bc0eb",
+          weightTier: "standard",
+          weightBadge: "中短期选手",
+          roleTag: "中短期 · 技术防线",
+          system: "SPY / QQQ / 个股技术位（独立点位体系）",
+          style: "量价结构 + 缺口回补 + 美联储流动性节奏",
+          status: "active",
+          note: "⚠️ 适合中短期节奏把控（点位体系独立），严禁与猫姐、Rhino、Jin、Victor 混用。"
         },
         {
           id: "mao-jie",
@@ -1690,32 +1696,13 @@
           shortName: "猫姐",
           channel: "XTrader猫姐美股 · 会员复盘",
           color: "#e6b463",
+          weightTier: "standard",
+          weightBadge: "中短期选手",
+          roleTag: "中短期 · 对冲风控",
           system: "QQQ 640 / SPY 706.34 动能线 + 二腿回撤对冲体系（独立体系）",
           style: "二腿回撤定性 + 反指/VXX轻仓对冲三原则 + 常规交易时段定锚",
           status: "active",
-          note: "⚠️ 以 QQQ 640（动能与撤对冲线）及 SPY 706.34（强势区间）为独立双标尺，严禁与 A姐 SPY 690 或 Rhino SPX 6800 混用。"
-        },
-        {
-          id: "cm",
-          name: "CM",
-          shortName: "CM",
-          channel: "待接入素材",
-          color: "#4db8b8",
-          system: "独立体系（待投喂标注）",
-          style: "等待首份素材接入",
-          status: "standby",
-          note: "发给助手任意 CM 观点后自动点亮并进入横向对比。"
-        },
-        {
-          id: "jin",
-          name: "Jin（Shanghao Jin）",
-          shortName: "Jin",
-          channel: "Shanghao Jin · 前高盛/买方投资人",
-          color: "#ec6d76",
-          system: "纯宏观流动性 + 半导体/AI 产业链估值（无技术点位）",
-          style: "eSLR/GSIB 流动性周期 + 半导体估值方差 + CTA 仓位扭曲",
-          status: "active",
-          note: "⚠️ 纯宏观与产业链独白，无技术买卖点位；严禁与 A姐(SPY)/Rhino(SPX)/猫姐(QQQ) 技术点位混用。"
+          note: "⚠️ 适合中短期仓位与对冲管理（QQQ 640 / SPY 706.34 双标尺），严禁与其它频道混用。"
         },
         {
           id: "victor",
@@ -1723,10 +1710,41 @@
           shortName: "Victor",
           channel: "Victor美股投资 · Telegram/YouTube",
           color: "#78b7e8",
+          weightTier: "long",
+          weightBadge: "长线投资",
+          roleTag: "长线 · 9序列左侧",
           system: "通道结构9序列 + 双趋势仓位量化 + 五浪时间窗",
           style: "9序列周线/日线计数 + 历史大底概率统计 + 100%仓位定力",
           status: "active",
-          note: "⚠️ 以 9 序列计数与时间窗口为核心信号，无固定支撑阻力价格点位，与其它频道严格隔离。"
+          note: "⚠️ 定位为长线投资（100%满仓跨越波动），以 9 序列计数与时间窗口为核心，勿直接套用为短线重仓追涨杀跌。"
+        },
+        {
+          id: "jin",
+          name: "Jin（Shanghao Jin）",
+          shortName: "Jin",
+          channel: "Shanghao Jin · 前高盛/买方投资人",
+          color: "#ec6d76",
+          weightTier: "long",
+          weightBadge: "宏观 + 长线",
+          roleTag: "宏观 + 长线产业链",
+          system: "纯宏观流动性 + 半导体/AI 产业链估值（无技术点位）",
+          style: "eSLR/GSIB 流动性周期 + 半导体估值方差 + CTA 仓位扭曲",
+          status: "active",
+          note: "⚠️ 定位为宏观 + 长线（无技术买卖点位），聚焦流动性周期与产业链估值，严禁与短线技术点位混用。"
+        },
+        {
+          id: "cm",
+          name: "CM",
+          shortName: "CM",
+          channel: "待接入素材",
+          color: "#4db8b8",
+          weightTier: "standby",
+          weightBadge: "待接入",
+          roleTag: "待投喂标注",
+          system: "独立体系（待投喂标注）",
+          style: "等待首份素材接入",
+          status: "standby",
+          note: "发给助手任意 CM 观点后自动点亮并进入横向对比。"
         }
       ],
       /* Verified historical US market closes (Nov 20 – Dec 15, 2026) */
@@ -2898,19 +2916,19 @@
       mount.innerHTML = `
         <div>
           <div class="alert-banner-title">
-            <span>⚡ 三方防线联动预警 · ${latest.date} 美股收盘</span>
-            <span class="badge badge-bear">A姐 SPY 690 已失守</span>
-            <span class="badge badge-amber">Rhino SPX 6800 仅剩 ${spxTo6800}%</span>
-            <span class="badge badge-amber">猫姐 QQQ 640 (${qqqTo640}%) · 维持轻对冲</span>
+            <span>⚡ 主锚高权重预警 · ${latest.date} 美股收盘</span>
+            <span class="badge badge-bull">★ Rhino (最稳当·高权重) SPX 6800 缓冲 ${spxTo6800}%</span>
+            <span class="badge badge-bear">中短期 · A姐 SPY 690 已破</span>
+            <span class="badge badge-amber">中短期 · 猫姐 QQQ 640 (${qqqTo640}%) 挂轻对冲</span>
           </div>
           <div class="alert-banner-desc">
-            ${latest.date.slice(5)} 标普 500 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>，QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>A姐 (SPY体系)</strong> 690 已破，警惕回补 660~670 缺口；② <strong>Rhino (SPX+Gamma)</strong> 生死线看 12/18 三巫日结算 <strong>SPX 6800</strong>（非 6882）；③ <strong>猫姐 (QQQ 640 / SPY 706.34)</strong> 判二腿回撤未变，多仓拿住不减，4 成仓挂轻对冲至常规收盘重返 QQQ 640。
+            ${latest.date.slice(5)} 标普 500 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>，QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>核心定锚 Rhino（高权重）</strong>看 12/18 三巫日 <strong>SPX 6800</strong> 结算生死线；② <strong>中短期选手</strong>看 A姐(690已破防660~670) 与 猫姐(QQQ 640下轻对冲)；③ <strong>长线与宏观</strong>看 Victor(100%仓位赌周线低9大底) 与 Jin(流动性/3月逆转窗)。
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;">
-          <button class="btn btn-sm" onclick="setChartSymbol('SPX')">Rhino SPX图</button>
+          <button class="btn btn-primary btn-sm" onclick="setChartSymbol('SPX')">★ Rhino SPX主图</button>
           <button class="btn btn-sm" onclick="setChartSymbol('QQQ')">猫姐 QQQ图</button>
-          <button class="btn btn-primary btn-sm" onclick="switchView('compare')">三方对比矩阵</button>
+          <button class="btn btn-sm" onclick="switchView('compare')">五方权重对比</button>
         </div>
       `;
     }
@@ -3508,14 +3526,16 @@
             <ul class="bullet-list" style="margin-top:0;">
               <li><strong>立场光谱跨度拉满（-68 → +72）：</strong>A姐最偏空防御（<strong>-68</strong>，SPY 690 破位防 660~670）；Rhino 谨慎观望（<strong>-38</strong>，SPX 6800 定生死）；Jin 与猫姐温和偏多（<strong>+10 / +15</strong>）；Victor 最乐观（<strong>+68/+72</strong>，100% 满仓看周线低9大底）。</li>
               <li><strong>道指/VTI 与 NVDA 判读截然相反：</strong>A姐认为道指下跌中继、NVDA 破位风险大；Victor 判 VTI 道指「五浪下跌迎变盘」、NVDA「周线低10 + 日线底背离」、SOXX「横盘5日跌无可跌」。</li>
-              <li><strong>拐点时间表分歧：</strong>Victor 认为大底就在 <strong>12/16–17 本周</strong>；Rhino 看 <strong>12/18 三巫日重置</strong>；猫姐看 <strong>12 月底税损出清</strong>；A姐与 Jin 则认为大级别宏观反转要等到 <strong>2027 年 1–3 月</strong>。</li>
+              <li><strong>权重与周期分层指南（防短长线错配）：</strong>以最稳当的 <strong>Rhino（★ 核心高权重 · SPX 6800）</strong> 作为大盘总阀门；中短期交易严守 <strong>A姐（SPY 690）</strong> 与 <strong>猫姐（QQQ 640 轻对冲）</strong>；<strong>Victor（长线投资）</strong> 与 <strong>Jin（宏观 + 长线）</strong> 聚焦周线大底与 2027/2028 流动性周期，勿把长线满仓直接当成短线重仓追高信号。</li>
             </ul>
           </div>
         `;
       }
 
-      const list = getFilteredForecasts();
-      document.getElementById("compareFilterSummary").textContent = `当前筛选：${list.length} 条观点（${state.showExpired ? "含已过期" : "仅生效中"}）`;
+      // Sort forecasts by blogger priority order (Rhino core first, then A姐/猫姐, then Victor/Jin)
+      const orderMap = new Map(state.data.bloggers.map((b, i) => [b.id, i]));
+      const list = getFilteredForecasts().sort((a, b) => (orderMap.get(a.bloggerId) ?? 99) - (orderMap.get(b.bloggerId) ?? 99));
+      document.getElementById("compareFilterSummary").textContent = `当前筛选：${list.length} 条观点（${state.showExpired ? "含已过期" : "仅生效中"} · 按权重排序）`;
 
       const tbody = document.getElementById("compareTbody");
       if (!list.length) {
@@ -3524,11 +3544,16 @@
         tbody.innerHTML = list.map(fc => {
           const val = getValidityInfo(fc);
           const pctPos = Math.max(4, Math.min(96, ((fc.stanceScore + 100) / 200) * 100));
+          const bObj = state.data.bloggers.find(b => b.id === fc.bloggerId);
+          const wBadge = bObj && bObj.weightBadge
+            ? `<span class="badge ${bObj.weightTier === "core" ? "badge-bull" : bObj.weightTier === "long" ? "badge-teal" : "badge-slate"}" style="margin-top:4px;font-size:10px;">${bObj.weightBadge}</span>`
+            : "";
           return `
-            <tr>
+            <tr${bObj && bObj.weightTier === "core" ? ` style="background:rgba(54,201,155,0.045);"` : ""}>
               <td>
                 <div style="font-weight:700;color:var(--text);">${fc.bloggerName}</div>
                 <div style="font-size:11px;color:var(--cyan);margin-top:3px;">${fc.system}</div>
+                ${wBadge}
               </td>
               <td>
                 ${horizonBadge(fc.horizon)}
@@ -3562,8 +3587,11 @@
       cardsMount.innerHTML = list.map(fc => {
         const val = getValidityInfo(fc);
         const blogger = state.data.bloggers.find(b => b.id === fc.bloggerId) || { color: "#5bc0eb", shortName: fc.bloggerName.slice(0, 2) };
+        const wTag = blogger.weightBadge
+          ? `<span class="badge ${blogger.weightTier === "core" ? "badge-bull" : blogger.weightTier === "long" ? "badge-teal" : "badge-slate"}">${blogger.weightBadge}</span>`
+          : "";
         return `
-          <article class="forecast-card ${val.status === "expired" ? "is-expired" : ""}">
+          <article class="forecast-card ${val.status === "expired" ? "is-expired" : ""}"${blogger.weightTier === "core" ? ` style="border-color:var(--bull-border);"` : ""}>
             <div class="fc-top">
               <div style="display:flex;gap:12px;align-items:flex-start;">
                 <div class="blogger-avatar" style="background:${blogger.color}22;color:${blogger.color};border:1px solid ${blogger.color}55;">
@@ -3573,6 +3601,7 @@
                   <div style="font-size:15.5px;font-weight:700;color:var(--text);">${fc.title}</div>
                   <div class="fc-meta-row">
                     <span style="font-size:12px;color:var(--text-2);font-weight:600;">${fc.bloggerName}</span>
+                    ${wTag}
                     ${horizonBadge(fc.horizon)}
                     ${stanceBadge(fc.stanceScore, fc.stanceLabel)}
                     <span class="badge badge-cyan">${fc.system}</span>
@@ -3863,8 +3892,9 @@
     function renderRosterView() {
       document.getElementById("fullRosterGrid").innerHTML = state.data.bloggers.map(b => {
         const cnt = state.data.forecasts.filter(f => f.bloggerId === b.id || f.bloggerName === b.name).length;
+        const tierCls = b.weightTier === "core" ? "badge-bull" : b.weightTier === "long" ? "badge-teal" : "badge-slate";
         return `
-          <div class="roster-card ${b.status === "standby" ? "standby" : ""}">
+          <div class="roster-card ${b.status === "standby" ? "standby" : ""}"${b.weightTier === "core" ? ` style="border-color:var(--bull-border);"` : ""}>
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
               <div class="blogger-avatar" style="background:${b.color}22;color:${b.color};border:1px solid ${b.color}55;">${b.shortName}</div>
               <div>
@@ -3872,8 +3902,9 @@
                 <div style="font-size:11px;color:var(--text-3);">${b.channel}</div>
               </div>
             </div>
-            <div style="margin-bottom:8px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
               <span class="badge ${b.status === "active" ? "badge-bull" : "badge-slate"}">${b.status === "active" ? `已收录 ${cnt} 条观点` : "待接入素材"}</span>
+              ${b.weightBadge ? `<span class="badge ${tierCls}">${b.weightBadge}</span>` : ""}
             </div>
             <div style="font-size:12px;color:var(--cyan);margin-bottom:4px;">体系：${b.system}</div>
             <div style="font-size:12px;color:var(--text-2);margin-bottom:8px;">风格：${b.style}</div>
