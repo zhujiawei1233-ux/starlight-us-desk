@@ -1,0 +1,3251 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-eye="starlight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星穹美股研判台 · Starlight US Market Desk</title>
+  <meta name="description" content="低光照星空护眼配色美股投研工作台：多博主短中长期走势预判对比、严格观点有效期管理、多路径推演图、价位阶梯尺与每日北京时间06:00标普/纳指收盘台账。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308101e'/%3E%3Cpath d='M16 4l2.8 9.2L28 16l-9.2 2.8L16 28l-2.8-9.2L4 16l9.2-2.8z' fill='%235bc0eb'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      /* Serene Low-Light Starry Observatory Palette (Eye-Friendly, Zero Purple-on-Dark) */
+      --sky-top: #050912;
+      --sky-mid: #08101e;
+      --sky-bot: #0c1627;
+
+      --surface: rgba(13, 21, 36, 0.82);
+      --surface-solid: #0e1726;
+      --surface-elev: rgba(18, 29, 48, 0.88);
+      --surface-well: rgba(8, 14, 25, 0.78);
+      --surface-hover: rgba(24, 39, 63, 0.85);
+      --sidebar-bg: rgba(8, 13, 24, 0.90);
+      --topbar-bg: rgba(7, 12, 22, 0.84);
+
+      --border: rgba(145, 176, 214, 0.13);
+      --border-strong: rgba(145, 176, 214, 0.25);
+
+      /* Moonlit Low-Glare Text Hierarchy */
+      --text: #dce6f2;
+      --text-2: #9db1c9;
+      --text-3: #687e99;
+
+      /* Semantic Colors Calibrated for Dark Low-Light Rooms */
+      --bull: #36c99b;
+      --bull-soft: rgba(54, 201, 155, 0.12);
+      --bull-border: rgba(54, 201, 155, 0.30);
+
+      --bear: #ec6d76;
+      --bear-soft: rgba(236, 109, 118, 0.13);
+      --bear-border: rgba(236, 109, 118, 0.32);
+
+      --amber: #e6b463;
+      --amber-soft: rgba(230, 180, 99, 0.13);
+      --amber-border: rgba(230, 180, 99, 0.32);
+
+      --cyan: #5bc0eb;
+      --cyan-soft: rgba(91, 192, 235, 0.12);
+      --cyan-border: rgba(91, 192, 235, 0.30);
+
+      --teal: #4db8b8;
+      --teal-soft: rgba(77, 184, 184, 0.12);
+      --teal-border: rgba(77, 184, 184, 0.30);
+
+      --slate: #7c90a8;
+      --slate-soft: rgba(124, 144, 168, 0.12);
+      --slate-border: rgba(124, 144, 168, 0.26);
+
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --sidebar-w: 256px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Ultra-Low-Light Warm Eye-Care Mode (Reduced Blue Light for Pitch-Dark Rooms) */
+    [data-eye="warm"] {
+      --sky-top: #090807;
+      --sky-mid: #100e0b;
+      --sky-bot: #16130e;
+      --surface: rgba(24, 21, 17, 0.86);
+      --surface-solid: #191612;
+      --surface-elev: rgba(31, 27, 22, 0.90);
+      --surface-well: rgba(16, 14, 11, 0.82);
+      --surface-hover: rgba(39, 34, 27, 0.88);
+      --sidebar-bg: rgba(14, 12, 10, 0.94);
+      --topbar-bg: rgba(13, 11, 9, 0.88);
+      --border: rgba(214, 188, 148, 0.13);
+      --border-strong: rgba(214, 188, 148, 0.25);
+      --text: #e2d8c7;
+      --text-2: #afa28e;
+      --text-3: #7d7262;
+      --cyan: #72b6c9;
+      --bull: #4cb992;
+      --bear: #d97173;
+      --amber: #dba95b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: radial-gradient(ellipse 120% 80% at 15% 0%, rgba(28, 56, 92, 0.22) 0%, transparent 55%),
+                  radial-gradient(ellipse 90% 70% at 88% 12%, rgba(20, 68, 84, 0.16) 0%, transparent 52%),
+                  linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    [data-eye="warm"] body, body:has([data-eye="warm"]) {
+      background: radial-gradient(ellipse 120% 80% at 15% 0%, rgba(92, 68, 36, 0.14) 0%, transparent 55%),
+                  linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px 16px;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 8px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(91, 192, 235, 0.22), rgba(54, 201, 155, 0.14));
+      border: 1px solid var(--cyan-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-3);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .sync-card {
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 11.5px;
+    }
+
+    .sync-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-2);
+    }
+
+    .sync-row + .sync-row { margin-top: 5px; }
+
+    .sync-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bull);
+      margin-right: 6px;
+      box-shadow: 0 0 8px rgba(54, 201, 155, 0.65);
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 10px 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: rgba(91, 192, 235, 0.12);
+      border-color: rgba(91, 192, 235, 0.25);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--surface-well);
+      color: var(--text-3);
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn.active .nav-count {
+      color: var(--cyan);
+      border-color: var(--cyan-border);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .eye-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* Main Column */
+    .main-col {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .search-box {
+      position: relative;
+      width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px 7px 32px;
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.16s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--cyan-border);
+    }
+
+    .search-box input::placeholder { color: var(--text-3); }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover { color: var(--text); }
+    .pill-btn.active {
+      background: rgba(91, 192, 235, 0.16);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: rgba(91, 192, 235, 0.16);
+      border-color: var(--cyan-border);
+      color: #bce8fa;
+    }
+
+    .btn-primary:hover {
+      background: rgba(91, 192, 235, 0.24);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11.5px;
+    }
+
+    /* Content Area */
+    .content {
+      padding: 22px 26px 56px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section { display: none; animation: fadeIn 0.22s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .page-subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+
+    /* Alert Trigger Banner */
+    .alert-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, rgba(236, 109, 118, 0.13) 0%, rgba(14, 23, 38, 0.86) 65%);
+      border: 1px solid var(--bear-border);
+      border-left: 3px solid var(--bear);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-banner-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #f6b4b9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alert-banner-desc {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-top: 3px;
+    }
+
+    /* Market Ticker Strip */
+    .market-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ticker-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s, transform 0.16s;
+      cursor: pointer;
+    }
+
+    .ticker-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .ticker-card.selected {
+      border-color: var(--cyan-border);
+      background: rgba(18, 32, 52, 0.90);
+    }
+
+    .ticker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .ticker-name {
+      font-size: 11.5px;
+      color: var(--text-2);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticker-sym {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-3);
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-well);
+      flex-shrink: 0;
+    }
+
+    .ticker-price {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .ticker-chg {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ticker-sub {
+      font-size: 10.5px;
+      color: var(--text-3);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .up { color: var(--bull); }
+    .down { color: var(--bear); }
+    .flat { color: var(--amber); }
+
+    /* Cards & Grids */
+    .grid-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 3px;
+    }
+
+    /* Badges / Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-bull { background: var(--bull-soft); color: var(--bull); border-color: var(--bull-border); }
+    .badge-bear { background: var(--bear-soft); color: var(--bear); border-color: var(--bear-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan-border); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+    .badge-slate { background: var(--slate-soft); color: var(--slate); border-color: var(--slate-border); }
+
+    /* Scenario Cards under Hero Chart */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .scenario-card {
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scenario-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+    }
+
+    .scenario-card.sc-bear::before { background: var(--bear); }
+    .scenario-card.sc-bull::before { background: var(--bull); }
+    .scenario-card.sc-amber::before { background: var(--amber); }
+
+    .scenario-card:hover, .scenario-card.active {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .sc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sc-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sc-prob {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sc-trigger {
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    .sc-target {
+      font-size: 11.5px;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+    }
+
+    /* Interactive Chart Containers */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 10px 6px;
+      overflow: hidden;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(10, 17, 30, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 20;
+      min-width: 195px;
+      max-width: 280px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-top: 8px;
+      padding: 0 4px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Price Ladder */
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ladder-row {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .ladder-row.is-now {
+      background: rgba(91, 192, 235, 0.14);
+      border-color: var(--cyan-border);
+    }
+
+    .ladder-row.is-breached {
+      background: rgba(236, 109, 118, 0.10);
+      border-color: var(--bear-border);
+    }
+
+    .ladder-price {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .ladder-dist {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .nowrap { white-space: nowrap; }
+
+    /* Comparison Table & Blogger Cards */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-well);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th {
+      text-align: left;
+      padding: 11px 13px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-3);
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 23, 38, 0.65);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(145, 176, 214, 0.08);
+      color: var(--text-2);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(91, 192, 235, 0.04); }
+
+    /* Stance Gauge Bar */
+    .stance-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 130px;
+    }
+
+    .stance-track {
+      position: relative;
+      height: 7px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(236, 109, 118, 0.45) 0%, rgba(230, 180, 99, 0.35) 50%, rgba(54, 201, 155, 0.45) 100%);
+    }
+
+    .stance-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 2px solid var(--sky-top);
+      box-shadow: 0 0 8px rgba(220, 230, 242, 0.55);
+    }
+
+    .stance-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-3);
+    }
+
+    /* Forecast Detail Card */
+    .forecast-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .forecast-card.is-expired {
+      opacity: 0.66;
+    }
+
+    .fc-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .blogger-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .fc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .bullet-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-2);
+      font-size: 13px;
+    }
+
+    .bullet-list li { margin-bottom: 6px; }
+    .bullet-list strong { color: var(--text); }
+
+    /* Standby Blogger Slots */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .roster-card {
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+
+    .roster-card.standby {
+      border-style: dashed;
+      opacity: 0.82;
+    }
+
+    /* Stock Risk Cards */
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .stock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+    }
+
+    .zone-bar {
+      display: flex;
+      height: 9px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: var(--surface-well);
+      margin: 10px 0 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      font-size: 12px;
+      color: var(--text-2);
+      font-weight: 600;
+    }
+
+    .form-field input, .form-field select, .form-field textarea {
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--cyan-border);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .callout {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+
+    .callout-cyan { border-left: 3px solid var(--cyan); }
+    .callout-amber { border-left: 3px solid var(--amber); }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .market-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-hero { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-col { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .grid-2, .grid-3, .scenario-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+      .content { padding: 16px 14px 44px; }
+    }
+
+    @media (max-width: 560px) {
+      .market-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.2L22 12L14.4 14.8L12 22L9.6 14.8L2 12L9.6 9.2L12 2Z" stroke="#5bc0eb" stroke-width="1.7" fill="rgba(91,192,235,0.16)"/>
+            <circle cx="19" cy="5" r="1.4" fill="#e6b463"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">星穹美股研判台</div>
+          <div class="brand-sub">STARLIGHT US DESK</div>
+        </div>
+      </div>
+
+      <div class="sync-card">
+        <div class="sync-row">
+          <span><span class="sync-dot"></span>每日 06:00 BJT 自动采集</span>
+        </div>
+        <div class="sync-row">
+          <span style="color:var(--text-3)">最新收盘</span>
+          <span class="mono" id="sbLastMarket">--</span>
+        </div>
+        <div class="sync-row">
+          <span style="color:var(--text-3)">下次采集</span>
+          <span class="mono" id="sbNextCountdown" style="color:var(--amber)">--</span>
+        </div>
+      </div>
+
+      <div class="nav-group-label">研判工作区</div>
+      <nav class="nav-list" aria-label="主导航">
+        <button class="nav-btn active" data-view="overview" id="nav-overview">
+          <span class="nav-left">✦ 下周剧本与走势图</span>
+          <span class="nav-count" id="cnt-scenarios">3路径</span>
+        </button>
+        <button class="nav-btn" data-view="compare" id="nav-compare">
+          <span class="nav-left">⇄ 博主观点对比矩阵</span>
+          <span class="nav-count" id="cnt-forecasts">0</span>
+        </button>
+        <button class="nav-btn" data-view="timeline" id="nav-timeline">
+          <span class="nav-left">◷ 时效与周期时间轴</span>
+          <span class="nav-count" id="cnt-active">0</span>
+        </button>
+        <button class="nav-btn" data-view="market" id="nav-market">
+          <span class="nav-left">◈ 每日美股收盘台账</span>
+          <span class="nav-count" id="cnt-days">0</span>
+        </button>
+        <button class="nav-btn" data-view="stocks" id="nav-stocks">
+          <span class="nav-left">❖ 个股与指数风险图谱</span>
+          <span class="nav-count" id="cnt-stocks">7</span>
+        </button>
+        <button class="nav-btn" data-view="roster" id="nav-roster">
+          <span class="nav-left">☰ 博主点位体系与归档</span>
+          <span class="nav-count" id="cnt-bloggers">5</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div style="font-size:11px;color:var(--text-3);padding:0 4px;">低光照夜览配色</div>
+        <div class="eye-toggle-row">
+          <button class="btn btn-sm" id="btnEyeStarlight" onclick="setEyeMode('starlight')">星空深蓝</button>
+          <button class="btn btn-sm" id="btnEyeWarm" onclick="setEyeMode('warm')">暖光护眼</button>
+        </div>
+        <button class="btn btn-sm" id="btnStarAnim" onclick="toggleStars()" style="width:100%">星光微动：开启</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleSidebar()" aria-label="打开导航">☰</button>
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="globalSearch" placeholder="搜索博主、SPY/QQQ点位、个股…" oninput="handleFilterChange()" />
+          </div>
+          <div class="pill-group" role="group" aria-label="周期筛选">
+            <button class="pill-btn active" data-horizon="all" onclick="setHorizonFilter('all')">全部周期</button>
+            <button class="pill-btn" data-horizon="short" onclick="setHorizonFilter('short')">短期(1-2周)</button>
+            <button class="pill-btn" data-horizon="medium" onclick="setHorizonFilter('medium')">中期(1-3月)</button>
+            <button class="pill-btn" data-horizon="long" onclick="setHorizonFilter('long')">长期(6月+)</button>
+          </div>
+          <button class="btn btn-sm" id="btnExpiredToggle" onclick="toggleExpired()">仅看生效中</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="mono" style="font-size:11.5px;color:var(--text-3);" id="bjtClock">北京时间 --:--</span>
+          <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ 录入新观点</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- VIEW 1: OVERVIEW & SCENARIO PROJECTION -->
+        <section class="view-section active" id="view-overview">
+          <div class="page-header">
+            <div>
+              <h1>下周美股走势剧本与实盘对照</h1>
+              <p class="page-subtitle">结合每日美股官方收盘价与各博主独立点位体系，一眼看清关键防线、可能路径与观点有效期</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-cyan">点位体系严格隔离 · 禁止跨频道混用</span>
+              <span class="badge badge-amber" id="metaUpdatedBadge">更新：--</span>
+            </div>
+          </div>
+
+          <!-- Real-Time Key Level Trigger Banner -->
+          <div class="alert-banner" id="triggerBanner"></div>
+
+          <!-- Daily 06:00 BJT US Market Close Strip -->
+          <div class="market-strip" id="marketStrip"></div>
+
+          <!-- Hero Grid: Scenario Chart + Price Ladder -->
+          <div class="grid-hero">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">多路径走势推演图 <span class="badge badge-cyan" id="chartSystemTag">SPY · A姐独立点位体系</span></h2>
+                  <div class="card-sub" id="chartSubText">左侧为真实日K线与成交量（红跌放量、绿涨缩量），右侧为下周多路径分叉推演</div>
+                </div>
+                <div class="pill-group">
+                  <button class="pill-btn active" data-sym="SPY" onclick="setChartSymbol('SPY')">SPY (A姐体系)</button>
+                  <button class="pill-btn" data-sym="SPX" onclick="setChartSymbol('SPX')">SPX 标普500</button>
+                  <button class="pill-btn" data-sym="QQQ" onclick="setChartSymbol('QQQ')">QQQ 纳指100</button>
+                  <button class="pill-btn" data-sym="IXIC" onclick="setChartSymbol('IXIC')">IXIC 纳指综合</button>
+                </div>
+              </div>
+
+              <div class="chart-wrap">
+                <div id="scenarioChartMount"></div>
+                <div class="chart-tooltip" id="scenarioTooltip"></div>
+              </div>
+              <div class="chart-legend" id="scenarioLegend"></div>
+
+              <!-- Scenario Probability Cards -->
+              <div class="scenario-grid" id="scenarioCards"></div>
+            </div>
+
+            <!-- Right Column: Price Ladder & Key Distances -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">关键价位阶梯尺</h2>
+                  <div class="card-sub">相对 12/15 收盘价的实时偏离幅度（%）</div>
+                </div>
+                <span class="badge badge-bear">SPY 690 已失守</span>
+              </div>
+              <div class="ladder-list" id="priceLadder"></div>
+              <div class="divider"></div>
+              <div class="callout callout-amber">
+                <strong style="color:var(--amber)">量价结构警报（A姐）：</strong>
+                12/10 放量大阴（69.8M）跌破 718.3~719.7 双重支撑；12/11 缩量（61.2M）长上影小阳，最高 711.43 未回补周三低点 714.55 留下的 3 点空头缺口，性质偏向<strong>下跌中继</strong>。
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Overview Row: Multi-Horizon Summary + Index Divergence -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">当前生效观点 · 短 / 中 / 长三轨速览</h2>
+                  <div class="card-sub">按时间周期分层展示，杜绝把短线反弹当成中长期反转</div>
+                </div>
+                <button class="btn btn-sm" onclick="switchView('compare')">查看完整对比 →</button>
+              </div>
+              <div id="horizonQuickCards"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">标普 vs 纳指相对强弱 &amp; VIX 情绪</h2>
+                  <div class="card-sub">验证 A姐「仅 QQQ 相对抗跌但非反转，道指/IWM 明确下跌中继」</div>
+                </div>
+                <button class="btn btn-sm" onclick="switchView('market')">每日收盘台账 →</button>
+              </div>
+              <div class="chart-wrap">
+                <div id="dualIndexMount"></div>
+                <div class="chart-tooltip" id="dualTooltip"></div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--cyan)"></span>SPX 标普500 累计涨跌%</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>IXIC 纳指综合 累计涨跌%</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>VIX 恐慌指数（右轴）</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MULTI-BLOGGER COMPARISON MATRIX -->
+        <section class="view-section" id="view-compare">
+          <div class="page-header">
+            <div>
+              <h1>多博主观点对比矩阵</h1>
+              <p class="page-subtitle">横向对比各位博主的短/中/长期方向、核心分水岭、多路径剧本与仓位建议；严守各自点位体系与有效期</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAddModal()">+ 接入新博主/新观点</button>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">多空罗盘与核心参数横评表</h2>
+                <div class="card-sub">情绪刻度：-100（极度偏空）← 0（中性震荡）→ +100（极度看多）</div>
+              </div>
+              <span class="badge badge-cyan" id="compareFilterSummary">显示全部生效观点</span>
+            </div>
+            <div class="table-wrap">
+              <table id="compareTable">
+                <thead>
+                  <tr>
+                    <th>博主 &amp; 点位体系</th>
+                    <th>时间周期</th>
+                    <th>多空立场罗盘</th>
+                    <th>核心分水岭 &amp; 关键位</th>
+                    <th>几种可能走法（剧本）</th>
+                    <th>操作与仓位建议</th>
+                    <th>时效限制状态</th>
+                  </tr>
+                </thead>
+                <tbody id="compareTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Detailed Forecast Cards -->
+          <div id="forecastCardsMount"></div>
+
+          <!-- Standby Blogger Slots -->
+          <div class="card" style="margin-top:18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">待对比博主接入槽位（预设常用频道）</h2>
+                <div class="card-sub">以下频道暂未投喂最新素材，不编造任何观点；你在对话中粘贴任意博主笔记或点击「录入新观点」即可秒级对比</div>
+              </div>
+            </div>
+            <div class="roster-grid" id="standbySlots"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: VALIDITY & HORIZON TIMELINE -->
+        <section class="view-section" id="view-timeline">
+          <div class="page-header">
+            <div>
+              <h1>观点时效与周期甘特时间轴</h1>
+              <p class="page-subtitle">严格追踪每条研判的发布日、生效窗口、过期红线与宏观事件节点，防止过期观点干扰当前决策</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="badge badge-bull">生效中</span>
+              <span class="badge badge-amber">临期 ≤2天</span>
+              <span class="badge badge-bear">关键位已触发</span>
+              <span class="badge badge-slate">已过期</span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">跨月度观点有效期 &amp; 宏观锚点甘特图（2026.12 — 2027.03）</h2>
+                <div class="card-sub">青色竖线标注当前日期（2026-12-16），菱形标注核心宏观/期权到期事件</div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div id="timelineChartMount"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">时效状态台账与实盘验证复盘</h2>
+                <div class="card-sub">自动比对最新收盘价与有效截止日，记录观点命中或失效节点</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>观点标题 / 博主</th>
+                    <th>周期</th>
+                    <th>发布日期</th>
+                    <th>有效窗口</th>
+                    <th>剩余天数</th>
+                    <th>实盘验证状态</th>
+                  </tr>
+                </thead>
+                <tbody id="validityTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: DAILY US MARKET CLOSE LEDGER -->
+        <section class="view-section" id="view-market">
+          <div class="page-header">
+            <div>
+              <h1>每日美股收盘台账（北京时间 06:00 更新）</h1>
+              <p class="page-subtitle">收录标普 500（SPX/SPY）、纳斯达克（IXIC/QQQ）、道指与 VIX 官方收盘价及当日量能异动</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-bull">已接入定时采集 · 周二至周六 06:00 BJT</span>
+              <button class="btn btn-sm" onclick="openAddPriceModal()">+ 手动补录收盘价</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">SPY 成交量与涨跌对比柱图（验证「放量下跌、缩量上涨」）</h2>
+                <div class="card-sub">近 17 个交易日官方收盘价与成交量（百万股）</div>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <div id="volumeChartMount"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">日度收盘历史明细表</h2>
+                <div class="card-sub">倒序排列，最新美东交易日置顶；12/15 SPY/QQQ 按官方 4:00 PM ET 涨跌幅折算</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>美东交易日</th>
+                    <th>标普500 (SPX)</th>
+                    <th>SPY 收盘</th>
+                    <th>纳指综合 (IXIC)</th>
+                    <th>QQQ 收盘</th>
+                    <th>道指 (DJI)</th>
+                    <th>VIX</th>
+                    <th>SPY 成交量</th>
+                    <th>盘面关键事件 / 点位校验</th>
+                  </tr>
+                </thead>
+                <tbody id="marketTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: INDIVIDUAL STOCKS & INDEX RISK RADAR -->
+        <section class="view-section" id="view-stocks">
+          <div class="page-header">
+            <div>
+              <h1>重点个股与指数分化风险图谱</h1>
+              <p class="page-subtitle">汇总 A姐 2026-12-13 周末复盘的七大科技/传统标的及四大股指强弱结构，并叠加 12/15 实盘验证</p>
+            </div>
+            <span class="badge badge-bear">集体悬顶 · 仅 Meta 相对较强但已抵压力位</span>
+          </div>
+
+          <div class="grid-3" id="indexDivCards"></div>
+
+          <div class="stock-grid" id="stockRiskGrid"></div>
+
+          <!-- ASR Verification Table -->
+          <div class="card" style="margin-top:18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 2026-12-13）</h2>
+                <div class="card-sub">交易下单前建议对照原视频图表核实以下口述数字与关键位</div>
+              </div>
+              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (11项)</button>
+            </div>
+            <div class="table-wrap" id="asrTableWrap" style="display:none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>原文 / 转写</th>
+                    <th>处理方式</th>
+                    <th>核对说明</th>
+                  </tr>
+                </thead>
+                <tbody id="asrTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: BLOGGER REGISTRY & DATA MANAGEMENT -->
+        <section class="view-section" id="view-roster">
+          <div class="page-header">
+            <div>
+              <h1>博主点位体系档案与数据管理</h1>
+              <p class="page-subtitle">管理跟踪博主清单、独立点位标尺隔离说明，支持本地备份导出/导入或随时在对话中喂入新材料自动同步</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="exportJSON()">导出 JSON 备份</button>
+              <button class="btn btn-sm" onclick="document.getElementById('importFile').click()">导入 JSON</button>
+              <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+              <button class="btn btn-sm" onclick="resetLocalData()" style="color:var(--bear);border-color:var(--bear-border);">重置为云端最新版</button>
+            </div>
+          </div>
+
+          <div class="callout callout-cyan" style="margin-bottom:16px;">
+            <strong>使用说明：</strong>你既可以点击右上角「+ 录入新观点」直接在浏览器记录（自动保存在本机 <code>localStorage</code>），也可以直接把猫姐、Rhino、CM、Jin 等博主的新文章/视频笔记发给助手——助手会自动按<strong>短/中/长期</strong>与<strong>独立点位体系</strong>结构化入库并推送至在线网页，每日北京时间 06:00 亦会自动追加最新美股标普与纳指收盘价。
+          </div>
+
+          <div class="roster-grid" id="fullRosterGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Forecast Modal -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 id="addModalTitle" style="margin:0;font-size:17px;">录入新博主走势预判</h2>
+        <button class="btn btn-sm" onclick="closeAddModal()">✕ 关闭</button>
+      </div>
+      <form id="addForecastForm" onsubmit="submitForecast(event)">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>博主名称</label>
+            <input type="text" id="fBlogger" placeholder="如：猫姐 / Rhino / CM / Jin / A姐" required />
+          </div>
+          <div class="form-field">
+            <label>独立点位体系 / 基准标的</label>
+            <input type="text" id="fSystem" placeholder="如：SPX / SPY / QQQ / ES期货" required />
+          </div>
+          <div class="form-field">
+            <label>预判周期</label>
+            <select id="fHorizon">
+              <option value="short">短期（日内–1~2周 / 下周剧本）</option>
+              <option value="medium">中期（1–3个月 / 季度波段）</option>
+              <option value="long">长期（半年–1年以上 / 宏观周期）</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>多空立场 (-100极空 ~ +100极多)</label>
+            <input type="number" id="fStance" min="-100" max="100" value="-40" required />
+          </div>
+          <div class="form-field">
+            <label>发布日期</label>
+            <input type="date" id="fPubDate" required />
+          </div>
+          <div class="form-field">
+            <label>有效期截止日（时间限制）</label>
+            <input type="date" id="fValidUntil" required />
+          </div>
+          <div class="form-field full">
+            <label>观点标题 / 一句话核心结论</label>
+            <input type="text" id="fTitle" placeholder="例：下周关键看 SPX 6850，守住看反弹，跌破看 6700" required />
+          </div>
+          <div class="form-field full">
+            <label>关键价位（逗号分隔）</label>
+            <input type="text" id="fLevels" placeholder="例：压力 7050, 分水岭 6850, 支撑 6700" />
+          </div>
+          <div class="form-field full">
+            <label>可能走法剧本（每行一条，格式：剧本名 | 概率% | 触发条件与目标）</label>
+            <textarea id="fScenarios" rows="3" placeholder="路径A 守住反弹 | 40% | 放量站稳6850上看7050&#10;路径B 破位下探 | 60% | 跌破6850直奔6700"></textarea>
+          </div>
+          <div class="form-field full">
+            <label>仓位与操作建议</label>
+            <input type="text" id="fAction" placeholder="例：轻仓观望，不在关键位下方盲目抄底" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button type="button" class="btn" onclick="closeAddModal()">取消</button>
+          <button type="submit" class="btn btn-primary">保存并加入对比</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manual Add Market Price Modal -->
+  <div class="modal-backdrop" id="priceModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;font-size:17px;">补录单日美股收盘价</h2>
+        <button class="btn btn-sm" onclick="closePriceModal()">✕ 关闭</button>
+      </div>
+      <form onsubmit="submitPrice(event)">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>美东交易日</label>
+            <input type="date" id="pDate" required />
+          </div>
+          <div class="form-field">
+            <label>标普 500 (SPX)</label>
+            <input type="number" step="0.01" id="pSpx" placeholder="6893.46" required />
+          </div>
+          <div class="form-field">
+            <label>SPY 收盘价</label>
+            <input type="number" step="0.01" id="pSpy" placeholder="688.57" required />
+          </div>
+          <div class="form-field">
+            <label>纳指综合 (IXIC)</label>
+            <input type="number" step="0.01" id="pIxic" placeholder="23106.43" required />
+          </div>
+          <div class="form-field">
+            <label>QQQ 收盘价</label>
+            <input type="number" step="0.01" id="pQqq" placeholder="626.56" required />
+          </div>
+          <div class="form-field">
+            <label>VIX 恐慌指数</label>
+            <input type="number" step="0.01" id="pVix" placeholder="25.40" />
+          </div>
+          <div class="form-field full">
+            <label>盘面备注 / 关键位触发情况</label>
+            <input type="text" id="pNote" placeholder="例：放量反抽或跌破某支撑位" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+          <button type="button" class="btn" onclick="closePriceModal()">取消</button>
+          <button type="submit" class="btn btn-primary">追加至收盘台账</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. INITIAL DATA (Auto-synced daily at 06:00 BJT via GitHub)
+       ============================================================ */
+    const INITIAL_DATA = {
+      meta: {
+        updatedAt: "2026-12-16 08:15 BJT",
+        asOfDate: "2026-12-16",
+        lastMarketDate: "2026-12-15",
+        scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
+      },
+      bloggers: [
+        {
+          id: "alpha-jie",
+          name: "A姐（美股Alpha姐）",
+          shortName: "A姐",
+          channel: "Trade with Alpha · YouTube",
+          color: "#5bc0eb",
+          system: "SPY / QQQ / 个股技术位（独立点位体系）",
+          style: "量价结构 + 缺口回补 + 美联储流动性节奏",
+          status: "active",
+          note: "⚠️ 点位体系独立，严禁与猫姐、Rhino、CM、Jin 等频道点位混用。"
+        },
+        {
+          id: "mao-jie",
+          name: "猫姐",
+          shortName: "猫姐",
+          channel: "待接入素材",
+          color: "#e6b463",
+          system: "独立体系（待投喂标注）",
+          style: "等待首份素材接入",
+          status: "standby",
+          note: "发给助手任意猫姐复盘/笔记后自动点亮并进入横向对比。"
+        },
+        {
+          id: "rhino",
+          name: "Rhino（美股犀牛）",
+          shortName: "Rhino",
+          channel: "待接入素材",
+          color: "#36c99b",
+          system: "独立体系（待投喂标注）",
+          style: "等待首份素材接入",
+          status: "standby",
+          note: "发给助手任意 Rhino 观点后自动点亮并进入横向对比。"
+        },
+        {
+          id: "cm",
+          name: "CM",
+          shortName: "CM",
+          channel: "待接入素材",
+          color: "#4db8b8",
+          system: "独立体系（待投喂标注）",
+          style: "等待首份素材接入",
+          status: "standby",
+          note: "发给助手任意 CM 观点后自动点亮并进入横向对比。"
+        },
+        {
+          id: "jin",
+          name: "Jin",
+          shortName: "Jin",
+          channel: "待接入素材",
+          color: "#ec6d76",
+          system: "独立体系（待投喂标注）",
+          style: "等待首份素材接入",
+          status: "standby",
+          note: "发给助手任意 Jin 观点后自动点亮并进入横向对比。"
+        }
+      ],
+      /* Verified historical US market closes (Nov 20 – Dec 15, 2026) */
+      marketHistory: [
+        { date: "2026-11-20", spx: 6910.39, spxChg: -3.62, spy: 689.81, spyO: 713.56, spyH: 718.29, spyL: 686.75, spyChg: -3.64, spyVol: 151.41, ixic: null, ixicChg: null, qqq: 608.45, qqqChg: -5.67, dji: null, vix: null, note: "阶段性急跌放量低点（SPY 686.75）" },
+        { date: "2026-11-23", spx: null, spxChg: null, spy: 722.29, spyO: 724.33, spyH: 727.98, spyL: 713.53, spyChg: 4.71, spyVol: 88.28, ixic: null, ixicChg: null, qqq: 651.03, qqqChg: 7.00, dji: null, vix: null, note: "低位强势反弹" },
+        { date: "2026-11-24", spx: null, spxChg: null, spy: 718.78, spyO: 715.15, spyH: 720.93, spyL: 712.14, spyChg: -0.49, spyVol: 64.34, ixic: null, ixicChg: null, qqq: 638.10, qqqChg: -1.99, dji: null, vix: null, note: "高位震荡消化" },
+        { date: "2026-11-25", spx: 7183.00, spxChg: -0.28, spy: 716.70, spyO: 703.20, spyH: 718.43, spyL: 695.45, spyChg: -0.29, spyVol: 73.11, ixic: 23586.00, ixicChg: -0.65, qqq: 633.93, qqqChg: -0.65, dji: 50183.00, vix: null, note: "感恩节前探底回升" },
+        { date: "2026-11-27", spx: null, spxChg: null, spy: 728.32, spyO: 725.86, spyH: 729.15, spyL: 719.61, spyChg: 1.62, spyVol: 40.44, ixic: null, ixicChg: null, qqq: 650.99, qqqChg: 2.69, dji: null, vix: null, note: "节后缩量修复" },
+        { date: "2026-11-30", spx: null, spxChg: null, spy: 732.92, spyO: 731.83, spyH: 735.74, spyL: 728.83, spyChg: 0.63, spyVol: 59.93, ixic: null, ixicChg: null, qqq: 658.15, qqqChg: 1.10, dji: null, vix: null, note: "月末温和走高" },
+        { date: "2026-12-01", spx: null, spxChg: null, spy: 739.05, spyO: 735.52, spyH: 740.24, spyL: 733.44, spyChg: 0.84, spyVol: 42.13, ixic: null, ixicChg: null, qqq: 670.01, qqqChg: 1.80, dji: null, vix: null, note: "12月开门红，缩量上行" },
+        { date: "2026-12-02", spx: null, spxChg: null, spy: 738.86, spyO: 737.95, spyH: 741.32, spyL: 736.75, spyChg: -0.03, spyVol: 34.49, ixic: null, ixicChg: null, qqq: 666.26, qqqChg: -0.56, dji: null, vix: null, note: "反弹至高点附近缩量滞涨（+7%~8%波段顶部）" },
+        { date: "2026-12-03", spx: null, spxChg: null, spy: 739.18, spyO: 733.10, spyH: 740.74, spyL: 732.98, spyChg: 0.04, spyVol: 36.77, ixic: null, ixicChg: null, qqq: 672.16, qqqChg: 0.89, dji: null, vix: null, note: "缩量十字星，上攻乏力" },
+        { date: "2026-12-04", spx: 7297.07, spxChg: -1.48, spy: 728.08, spyO: 734.11, spyH: 736.20, spyL: 725.67, spyChg: -1.50, spyVol: 54.08, ixic: 24186.78, ixicChg: -2.50, qqq: 654.41, qqqChg: -2.64, dji: 50760.88, vix: null, note: "放量转弱，AI芯片股承压" },
+        { date: "2026-12-07", spx: 7222.54, spxChg: -1.02, spy: 721.14, spyO: 724.86, spyH: 725.64, spyL: 718.92, spyChg: -0.95, spyVol: 40.04, ixic: 23826.00, ixicChg: -1.49, qqq: 644.16, qqqChg: -1.57, dji: null, vix: null, note: "回测 718.3~719.7 双重支撑下沿（低点 718.92）" },
+        { date: "2026-12-08", spx: 7257.08, spxChg: 0.48, spy: 724.36, spyO: 722.79, spyH: 725.82, spyL: 719.36, spyChg: 0.45, spyVol: 33.82, ixic: 24026.10, ixicChg: 0.84, qqq: 649.73, qqqChg: 0.86, dji: null, vix: null, note: "FOMC前缩量横盘，勉强守住 719 支撑" },
+        { date: "2026-12-09", spx: 7258.07, spxChg: 0.01, spy: 724.75, spyO: 722.22, spyH: 727.64, spyL: 714.55, spyChg: 0.05, spyVol: 46.58, ixic: 24063.38, ixicChg: 0.16, qqq: 653.69, qqqChg: 0.61, dji: 50735.17, vix: 20.73, note: "FOMC加息25bp至4.00%-4.25%且点阵图暗示2027再加两次；SPY低点 714.55" },
+        { date: "2026-12-10", spx: 7046.57, spxChg: -2.91, spy: 703.50, spyO: 717.96, spyH: 725.58, spyL: 702.75, spyChg: -2.93, spyVol: 69.84, ixic: 23334.34, ixicChg: -3.03, qqq: 632.60, qqqChg: -3.23, dji: 49148.59, vix: 26.23, note: "11月CPI 3.7% + AI算力中心停工；放量大阴直接跌破 718.3~719.7 防线" },
+        { date: "2026-12-11", spx: 7066.17, spxChg: 0.28, spy: 705.29, spyO: 702.84, spyH: 711.43, spyL: 701.79, spyChg: 0.25, spyVol: 61.19, ixic: 23587.96, ixicChg: 1.09, qqq: 640.57, qqqChg: 1.26, dji: 48993.88, vix: 23.25, note: "缩量长上影小阳；最高 711.43 留 3 点空头缺口(711.43~714.55)，A姐判空头回补" },
+        { date: "2026-12-14", spx: 6984.58, spxChg: -1.15, spy: 697.43, spyO: 707.55, spyH: 711.64, spyL: 697.33, spyChg: -1.11, spyVol: 51.79, ixic: 23308.75, ixicChg: -1.18, qqq: 631.80, qqqChg: -1.37, dji: 48499.55, vix: 24.61, note: "冲高 711.64 遇缺口压回，标普失守 7000 关口，逼近 690" },
+        { date: "2026-12-15", spx: 6893.46, spxChg: -1.30, spy: 688.57, spyO: 701.15, spyH: 701.89, spyL: 688.20, spyChg: -1.27, spyVol: 64.50, ixic: 23106.43, ixicChg: -0.87, qqq: 626.56, qqqChg: -0.83, dji: 47713.51, vix: 25.40, note: "⚡ 触发预警：SPY 跌破 A姐 690 生死线！NVDA 跌 3.59% 至 $119.18 创年内新低，道指回吐全年涨幅" }
+      ],
+      /* Structured Blogger Forecasts with Strict Horizon & Expiry */
+      forecasts: [
+        {
+          id: "fc-alpha-20261213-short",
+          bloggerId: "alpha-jie",
+          bloggerName: "A姐（美股Alpha姐）",
+          system: "SPY / QQQ 独立技术点位",
+          benchmark: "SPY",
+          horizon: "short",
+          horizonLabel: "短期 · 下周剧本 (12/14–12/18)",
+          publishedAt: "2026-12-13",
+          validFrom: "2026-12-14",
+          validUntil: "2026-12-18",
+          sourceUrl: "https://www.youtube.com/watch?v=BSyP0VProjE",
+          sourceLabel: "12/13 周日一周复盘（10分41秒）",
+          stanceScore: -68,
+          stanceLabel: "偏空 · 下跌中继",
+          triggerAlert: "12/15 收盘 SPY ≈ 688.57 已击穿 690 第一防线！",
+          title: "718.3~719.7 双重支撑失守，下周生死线看 SPY 690；失守大概率回补 660~670 缺口",
+          summary: "周四放量大阴跌破 718.3~719.7，周五缩量长上影小阳仅为空头回补，留 711.43~714.55 约 3 点空头缺口未补；放量下跌+缩量上涨更像下跌中继而非止跌。",
+          keyLevels: [
+            { label: "前双重支撑（已破）", value: "718.3~719.7", num: 719.0, type: "res", status: "已失守" },
+            { label: "3点空头缺口（未补）", value: "711.43~714.55", num: 713.0, type: "gap-res", status: "上方套牢压制" },
+            { label: "下周第一道生死线", value: "690.0", num: 690.0, type: "pivot", status: "12/15 刚跌破" },
+            { label: "下方小支撑带", value: "678~673", num: 675.5, type: "sup-weak", status: "较弱抵抗" },
+            { label: "4/8 缺口回补目标", value: "660~670", num: 665.0, type: "sup-major", status: "高概率回测(-15%回撤)" }
+          ],
+          scenarios: [
+            {
+              id: "B",
+              name: "路径 B · 失守 690 回补 4/8 缺口（主剧本）",
+              prob: 60,
+              tone: "bear",
+              trigger: "690 确认失守（12/15 已初步跌破至 ~688.57），无法迅速放量收复",
+              pathDesc: "下探 678~673 弱支撑后惯性走低，至少回补一半 4/8 缺口，回测 660~670 箱体（660 距上周五收盘约 -6.3%，对应高点回撤 15%）",
+              points: [688.57, 682, 676, 673, 667, 663]
+            },
+            {
+              id: "A",
+              name: "路径 A · 收复 690 放量阳线止跌（反转/震荡）",
+              prob: 25,
+              tone: "bull",
+              trigger: "快速重返 690 上方 + 出现「放量阳线收在高位」（参照 4 月 3/31 放量阳线标准）",
+              pathDesc: "确认短线筹码换手完成，进入低位箱体震荡或组织有效反弹，向上测试 705~711.43 缺口下沿",
+              points: [688.57, 693, 699, 703, 708, 711]
+            },
+            {
+              id: "C",
+              name: "路径 C · 缩量弱反抽掠夺流动性（空头陷阱）",
+              prob: 15,
+              tone: "amber",
+              trigger: "盘中或单日无量反抽至 698~705 区间，但量能萎缩、受阻于 711.43 缺口下方",
+              pathDesc: "空头借弱反抽往上掠夺流动性后再度砸盘，重回下行通道考验 678~673",
+              points: [688.57, 696, 703, 697, 688, 680]
+            }
+          ],
+          actionAdvice: "不鼓励做空，但做多必须极度谨慎：仅在关键位参与数日（不到一周）的短线反弹，做完回到空仓/小仓位；若持仓难受，应主动做好仓位管理。",
+          bullets: [
+            "<strong>上周复盘：</strong>周一至周三在 713~719.7 勉强守住，周四放量大阴线直接跌破；周K线实体阴线仍大，下影线不长。",
+            "<strong>周五反弹成色存疑：</strong>周五最高 711.43 vs 周三最低 714.55，留 3 点空头缺口，周三抄底多头连 breakeven 都没摸到就被压回。",
+            "<strong>量能定性：</strong>近期呈现「红柱高（放量跌）、绿柱矮（缩量涨）」，前一波 7%~8% 反弹偏虚，明显弱于今年 4 月放量反转结构。",
+            "<strong>12/14–12/15 实盘印证：</strong>周一高点 711.64 精准受阻于缺口下沿后跌破 700；周二继续下行收 ~688.57，已触发 690 破位观察条件！"
+          ]
+        },
+        {
+          id: "fc-alpha-20261213-medium",
+          bloggerId: "alpha-jie",
+          bloggerName: "A姐（美股Alpha姐）",
+          system: "宏观利率与流动性框架",
+          benchmark: "SPX / 美联储政策",
+          horizon: "medium",
+          horizonLabel: "中期 · 美联储转向窗口 (2026.12–2027 Q1)",
+          publishedAt: "2026-12-13",
+          validFrom: "2026-12-13",
+          validUntil: "2027-03-31",
+          sourceUrl: "https://www.youtube.com/watch?v=BSyP0VProjE",
+          sourceLabel: "12/13 周日一周复盘 · 宏观章节",
+          stanceScore: -55,
+          stanceLabel: "偏空防御 · 忌急抄底",
+          triggerAlert: null,
+          title: "美联储真正转鸽前（或延至明年 1 月甚至 3 月），反弹多为空头掠夺流动性",
+          summary: "市场已定价 2027 年再加息 2~3 次；流动性偏紧环境下，大科技与传统板块均难走独立行情，真正大级别的右侧抄底需等美联储货币政策转向。",
+          keyLevels: [
+            { label: "利率预期定价", value: "2027 再加息 2~3 次", num: null, type: "res", status: "压制估值与流动性" },
+            { label: "政策转向时间窗", value: "2027年1月 ~ 3月", num: null, type: "pivot", status: "等待转鸽信号" }
+          ],
+          scenarios: [
+            {
+              id: "M1",
+              name: "鹰派延续 · 反复震荡筑底",
+              prob: 65,
+              tone: "bear",
+              trigger: "通胀黏性未解、美联储维持鹰派表态至 2027 Q1",
+              pathDesc: "反弹均偏短命、易成流动性陷阱，保持轻仓/空仓防御为主"
+            },
+            {
+              id: "M2",
+              name: "政策提前转鸽 · 大级抄底开启",
+              prob: 35,
+              tone: "bull",
+              trigger: "美联储于 2027 年 1 月或 3 月明确释放货币转向信号",
+              pathDesc: "流动性格局扭转，迎来胜率更高的波段大底布局窗口"
+            }
+          ],
+          actionAdvice: "别急着重仓抄底，保持充足现金与仓位弹性，耐心等待美联储转鸽后的大级别机会。",
+          bullets: [
+            "<strong>宏观背景：</strong>12/9 FOMC 已加息 25bp 至 4.00%–4.25%，点阵图指向 2027 年继续加息，与 A姐 12/13 观点高度吻合。",
+            "<strong>板块共振走弱：</strong>不仅科技股承压，JPMorgan 等传统金融板块亦受流动性制约，难以走出独立行情。",
+            "<strong>风险提示：</strong>关于加息次数与转向时点属于主讲人主观判断，需持续跟踪后续 CPI 与 FOMC 纪要核实。"
+          ]
+        },
+        {
+          id: "fc-alpha-20261213-long",
+          bloggerId: "alpha-jie",
+          bloggerName: "A姐（美股Alpha姐）",
+          system: "美股长期周期定位",
+          benchmark: "美股整体市场",
+          horizon: "long",
+          horizonLabel: "长期 · 战略底色 (2026–2027+)",
+          publishedAt: "2026-12-13",
+          validFrom: "2026-12-13",
+          validUntil: "2027-12-31",
+          sourceUrl: "https://www.youtube.com/watch?v=BSyP0VProjE",
+          sourceLabel: "12/13 周日一周复盘 · 操作纪律",
+          stanceScore: 35,
+          stanceLabel: "战略长牛 · 拒绝做空",
+          triggerAlert: null,
+          title: "美股本质仍是长牛市场：绝不鼓励做空，用仓位管理熬过紧缩回撤",
+          summary: "虽然短中期因美联储紧缩与技术破位偏悲观，但长期维度美股仍是结构性长牛市场，做空赔率差且难执行，核心策略是控仓等待流动性拐点后的大型抄底。",
+          keyLevels: [
+            { label: "核心原则", value: "不鼓励做空美股", num: null, type: "sup-major", status: "长期纪律" },
+            { label: "大周期买点", value: "美联储转鸽 + 深度回撤后", num: null, type: "pivot", status: "战略耐心" }
+          ],
+          scenarios: [
+            {
+              id: "L1",
+              name: "紧缩消化后重回长牛主升",
+              prob: 80,
+              tone: "bull",
+              trigger: "利率见顶回落、AI盈利兑现与流动性重新宽松",
+              pathDesc: "深度回调提供中长线黄金坑，顺应美股长牛做多而非逆势做空"
+            }
+          ],
+          actionAdvice: "把风险控制放在第一位：用空仓/小仓位应对下跌波段，绝不逆长牛结构重仓裸空，留足子弹等转折。",
+          bullets: [
+            "<strong>短空与长多的区隔：</strong>短中期偏悲观（防跌、控仓），长期坚持长牛定位（不做空、等大底），两层逻辑互不冲突。"
+          ]
+        }
+      ],
+      indexDivergence: [
+        {
+          name: "QQQ / 纳指 100",
+          status: "震荡偏空（相对稍强，非反转）",
+          tone: "amber",
+          latest: "QQQ $626.56 (-0.83%) · IXIC 23,106.43",
+          detail: "上周表现相对最好，但仍只是震荡偏空结构，并非右侧反转信号；12/14–12/15 亦同步回落。"
+        },
+        {
+          name: "道琼斯工业指数 (DJI)",
+          status: "明确下跌中继 · 无任何底信号",
+          tone: "bear",
+          latest: "47,713.51 (-1.62%) · 回吐2026涨幅",
+          detail: "没有任何左侧或右侧止跌信号；12/15 单日大跌 786 点，传统蓝筹与金融板块同步承压。"
+        },
+        {
+          name: "罗素 2000 (IWM)",
+          status: "明确下跌中继 · 领跌大盘",
+          tone: "bear",
+          latest: "12/15 IWM -1.67% · 周度跌幅居前",
+          detail: "小盘股对高利率与流动性收紧最为敏感，从道指与 IWM 形态看大盘仍有向下空间。"
+        }
+      ],
+      stocks: [
+        {
+          ticker: "NVDA",
+          name: "英伟达",
+          risk: "随时破位边缘",
+          tone: "bear",
+          liveNote: "⚡ 12/15 实盘应验：大跌 -3.59% 收 $119.18，创年内新低！",
+          summary: "A姐 12/13 预警「处在随时要破位的边缘」，12/15 受出口管制与算力支付条款消息冲击直接破位创年内新低。",
+          levels: "破位警示 · 观察量能承接"
+        },
+        {
+          ticker: "TSLA",
+          name: "特斯拉",
+          risk: "第5次测试下沿 · 破位概率大",
+          tone: "bear",
+          liveNote: "345~346 已被连续测试 5 次，久守必失风险极高",
+          summary: "箱体下边缘 345~346 已连续第 5 次测试，即使短反抽，后续跌破概率更大。跌破后下方小支撑稀薄，大支撑直指 270~282，极端看 213~230。",
+          ladder: [
+            { label: "箱体下沿(第5次测)", val: "345~346", pct: 90, color: "var(--amber)" },
+            { label: "第一大支撑区", val: "270~282", pct: 55, color: "var(--cyan)" },
+            { label: "深水大支撑区", val: "213~230", pct: 25, color: "var(--bear)" }
+          ]
+        },
+        {
+          ticker: "GOOGL",
+          name: "谷歌",
+          risk: "265.5 岌岌可危",
+          tone: "bear",
+          liveNote: "一旦有效跌破 265.5，下方缺乏大型技术支撑",
+          summary: "265.5 箱体下边缘挣扎，若确认失守，技术面上后续支撑均偏小、下跌阻力低。",
+          levels: "生死位：265.5"
+        },
+        {
+          ticker: "MSFT",
+          name: "微软",
+          risk: "明确下跌趋势",
+          tone: "bear",
+          liveNote: "右侧趋势未改，看不到任何反转迹象",
+          summary: "非常明确的下降通道中运行，尚未出现左侧或右侧反转信号，切忌盲目抄底。",
+          levels: "明确空头排列 · 观望"
+        },
+        {
+          ticker: "META",
+          name: "Meta",
+          risk: "相对最好 · 但已抵压力位",
+          tone: "amber",
+          liveNote: "去年11月以来走大箱体震荡，现接近 688 上沿压力",
+          summary: "成分股中走势相对最强，适合大箱体高抛低吸。按三等分法：688 以上为空头/止盈区，585 以下才是 Buy Zone，当前已到上方压力区不宜追高。",
+          threeZone: { buy: "< 585 买区", mid: "585 ~ 688 震荡区", sell: "> 688 止盈/空区" }
+        },
+        {
+          ticker: "AMZN",
+          name: "亚马逊",
+          risk: "年线支撑考验",
+          tone: "amber",
+          liveNote: "回踩年线附近，若跌破将打开下行空间",
+          summary: "目前处在年线关键支撑位附近，需紧盯能否守住，一旦跌破仍有进一步下行空间。",
+          levels: "关键防守：年线"
+        },
+        {
+          ticker: "JPM / 传统",
+          name: "摩根大通与传统板块",
+          risk: "流动性压制 · 走势偏弱",
+          tone: "bear",
+          liveNote: "12/14 JPM 跌 2.9%，12/15 金融股继续领跌道指",
+          summary: "受美联储紧缩与市场整体流动性恶化拖累，金融与传统板块很难走出独立行情。",
+          levels: "随大盘流动性共振"
+        }
+      ],
+      macroEvents: [
+        { date: "2026-12-09", label: "FOMC 加息25bp", tone: "bear" },
+        { date: "2026-12-18", label: "12月四巫日 OpEx", tone: "amber" },
+        { date: "2027-01-27", label: "1月 FOMC 观察窗", tone: "cyan" },
+        { date: "2027-03-17", label: "3月 美联储转向窗口", tone: "bull" }
+      ],
+      asrChecklist: [
+        { raw: "美股阿凡茄", action: "已修 → 美股Alpha姐", note: "主讲人频道名校正" },
+        { raw: "七百一八点三 / 七百一九点七 / 七百二八", action: "已修 → 718.3 / 719.7 / 728", note: "上周关键箱体支撑与压力" },
+        { raw: "刀众测IWM", action: "已按语义修 → 道指、IWM", note: "建议核对原片" },
+        { raw: "QQ也仅仅是 / QQQ啊QQQ也是", action: "已修 → QQQ", note: "纳指100 ETF" },
+        { raw: "转割 / 连续称的 / 其他两个估值", action: "已修 → 转鸽 / 连续测试的 / 其他两个股指", note: "语义纠偏" },
+        { raw: "breakevenpoint", action: "已修 → breakeven point", note: "保本位" },
+        { raw: "711.43 / 714.55 / 3 个点空头缺口", action: "保留（已与实盘核对一致！）", note: "实盘数据确认：12/9低点714.55，12/11高点711.43" },
+        { raw: "690 / 678~673 / 660 / 670 / 6.3% / 15%", action: "保留", note: "下周关键点位与缺口，交易前对照原图核实" },
+        { raw: "345~346 / 270~282 / 213~230 / 265.5 / 688 / 585", action: "保留", note: "特斯拉/谷歌/Meta个股技术位，请核原片" },
+        { raw: "7%~8% / 加息两到三次 / 明年 1 月甚至 3 月", action: "保留", note: "主讲人观点与口述数字，未独立核实" },
+        { raw: "「12345 第五次」", action: "保留", note: "特斯拉 345~346 测试次数，口述原样" }
+      ]
+    };
+
+    /* ============================================================
+       2. STATE & PERSISTENCE (Auto-merge when cloud data updates)
+       ============================================================ */
+    const STORAGE_KEY = "starlight_us_desk_v1";
+    let state = {
+      data: null,
+      view: "overview",
+      horizonFilter: "all",
+      showExpired: false,
+      searchQuery: "",
+      chartSymbol: "SPY",
+      highlightedScenario: "B",
+      starsAnimated: true
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.meta && parsed.meta.updatedAt === INITIAL_DATA.meta.updatedAt) {
+            state.data = parsed;
+            return;
+          }
+          // If cloud INITIAL_DATA is newer, keep user's custom forecasts & append them!
+          if (parsed && Array.isArray(parsed.forecasts)) {
+            const baseIds = new Set(INITIAL_DATA.forecasts.map(f => f.id));
+            const customForecasts = parsed.forecasts.filter(f => !baseIds.has(f.id));
+            const merged = structuredClone(INITIAL_DATA);
+            merged.forecasts = [...customForecasts, ...merged.forecasts];
+            state.data = merged;
+            saveData();
+            return;
+          }
+        }
+      } catch (e) {}
+      state.data = structuredClone(INITIAL_DATA);
+      saveData();
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data)); } catch (e) {}
+    }
+
+    /* ============================================================
+       3. STARRY SKY CANVAS (Low-Light, Serene, Eye-Friendly)
+       ============================================================ */
+    let starRAF = null;
+    function initStarfield() {
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, stars = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(180, Math.max(85, Math.floor((w * h) / 10500)));
+        stars = [];
+        const tints = [
+          [226, 236, 248], // cool moon-white
+          [245, 236, 218], // warm ivory
+          [184, 216, 242], // soft ice blue
+          [242, 214, 168]  // faint starlight gold
+        ];
+        for (let i = 0; i < count; i++) {
+          const tint = tints[i % tints.length];
+          const isBright = i % 15 === 0;
+          stars.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: isBright ? (1.15 + Math.random() * 0.65) : (0.45 + Math.random() * 0.75),
+            baseA: isBright ? 0.58 : (0.16 + Math.random() * 0.34),
+            amp: isBright ? 0.28 : (0.10 + Math.random() * 0.18),
+            speed: 0.00045 + Math.random() * 0.0009,
+            phase: Math.random() * Math.PI * 2,
+            tint
+          });
+        }
+        draw(performance.now());
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, w, h);
+        const warmMode = document.documentElement.getAttribute("data-eye") === "warm";
+        for (const s of stars) {
+          const a = state.starsAnimated
+            ? Math.max(0.06, Math.min(0.88, s.baseA + Math.sin(t * s.speed + s.phase) * s.amp))
+            : s.baseA;
+          const rC = warmMode ? Math.min(255, s.tint[0] + 10) : s.tint[0];
+          const gC = warmMode ? s.tint[1] : s.tint[1];
+          const bC = warmMode ? Math.max(130, s.tint[2] - 42) : s.tint[2];
+          ctx.fillStyle = `rgba(${rC},${gC},${bC},${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (state.starsAnimated) {
+          starRAF = requestAnimationFrame(draw);
+        }
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+
+      window._restartStars = () => {
+        if (starRAF) cancelAnimationFrame(starRAF);
+        draw(performance.now());
+      };
+    }
+
+    function toggleStars() {
+      state.starsAnimated = !state.starsAnimated;
+      document.getElementById("btnStarAnim").textContent = state.starsAnimated ? "星光微动：开启" : "星光微动：静止";
+      window._restartStars();
+    }
+
+    function setEyeMode(mode) {
+      document.documentElement.setAttribute("data-eye", mode);
+      document.getElementById("btnEyeStarlight").className = "btn btn-sm" + (mode === "starlight" ? " btn-primary" : "");
+      document.getElementById("btnEyeWarm").className = "btn btn-sm" + (mode === "warm" ? " btn-primary" : "");
+      try { localStorage.setItem("starlight_eye_mode", mode); } catch (e) {}
+      if (!state.starsAnimated && window._restartStars) window._restartStars();
+    }
+
+    /* ============================================================
+       4. TIME & VALIDITY HELPERS
+       ============================================================ */
+    function getTodayISO() {
+      // Use real Beijing date when later than meta.asOfDate, else meta.asOfDate
+      const nowBjt = new Date(Date.now() + 8 * 3600 * 1000);
+      const iso = nowBjt.toISOString().slice(0, 10);
+      return iso >= state.data.meta.asOfDate ? iso : state.data.meta.asOfDate;
+    }
+
+    function daysBetween(d1, d2) {
+      const t1 = new Date(d1 + "T00:00:00Z").getTime();
+      const t2 = new Date(d2 + "T00:00:00Z").getTime();
+      return Math.round((t2 - t1) / 86400000);
+    }
+
+    function getValidityInfo(fc) {
+      const today = getTodayISO();
+      const rem = daysBetween(today, fc.validUntil);
+      if (rem < 0) {
+        return { status: "expired", rem, label: `已过期 ${Math.abs(rem)} 天`, badgeClass: "badge-slate" };
+      }
+      if (fc.triggerAlert) {
+        return { status: "triggered", rem, label: `已触及关键位 · 剩 ${rem} 天`, badgeClass: "badge-bear" };
+      }
+      if (rem <= 2) {
+        return { status: "expiring", rem, label: `临期预警 · 剩 ${rem} 天`, badgeClass: "badge-amber" };
+      }
+      return { status: "active", rem, label: `生效中 · 剩 ${rem} 天`, badgeClass: "badge-bull" };
+    }
+
+    function updateBjtClock() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const bjt = new Date(utc + 8 * 3600000);
+      const pad = n => String(n).padStart(2, "0");
+      const str = `${bjt.getFullYear()}-${pad(bjt.getMonth()+1)}-${pad(bjt.getDate())} ${pad(bjt.getHours())}:${pad(bjt.getMinutes())} BJT`;
+      const el = document.getElementById("bjtClock");
+      if (el) el.textContent = "北京时间 " + str;
+
+      // Countdown to next 06:00 BJT (Tue–Sat)
+      let next = new Date(bjt);
+      next.setHours(6, 0, 0, 0);
+      if (bjt >= next) next.setDate(next.getDate() + 1);
+      while (next.getDay() === 0 || next.getDay() === 1) {
+        next.setDate(next.getDate() + 1);
+      }
+      const diffMs = next - bjt;
+      const hrs = Math.floor(diffMs / 3600000);
+      const mins = Math.floor((diffMs % 3600000) / 60000);
+      const cdEl = document.getElementById("sbNextCountdown");
+      if (cdEl) cdEl.textContent = `${hrs}小时 ${mins}分后`;
+    }
+
+    function fmtNum(v, dec = 2) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "--";
+      return Number(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtPct(v) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "--";
+      const s = v > 0 ? "+" : "";
+      return `${s}${Number(v).toFixed(2)}%`;
+    }
+
+    function chgClass(v) {
+      if (v === null || v === undefined) return "flat";
+      return v > 0 ? "up" : v < 0 ? "down" : "flat";
+    }
+
+    function horizonBadge(h) {
+      if (h === "short") return `<span class="badge badge-cyan">短期 1-2周</span>`;
+      if (h === "medium") return `<span class="badge badge-amber">中期 1-3月</span>`;
+      return `<span class="badge badge-teal">长期 6月+</span>`;
+    }
+
+    function stanceBadge(score, label) {
+      const cls = score <= -25 ? "badge-bear" : score >= 25 ? "badge-bull" : "badge-amber";
+      return `<span class="badge ${cls}">${label} (${score > 0 ? "+" : ""}${score})</span>`;
+    }
+
+    /* ============================================================
+       5. FILTERING & NAVIGATION
+       ============================================================ */
+    function getFilteredForecasts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.data.forecasts.filter(fc => {
+        const val = getValidityInfo(fc);
+        if (!state.showExpired && val.status === "expired") return false;
+        if (state.horizonFilter !== "all" && fc.horizon !== state.horizonFilter) return false;
+        if (q) {
+          const blob = [
+            fc.bloggerName, fc.system, fc.title, fc.summary, fc.actionAdvice,
+            ...(fc.keyLevels || []).map(k => k.label + " " + k.value),
+            ...(fc.scenarios || []).map(s => s.name + " " + s.pathDesc)
+          ].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll(".view-section").forEach(el => el.classList.toggle("active", el.id === "view-" + v));
+      document.querySelectorAll(".nav-btn").forEach(el => el.classList.toggle("active", el.dataset.view === v));
+      document.getElementById("sidebar").classList.remove("open");
+      renderAll();
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function setHorizonFilter(h) {
+      state.horizonFilter = h;
+      document.querySelectorAll("[data-horizon]").forEach(b => b.classList.toggle("active", b.dataset.horizon === h));
+      renderAll();
+    }
+
+    function toggleExpired() {
+      state.showExpired = !state.showExpired;
+      const btn = document.getElementById("btnExpiredToggle");
+      btn.textContent = state.showExpired ? "含已过期观点" : "仅看生效中";
+      btn.classList.toggle("btn-primary", state.showExpired);
+      renderAll();
+    }
+
+    function handleFilterChange() {
+      state.searchQuery = document.getElementById("globalSearch").value || "";
+      renderAll();
+    }
+
+    function setChartSymbol(sym) {
+      state.chartSymbol = sym;
+      document.querySelectorAll("[data-sym]").forEach(b => b.classList.toggle("active", b.dataset.sym === sym));
+      renderMarketStrip();
+      renderScenarioChart();
+    }
+
+    function selectScenario(id) {
+      state.highlightedScenario = id;
+      renderScenarioChart();
+      renderScenarioCards();
+    }
+
+    /* ============================================================
+       6. RENDERING SECTIONS
+       ============================================================ */
+    function renderAll() {
+      const m = state.data.marketHistory;
+      const latest = m[m.length - 1];
+      document.getElementById("sbLastMarket").textContent = latest.date;
+      document.getElementById("metaUpdatedBadge").textContent = "更新：" + state.data.meta.updatedAt;
+
+      const activeCount = state.data.forecasts.filter(f => getValidityInfo(f).status !== "expired").length;
+      document.getElementById("cnt-forecasts").textContent = state.data.forecasts.length;
+      document.getElementById("cnt-active").textContent = activeCount + "生效";
+      document.getElementById("cnt-days").textContent = m.length + "日";
+      document.getElementById("cnt-stocks").textContent = state.data.stocks.length;
+      document.getElementById("cnt-bloggers").textContent = state.data.bloggers.length;
+
+      renderTriggerBanner();
+      renderMarketStrip();
+      renderScenarioChart();
+      renderScenarioCards();
+      renderPriceLadder();
+      renderHorizonQuickCards();
+      renderDualIndexChart();
+      renderCompareView();
+      renderTimelineView();
+      renderMarketView();
+      renderStocksView();
+      renderRosterView();
+    }
+
+    function renderTriggerBanner() {
+      const latest = state.data.marketHistory[state.data.marketHistory.length - 1];
+      const mount = document.getElementById("triggerBanner");
+      mount.innerHTML = `
+        <div>
+          <div class="alert-banner-title">
+            <span>⚡ 实时关键位触发预警 · ${latest.date} 美股收盘</span>
+            <span class="badge badge-bear">A姐短期生死线 SPY 690 已跌破</span>
+          </div>
+          <div class="alert-banner-desc">
+            12/15 标普 500 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收约 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>，已击穿 A姐 12/13 周末复盘划定的第一道防线 <strong>690</strong>；若无法迅速以放量阳线收复 690，将触发主剧本路径 B（考验 678~673 小支撑并大概率回补 660~670 缺口）。同期 NVDA 暴跌 -3.59% 至 $119.18 创年内新低，精准印证「英伟达随时破位」。
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-shrink:0;">
+          <button class="btn btn-sm" onclick="switchView('stocks')">查看个股风险</button>
+          <button class="btn btn-primary btn-sm" onclick="switchView('compare')">展开博主对比</button>
+        </div>
+      `;
+    }
+
+    function renderMarketStrip() {
+      const latest = state.data.marketHistory[state.data.marketHistory.length - 1];
+      const cards = [
+        { sym: "SPX", name: "标普 500 指数", val: fmtNum(latest.spx), chg: latest.spxChg, sub: "距10/6历史高点 -11.8%" },
+        { sym: "SPY", name: "SPY · A姐标尺", val: "$" + fmtNum(latest.spy), chg: latest.spyChg, sub: "已跌破 690 防线" },
+        { sym: "IXIC", name: "纳斯达克综合", val: fmtNum(latest.ixic), chg: latest.ixicChg, sub: "2026 年内转负" },
+        { sym: "QQQ", name: "纳指 100 ETF", val: "$" + fmtNum(latest.qqq), chg: latest.qqqChg, sub: "相对抗跌 · 非反转" },
+        { sym: "DJI", name: "道琼斯工业", val: fmtNum(latest.dji), chg: -1.62, sub: "单日 -786点 · 抹平年涨" },
+        { sym: "VIX", name: "VIX 恐慌指数", val: fmtNum(latest.vix), chg: 3.21, sub: "高位警报区 (>25)", invert: true }
+      ];
+      const el = document.getElementById("marketStrip");
+      el.innerHTML = cards.map(c => {
+        const isChartable = ["SPY", "SPX", "QQQ", "IXIC"].includes(c.sym);
+        const sel = state.chartSymbol === c.sym ? " selected" : "";
+        const cls = c.invert ? (c.chg > 0 ? "down" : "up") : chgClass(c.chg);
+        return `
+          <div class="ticker-card${sel}" ${isChartable ? `onclick="setChartSymbol('${c.sym}')"` : ""}>
+            <div class="ticker-top">
+              <span class="ticker-name">${c.name}</span>
+              <span class="ticker-sym">${c.sym}</span>
+            </div>
+            <div class="ticker-price">${c.val}</div>
+            <div class="ticker-chg">
+              <span class="${cls}">${fmtPct(c.chg)}</span>
+              <span class="ticker-sub">${c.sub}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       7. CHART 1: SCENARIO PATH & KEY LEVELS SVG CHART
+       ============================================================ */
+    function renderScenarioChart() {
+      const sym = state.chartSymbol;
+      const mount = document.getElementById("scenarioChartMount");
+      const legend = document.getElementById("scenarioLegend");
+      const tag = document.getElementById("chartSystemTag");
+      const sub = document.getElementById("chartSubText");
+
+      const histAll = state.data.marketHistory;
+      let rows = [];
+      if (sym === "SPY") {
+        rows = histAll.map(d => ({ date: d.date, close: d.spy, o: d.spyO, h: d.spyH, l: d.spyL, chg: d.spyChg, vol: d.spyVol, note: d.note }));
+        tag.textContent = "SPY · A姐独立点位体系";
+        sub.textContent = "左侧为 SPY 真实日K线与成交量（红跌放量、绿涨缩量），右侧为 A姐 12/13 周末复盘三条推演路径";
+      } else if (sym === "SPX") {
+        rows = histAll.filter(d => d.spx != null).map(d => ({ date: d.date, close: d.spx, chg: d.spxChg, vol: d.spyVol, note: d.note }));
+        tag.textContent = "SPX · 标普500 官方收盘";
+        sub.textContent = "标普 500 官方收盘轨迹（注意：A姐 690/660 点位仅针对 SPY 体系，已严格隔离不混画）";
+      } else if (sym === "QQQ") {
+        rows = histAll.map(d => ({ date: d.date, close: d.qqq, chg: d.qqqChg, vol: d.spyVol, note: d.note }));
+        tag.textContent = "QQQ · 纳指100 ETF";
+        sub.textContent = "QQQ 近一个月官方收盘轨迹：相对标普/道指略抗跌，但 A姐定性仍为震荡偏空、非反转";
+      } else {
+        rows = histAll.filter(d => d.ixic != null).map(d => ({ date: d.date, close: d.ixic, chg: d.ixicChg, vol: d.spyVol, note: d.note }));
+        tag.textContent = "IXIC · 纳斯达克综合指数";
+        sub.textContent = "纳斯达克综合指数官方收盘价（12/15 收 23,106.43，年内转负）";
+      }
+
+      const showScenarios = sym === "SPY";
+      const futureLabels = ["12/16", "12/17", "12/18(四巫)", "12/21", "12/23"];
+      const shortFc = state.data.forecasts.find(f => f.id === "fc-alpha-20261213-short");
+      const scenarios = showScenarios && shortFc ? shortFc.scenarios : [];
+
+      // Chart dimensions
+      const W = 840, H = 370;
+      const padL = 52, padR = 112, padT = 22, padB = 34;
+      const volH = showScenarios ? 56 : 0;
+      const priceH = H - padT - padB - volH - (volH ? 12 : 0);
+      const plotW = W - padL - padR;
+
+      const histN = rows.length;
+      const futN = showScenarios ? futureLabels.length : 0;
+      const totalSlots = histN + futN;
+      const xOf = idx => padL + (idx / Math.max(1, totalSlots - 1)) * plotW;
+
+      // Y range
+      let vals = rows.flatMap(r => [r.close, r.h || r.close, r.l || r.close]);
+      if (showScenarios) {
+        vals.push(658, 742);
+      }
+      const minV = Math.min(...vals) * 0.994;
+      const maxV = Math.max(...vals) * 1.005;
+      const yOf = v => padT + ((maxV - v) / (maxV - minV)) * priceH;
+
+      let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" id="scenarioSvg">`;
+
+      // Defs
+      svg += `<defs>
+        <linearGradient id="areaCyan" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5bc0eb" stop-opacity="0.24"/>
+          <stop offset="100%" stop-color="#5bc0eb" stop-opacity="0.01"/>
+        </linearGradient>
+        <linearGradient id="futureBg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#5bc0eb" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#5bc0eb" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>`;
+
+      // Horizontal subtle reference gridlines
+      const ySteps = 5;
+      for (let i = 0; i <= ySteps; i++) {
+        const v = minV + ((maxV - minV) * i) / ySteps;
+        const y = yOf(v);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(145,176,214,0.09)" stroke-width="1"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#687e99" font-size="10.5" font-family="ui-monospace,monospace">${v >= 1000 ? Math.round(v).toLocaleString() : v.toFixed(0)}</text>`;
+      }
+
+      // Future zone shading
+      if (showScenarios) {
+        const splitX = xOf(histN - 1);
+        svg += `<rect x="${splitX}" y="${padT}" width="${W - padR - splitX}" height="${priceH}" fill="url(#futureBg)"/>`;
+        svg += `<line x1="${splitX}" y1="${padT}" x2="${splitX}" y2="${padT + priceH}" stroke="rgba(91,192,235,0.45)" stroke-dasharray="4 4" stroke-width="1.2"/>`;
+        svg += `<text x="${splitX + 8}" y="${padT + 14}" fill="#5bc0eb" font-size="10.5" font-weight="600">下周多路径推演区 →</text>`;
+
+        // Key Structural Zones (A姐 SPY levels)
+        // 1) 711.43~714.55 3-pt Bear Gap
+        const gTop = yOf(714.55), gBot = yOf(711.43);
+        svg += `<rect x="${padL}" y="${gTop}" width="${plotW}" height="${Math.max(3, gBot - gTop)}" fill="rgba(236,109,118,0.22)"/>`;
+        svg += `<text x="${W - padR + 6}" y="${(gTop + gBot)/2 + 3.5}" fill="#ec6d76" font-size="9.5" font-family="ui-monospace,monospace">711.4~714.6 缺口</text>`;
+
+        // 2) 718.3~719.7 Broken Double Support
+        const sTop = yOf(719.7);
+        svg += `<line x1="${padL}" y1="${sTop}" x2="${W - padR}" y2="${sTop}" stroke="rgba(230,180,99,0.42)" stroke-dasharray="3 3" stroke-width="1"/>`;
+        svg += `<text x="${W - padR + 6}" y="${sTop + 3}" fill="#b3945f" font-size="9.5" font-family="ui-monospace,monospace">719.7 前支撑(破)</text>`;
+
+        // 3) 690 Critical Pivot Line
+        const y690 = yOf(690);
+        svg += `<line x1="${padL}" y1="${y690}" x2="${W - padR}" y2="${y690}" stroke="#ec6d76" stroke-dasharray="5 3" stroke-width="1.4"/>`;
+        svg += `<rect x="${W - padR + 5}" y="${y690 - 8}" width="84" height="16" rx="4" fill="rgba(236,109,118,0.20)" stroke="rgba(236,109,118,0.5)"/>`;
+        svg += `<text x="${W - padR + 47}" y="${y690 + 3.5}" text-anchor="middle" fill="#f7b3b8" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">690 生死线</text>`;
+
+        // 4) 673~678 Minor Support Band
+        const mTop = yOf(678), mBot = yOf(673);
+        svg += `<rect x="${padL}" y="${mTop}" width="${plotW}" height="${Math.max(4, mBot - mTop)}" fill="rgba(230,180,99,0.11)"/>`;
+        svg += `<text x="${W - padR + 6}" y="${(mTop + mBot)/2 + 3.5}" fill="#e6b463" font-size="9.5" font-family="ui-monospace,monospace">673~678 小支撑</text>`;
+
+        // 5) 660~670 4/8 Major Gap Zone
+        const bTop = yOf(670), bBot = yOf(660);
+        svg += `<rect x="${padL}" y="${bTop}" width="${plotW}" height="${Math.max(6, bBot - bTop)}" fill="rgba(91,192,235,0.13)" stroke="rgba(91,192,235,0.32)" stroke-dasharray="3 3" stroke-width="0.8"/>`;
+        svg += `<text x="${W - padR + 6}" y="${(bTop + bBot)/2 + 3.5}" fill="#5bc0eb" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">660~670 缺口区</text>`;
+      }
+
+      // Historical price area + line or candlesticks
+      if (sym === "SPY") {
+        // Draw crisp candlesticks + subtle close polyline
+        const candleW = Math.max(6, Math.min(13, (plotW / totalSlots) * 0.56));
+        rows.forEach((r, i) => {
+          const cx = xOf(i);
+          const up = r.close >= (r.o || r.close);
+          const col = up ? "#36c99b" : "#ec6d76";
+          const yH = yOf(r.h || r.close), yL = yOf(r.l || r.close);
+          const yO = yOf(r.o || r.close), yC = yOf(r.close);
+          svg += `<line x1="${cx}" y1="${yH}" x2="${cx}" y2="${yL}" stroke="${col}" stroke-width="1.3" opacity="0.85"/>`;
+          svg += `<rect x="${cx - candleW/2}" y="${Math.min(yO, yC)}" width="${candleW}" height="${Math.max(2.2, Math.abs(yC - yO))}" rx="1.2" fill="${col}" opacity="0.9"/>`;
+        });
+      } else {
+        const pts = rows.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.close).toFixed(1)}`).join(" ");
+        const firstX = xOf(0).toFixed(1), lastX = xOf(histN - 1).toFixed(1);
+        const baseY = (padT + priceH).toFixed(1);
+        svg += `<polygon points="${firstX},${baseY} ${pts} ${lastX},${baseY}" fill="url(#areaCyan)"/>`;
+        svg += `<polyline points="${pts}" fill="none" stroke="#5bc0eb" stroke-width="2.2" stroke-linejoin="round"/>`;
+        rows.forEach((r, i) => {
+          svg += `<circle cx="${xOf(i)}" cy="${yOf(r.close)}" r="3.2" fill="#0e1726" stroke="#5bc0eb" stroke-width="1.8"/>`;
+        });
+      }
+
+      // Latest close pulsing beacon
+      const lastIdx = histN - 1;
+      const lx = xOf(lastIdx), ly = yOf(rows[lastIdx].close);
+      svg += `<circle cx="${lx}" cy="${ly}" r="6.5" fill="rgba(236,109,118,0.22)"/>`;
+      svg += `<circle cx="${lx}" cy="${ly}" r="3.4" fill="#ec6d76" stroke="#050912" stroke-width="1.3"/>`;
+
+      // Forward Scenario Paths (SPY)
+      if (showScenarios && scenarios.length) {
+        scenarios.forEach(sc => {
+          const color = sc.tone === "bear" ? "#ec6d76" : sc.tone === "bull" ? "#36c99b" : "#e6b463";
+          const isHl = state.highlightedScenario === sc.id;
+          const sw = isHl ? 2.8 : 1.7;
+          const op = isHl ? 1 : 0.45;
+          const pathPts = sc.points.map((p, idx) => `${xOf(lastIdx + idx).toFixed(1)},${yOf(p).toFixed(1)}`).join(" ");
+          svg += `<polyline points="${pathPts}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-dasharray="${isHl ? "6 4" : "4 4"}" opacity="${op}" stroke-linecap="round"/>`;
+          const endX = xOf(lastIdx + sc.points.length - 1);
+          const endY = yOf(sc.points[sc.points.length - 1]);
+          svg += `<circle cx="${endX}" cy="${endY}" r="${isHl ? 4.5 : 3.2}" fill="${color}" opacity="${op}"/>`;
+          svg += `<text x="${endX - 6}" y="${endY - 8}" text-anchor="end" fill="${color}" opacity="${isHl ? 1 : 0.72}" font-size="10.5" font-weight="700">路径${sc.id} (${sc.prob}%)</text>`;
+        });
+      }
+
+      // Volume Histogram underneath (SPY)
+      if (volH > 0) {
+        const volTop = padT + priceH + 12;
+        const maxVol = Math.max(...rows.map(r => r.vol || 0), 1);
+        svg += `<line x1="${padL}" y1="${volTop}" x2="${W - padR}" y2="${volTop}" stroke="rgba(145,176,214,0.12)"/>`;
+        svg += `<text x="${padL - 8}" y="${volTop + 12}" text-anchor="end" fill="#687e99" font-size="9.5">量能</text>`;
+        const barW = Math.max(5, Math.min(11, (plotW / totalSlots) * 0.5));
+        rows.forEach((r, i) => {
+          const cx = xOf(i);
+          const bh = ((r.vol || 0) / maxVol) * (volH - 6);
+          const col = (r.chg || 0) >= 0 ? "rgba(54,201,155,0.52)" : "rgba(236,109,118,0.62)";
+          svg += `<rect x="${cx - barW/2}" y="${volTop + volH - bh}" width="${barW}" height="${bh}" rx="1.5" fill="${col}"/>`;
+        });
+      }
+
+      // X-axis date ticks
+      const xAxisY = H - 10;
+      const step = Math.max(1, Math.ceil(histN / 6));
+      rows.forEach((r, i) => {
+        if (i % step === 0 || i === histN - 1) {
+          svg += `<text x="${xOf(i)}" y="${xAxisY}" text-anchor="middle" fill="#687e99" font-size="10" font-family="ui-monospace,monospace">${r.date.slice(5)}</text>`;
+        }
+      });
+      if (showScenarios) {
+        futureLabels.forEach((lbl, idx) => {
+          if (idx === 2 || idx === futureLabels.length - 1) {
+            svg += `<text x="${xOf(histN + idx)}" y="${xAxisY}" text-anchor="middle" fill="#5bc0eb" font-size="10" font-family="ui-monospace,monospace">${lbl}</text>`;
+          }
+        });
+      }
+
+      // Interactive hover hit strips
+      rows.forEach((r, i) => {
+        const cx = xOf(i);
+        const hw = plotW / Math.max(totalSlots, 8);
+        svg += `<rect x="${cx - hw/2}" y="${padT}" width="${hw}" height="${H - padT - padB}" fill="transparent" class="sc-hit" data-idx="${i}" style="cursor:crosshair;"/>`;
+      });
+
+      svg += `</svg>`;
+      mount.innerHTML = svg;
+
+      // Legend
+      legend.innerHTML = showScenarios
+        ? `
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径B 破位回补660~670 (60%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>路径A 收复690放量反转 (25%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>路径C 缩量弱反抽陷阱 (15%)</span>
+          <span class="legend-item" style="margin-left:auto;color:var(--text-3)">悬停 K 线查看当日收盘、量能与事件</span>
+        `
+        : `<span class="legend-item"><span class="legend-swatch" style="background:var(--cyan)"></span>${sym} 官方收盘价轨迹</span><span class="legend-item" style="margin-left:auto;color:var(--text-3)">切换回 SPY 查看 A姐 独立点位与多路径剧本</span>`;
+
+      // Bind tooltip
+      const tooltip = document.getElementById("scenarioTooltip");
+      mount.querySelectorAll(".sc-hit").forEach(el => {
+        el.addEventListener("mouseenter", e => {
+          const r = rows[Number(el.dataset.idx)];
+          tooltip.innerHTML = `
+            <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:4px;">
+              <strong class="mono">${r.date}</strong>
+              <span class="mono ${chgClass(r.chg)}" style="font-weight:700">${fmtPct(r.chg)}</span>
+            </div>
+            <div class="mono" style="font-size:13px;font-weight:700;margin-bottom:4px;">${sym}: ${sym === "SPY" || sym === "QQQ" ? "$" : ""}${fmtNum(r.close)}</div>
+            ${r.o ? `<div class="mono" style="font-size:11px;color:var(--text-3);margin-bottom:4px;">开 ${fmtNum(r.o)} · 高 ${fmtNum(r.h)} · 低 ${fmtNum(r.l)}</div>` : ""}
+            ${r.vol ? `<div class="mono" style="font-size:11px;color:var(--text-2);margin-bottom:4px;">SPY成交量：${r.vol.toFixed(1)}M</div>` : ""}
+            <div style="font-size:11.5px;color:var(--text-2);border-top:1px solid var(--border);padding-top:5px;">${r.note || ""}</div>
+          `;
+          tooltip.style.opacity = "1";
+        });
+        el.addEventListener("mousemove", e => {
+          const rect = mount.parentElement.getBoundingClientRect();
+          let left = e.clientX - rect.left + 14;
+          if (left + 250 > rect.width) left = e.clientX - rect.left - 255;
+          let top = Math.max(8, e.clientY - rect.top - 30);
+          tooltip.style.left = left + "px";
+          tooltip.style.top = top + "px";
+        });
+        el.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
+      });
+    }
+
+    function renderScenarioCards() {
+      const shortFc = state.data.forecasts.find(f => f.id === "fc-alpha-20261213-short");
+      const mount = document.getElementById("scenarioCards");
+      if (!shortFc) return;
+      mount.innerHTML = shortFc.scenarios.map(sc => {
+        const isAct = state.highlightedScenario === sc.id ? " active" : "";
+        const probColor = sc.tone === "bear" ? "var(--bear)" : sc.tone === "bull" ? "var(--bull)" : "var(--amber)";
+        return `
+          <div class="scenario-card sc-${sc.tone}${isAct}" onclick="selectScenario('${sc.id}')">
+            <div class="sc-head">
+              <span class="sc-name">${sc.name}</span>
+              <span class="sc-prob" style="color:${probColor}">${sc.prob}%</span>
+            </div>
+            <div class="sc-trigger"><strong>触发：</strong>${sc.trigger}</div>
+            <div class="sc-target">${sc.pathDesc}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       8. CHART 2: PRICE LADDER & KEY LEVEL DISTANCE GAUGE
+       ============================================================ */
+    function renderPriceLadder() {
+      const latestSpy = state.data.marketHistory[state.data.marketHistory.length - 1].spy;
+      const levels = [
+        { price: 719.0, label: "718.3~719.7", desc: "上周双重支撑（已失守转强阻）", badge: "已破", cls: "badge-slate" },
+        { price: 713.0, label: "711.43~714.55", desc: "3点空头缺口（多头套牢压制）", badge: "未补缺口", cls: "badge-bear" },
+        { price: 690.0, label: "690.00", desc: "A姐下周第一道生死防线", badge: "刚跌破", cls: "badge-bear", breached: true },
+        { price: latestSpy, label: fmtNum(latestSpy), desc: "12/15 美东最新收盘价（当前位置）", badge: "当前现价", cls: "badge-cyan", isNow: true },
+        { price: 675.5, label: "678~673", desc: "690 失守后的小支撑缓冲带", badge: "弱支撑", cls: "badge-amber" },
+        { price: 665.0, label: "660~670", desc: "4/8 缺口区（660 = 高点回撤15%）", badge: "核心目标", cls: "badge-cyan" }
+      ];
+      const el = document.getElementById("priceLadder");
+      el.innerHTML = levels.map(lv => {
+        const dist = ((lv.price - latestSpy) / latestSpy) * 100;
+        const rowCls = lv.isNow ? " is-now" : lv.breached ? " is-breached" : "";
+        return `
+          <div class="ladder-row${rowCls}">
+            <div class="ladder-price" style="color:${lv.isNow ? "var(--cyan)" : lv.breached ? "var(--bear)" : "var(--text)"}">${lv.label}</div>
+            <div>
+              <div style="color:var(--text);font-weight:600;font-size:12px;">${lv.desc}</div>
+              <span class="badge ${lv.cls}" style="margin-top:3px;">${lv.badge}</span>
+            </div>
+            <div class="ladder-dist ${lv.isNow ? "" : dist > 0 ? "up" : "down"}">
+              ${lv.isNow ? "基准 0.0%" : fmtPct(dist)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHorizonQuickCards() {
+      const mount = document.getElementById("horizonQuickCards");
+      const list = state.data.forecasts.slice(0, 3);
+      mount.innerHTML = list.map(fc => {
+        const val = getValidityInfo(fc);
+        return `
+          <div style="padding:11px 13px;border-radius:11px;background:var(--surface-well);border:1px solid var(--border);margin-bottom:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                ${horizonBadge(fc.horizon)}
+                <strong style="font-size:12.5px;color:var(--text)">${fc.bloggerName}</strong>
+              </div>
+              <span class="badge ${val.badgeClass}">${val.label}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text);font-weight:600;margin-bottom:3px;">${fc.title}</div>
+            <div style="font-size:11.5px;color:var(--text-3);">有效期：${fc.validFrom} ~ ${fc.validUntil} · ${fc.stanceLabel}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       9. CHART 3: DUAL INDEX RELATIVE PERFORMANCE + VIX
+       ============================================================ */
+    function renderDualIndexChart() {
+      const mount = document.getElementById("dualIndexMount");
+      const rows = state.data.marketHistory.filter(d => d.spx != null && d.ixic != null);
+      if (rows.length < 2) return;
+
+      const baseSpx = rows[0].spx;
+      const baseIxic = rows[0].ixic;
+      const pts = rows.map(r => ({
+        date: r.date,
+        spxRet: ((r.spx - baseSpx) / baseSpx) * 100,
+        ixicRet: ((r.ixic - baseIxic) / baseIxic) * 100,
+        vix: r.vix
+      }));
+
+      const W = 540, H = 225, padL = 50, padR = 42, padT = 18, padB = 28;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const xOf = i => padL + 10 + (i / (pts.length - 1)) * (pW - 20);
+
+      const allRet = pts.flatMap(p => [p.spxRet, p.ixicRet, 0]);
+      const minR = Math.min(...allRet) - 0.8;
+      const maxR = Math.max(...allRet) + 0.8;
+      const yR = v => padT + ((maxR - v) / (maxR - minR)) * pH;
+      const yVix = v => padT + ((30 - v) / (30 - 15)) * pH;
+
+      let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+      // Zero line
+      svg += `<line x1="${padL}" y1="${yR(0)}" x2="${W - padR}" y2="${yR(0)}" stroke="rgba(145,176,214,0.25)" stroke-dasharray="3 3"/>`;
+      [-5, -2.5, 0, 2.5].forEach(tick => {
+        if (tick >= minR && tick <= maxR) {
+          svg += `<text x="${padL - 6}" y="${yR(tick) + 3.5}" text-anchor="end" fill="#687e99" font-size="10" font-family="ui-monospace,monospace">${tick > 0 ? "+" : ""}${tick}%</text>`;
+        }
+      });
+
+      // VIX bars / line on right axis
+      const vixPts = pts.map((p, i) => p.vix ? `${xOf(i).toFixed(1)},${yVix(p.vix).toFixed(1)}` : null).filter(Boolean);
+      if (vixPts.length > 1) {
+        svg += `<polyline points="${vixPts.join(" ")}" fill="none" stroke="#e6b463" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85"/>`;
+        pts.forEach((p, i) => {
+          if (p.vix) svg += `<circle cx="${xOf(i)}" cy="${yVix(p.vix)}" r="2.8" fill="#e6b463"/>`;
+        });
+      }
+      [18, 24, 28].forEach(v => {
+        svg += `<text x="${W - padR + 6}" y="${yVix(v) + 3.5}" fill="#b38d4c" font-size="9.5" font-family="ui-monospace,monospace">${v}</text>`;
+      });
+
+      // SPX & IXIC lines
+      svg += `<polyline points="${pts.map((p, i) => `${xOf(i).toFixed(1)},${yR(p.spxRet).toFixed(1)}`).join(" ")}" fill="none" stroke="#5bc0eb" stroke-width="2.2"/>`;
+      svg += `<polyline points="${pts.map((p, i) => `${xOf(i).toFixed(1)},${yR(p.ixicRet).toFixed(1)}`).join(" ")}" fill="none" stroke="#36c99b" stroke-width="2.2"/>`;
+
+      pts.forEach((p, i) => {
+        svg += `<circle cx="${xOf(i)}" cy="${yR(p.spxRet)}" r="3" fill="#0e1726" stroke="#5bc0eb" stroke-width="1.6"/>`;
+        svg += `<circle cx="${xOf(i)}" cy="${yR(p.ixicRet)}" r="3" fill="#0e1726" stroke="#36c99b" stroke-width="1.6"/>`;
+        if (i === 0 || i === pts.length - 1 || i % 2 === 0) {
+          svg += `<text x="${xOf(i)}" y="${H - 8}" text-anchor="middle" fill="#687e99" font-size="9.5" font-family="ui-monospace,monospace">${p.date.slice(5)}</text>`;
+        }
+      });
+
+      svg += `</svg>`;
+      mount.innerHTML = svg;
+    }
+
+    /* ============================================================
+       10. VIEW 2: MULTI-BLOGGER COMPARISON MATRIX
+       ============================================================ */
+    function renderCompareView() {
+      const list = getFilteredForecasts();
+      document.getElementById("compareFilterSummary").textContent = `当前筛选：${list.length} 条观点（${state.showExpired ? "含已过期" : "仅生效中"}）`;
+
+      const tbody = document.getElementById("compareTbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-3);">当前筛选条件下暂无匹配观点，可切换周期筛选或点击右上角录入新观点。</td></tr>`;
+      } else {
+        tbody.innerHTML = list.map(fc => {
+          const val = getValidityInfo(fc);
+          const pctPos = Math.max(4, Math.min(96, ((fc.stanceScore + 100) / 200) * 100));
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:700;color:var(--text);">${fc.bloggerName}</div>
+                <div style="font-size:11px;color:var(--cyan);margin-top:3px;">${fc.system}</div>
+              </td>
+              <td>
+                ${horizonBadge(fc.horizon)}
+                <div style="font-size:11px;color:var(--text-3);margin-top:4px;">${fc.validFrom} ~ ${fc.validUntil}</div>
+              </td>
+              <td>
+                <div class="stance-meter">
+                  <div style="margin-bottom:3px;">${stanceBadge(fc.stanceScore, fc.stanceLabel)}</div>
+                  <div class="stance-track"><div class="stance-marker" style="left:${pctPos}%"></div></div>
+                  <div class="stance-labels"><span>极空</span><span>中性</span><span>极多</span></div>
+                </div>
+              </td>
+              <td>
+                ${(fc.keyLevels || []).map(k => `<div style="margin-bottom:3px;"><span style="color:var(--text);font-weight:600;" class="mono">${k.value}</span> <span style="font-size:11px;color:var(--text-3)">${k.label}</span></div>`).join("")}
+              </td>
+              <td>
+                ${(fc.scenarios || []).map(s => `<div style="margin-bottom:5px;"><span class="badge badge-${s.tone}" style="margin-right:4px;">${s.prob}%</span><span style="color:var(--text)">${s.name}</span></div>`).join("")}
+              </td>
+              <td style="max-width:220px;">${fc.actionAdvice}</td>
+              <td>
+                <span class="badge ${val.badgeClass}">${val.label}</span>
+                <div style="font-size:11px;color:var(--text-3);margin-top:4px;">发布：${fc.publishedAt}</div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Detailed Cards
+      const cardsMount = document.getElementById("forecastCardsMount");
+      cardsMount.innerHTML = list.map(fc => {
+        const val = getValidityInfo(fc);
+        const blogger = state.data.bloggers.find(b => b.id === fc.bloggerId) || { color: "#5bc0eb", shortName: fc.bloggerName.slice(0, 2) };
+        return `
+          <article class="forecast-card ${val.status === "expired" ? "is-expired" : ""}">
+            <div class="fc-top">
+              <div style="display:flex;gap:12px;align-items:flex-start;">
+                <div class="blogger-avatar" style="background:${blogger.color}22;color:${blogger.color};border:1px solid ${blogger.color}55;">
+                  ${blogger.shortName}
+                </div>
+                <div>
+                  <div style="font-size:15.5px;font-weight:700;color:var(--text);">${fc.title}</div>
+                  <div class="fc-meta-row">
+                    <span style="font-size:12px;color:var(--text-2);font-weight:600;">${fc.bloggerName}</span>
+                    ${horizonBadge(fc.horizon)}
+                    ${stanceBadge(fc.stanceScore, fc.stanceLabel)}
+                    <span class="badge badge-cyan">${fc.system}</span>
+                  </div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge ${val.badgeClass}">${val.label}</span>
+                <div class="mono" style="font-size:11px;color:var(--text-3);margin-top:5px;">有效窗口：${fc.validFrom} → ${fc.validUntil}</div>
+              </div>
+            </div>
+            ${fc.triggerAlert ? `<div class="callout" style="border-left:3px solid var(--bear);background:var(--bear-soft);color:#f5b9be;margin-bottom:12px;"><strong>实盘联动校验：</strong>${fc.triggerAlert}</div>` : ""}
+            <p style="margin:0 0 10px;font-size:13px;color:var(--text-2);">${fc.summary}</p>
+            <ul class="bullet-list">
+              ${(fc.bullets || []).map(b => `<li>${b}</li>`).join("")}
+            </ul>
+            <div class="divider"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;">
+              <div><strong style="color:var(--amber)">操作策略：</strong><span style="color:var(--text-2)">${fc.actionAdvice}</span></div>
+              ${fc.sourceUrl ? `<a href="${fc.sourceUrl}" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">来源：${fc.sourceLabel} ↗</a>` : `<span style="color:var(--text-3)">${fc.sourceLabel || "手动录入"}</span>`}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Standby slots
+      const standbys = state.data.bloggers.filter(b => b.status === "standby");
+      document.getElementById("standbySlots").innerHTML = standbys.map(b => `
+        <div class="roster-card standby">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="color:var(--text);font-size:13.5px;">${b.name}</strong>
+            <span class="badge badge-slate">待投喂素材</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-3);margin-bottom:8px;">${b.note}</div>
+          <button class="btn btn-sm" onclick="openAddModal('${b.name}')">+ 立即录入 ${b.shortName} 观点</button>
+        </div>
+      `).join("");
+    }
+
+    /* ============================================================
+       11. VIEW 3: VALIDITY GANTT TIMELINE
+       ============================================================ */
+    function renderTimelineView() {
+      const mount = document.getElementById("timelineChartMount");
+      const fcs = state.data.forecasts;
+      const startISO = "2026-12-05";
+      const endISO = "2027-04-08";
+      const totalDays = daysBetween(startISO, endISO);
+      const todayISO = getTodayISO();
+
+      const W = 880, rowH = 48, padL = 178, padR = 36, padT = 56, padB = 54;
+      const H = padT + fcs.length * rowH + padB;
+      const pW = W - padL - padR;
+
+      const xDate = d => {
+        const clamped = Math.max(0, Math.min(totalDays, daysBetween(startISO, d)));
+        return padL + (clamped / totalDays) * pW;
+      };
+
+      const tx = xDate(todayISO);
+
+      let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+      // Month ticks (skip any tick within 44px of Today pill to avoid collisions)
+      const ticks = [
+        { d: "2026-12-07", lbl: "12/07" },
+        { d: "2027-01-01", lbl: "2027/01" },
+        { d: "2027-02-01", lbl: "2027/02" },
+        { d: "2027-03-01", lbl: "2027/03" },
+        { d: "2027-04-01", lbl: "2027/04" }
+      ];
+      ticks.forEach(t => {
+        const x = xDate(t.d);
+        svg += `<line x1="${x}" y1="${padT - 8}" x2="${x}" y2="${H - padB}" stroke="rgba(145,176,214,0.10)"/>`;
+        if (Math.abs(x - tx) > 42) {
+          svg += `<text x="${x}" y="${padT - 14}" text-anchor="middle" fill="#687e99" font-size="10.5" font-family="ui-monospace,monospace">${t.lbl}</text>`;
+        }
+      });
+
+      // Forecast bars
+      fcs.forEach((fc, i) => {
+        const y = padT + i * rowH + 10;
+        const val = getValidityInfo(fc);
+        const x1 = xDate(fc.validFrom);
+        const x2 = xDate(fc.validUntil);
+        const barW = Math.max(18, x2 - x1);
+        const barCol = val.status === "expired" ? "#687e99" : fc.horizon === "short" ? "#ec6d76" : fc.horizon === "medium" ? "#e6b463" : "#4db8b8";
+        const bObj = state.data.bloggers.find(b => b.id === fc.bloggerId);
+        const shortBlogger = bObj ? bObj.shortName : fc.bloggerName.slice(0, 6);
+        const hText = fc.horizon === "short" ? "短期 (1-2周)" : fc.horizon === "medium" ? "中期 (1-3月)" : "长期 (6月+)";
+
+        svg += `<text x="${padL - 12}" y="${y + 13}" text-anchor="end" fill="#dce6f2" font-size="11.5" font-weight="600">${shortBlogger} · ${hText}</text>`;
+        svg += `<text x="${padL - 12}" y="${y + 27}" text-anchor="end" fill="#687e99" font-size="10" font-family="ui-monospace,monospace">${fc.validFrom.slice(5)} → ${fc.validUntil.slice(5)}</text>`;
+
+        svg += `<rect x="${x1}" y="${y + 3}" width="${barW}" height="20" rx="6" fill="${barCol}" fill-opacity="0.24" stroke="${barCol}" stroke-width="1.2"/>`;
+        // Place status text cleanly inside wide bars, or to the right of narrow short-term bars
+        const labelX = barW >= 135 ? (x1 + 10) : (x1 + barW + 10);
+        const labelCol = barW >= 135 ? "#dce6f2" : barCol;
+        svg += `<text x="${Math.min(W - padR - 4, labelX)}" y="${y + 16.5}" fill="${labelCol}" font-size="10.5" font-weight="600">${val.label}</text>`;
+      });
+
+      // Today marker line
+      svg += `<line x1="${tx}" y1="${padT - 12}" x2="${tx}" y2="${H - padB}" stroke="#5bc0eb" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+      svg += `<rect x="${tx - 38}" y="8" width="76" height="19" rx="5" fill="rgba(91,192,235,0.22)" stroke="#5bc0eb"/>`;
+      svg += `<text x="${tx}" y="21" text-anchor="middle" fill="#bce8fa" font-size="10" font-weight="700">今日 ${todayISO.slice(5)}</text>`;
+
+      // Macro event diamonds along bottom with staggered label rows to prevent any overlap
+      const evY = H - padB + 16;
+      state.data.macroEvents.forEach((ev, idx) => {
+        const x = xDate(ev.date);
+        const c = ev.tone === "bear" ? "#ec6d76" : ev.tone === "bull" ? "#36c99b" : ev.tone === "amber" ? "#e6b463" : "#5bc0eb";
+        const staggerY = idx % 2 === 0 ? evY + 16 : evY + 31;
+        const anchor = idx === 0 ? "start" : idx === state.data.macroEvents.length - 1 ? "end" : "middle";
+        const txOff = idx === 0 ? -4 : idx === state.data.macroEvents.length - 1 ? 4 : 0;
+        svg += `<line x1="${x}" y1="${H - padB}" x2="${x}" y2="${evY - 5}" stroke="${c}" stroke-opacity="0.35" stroke-dasharray="2 2"/>`;
+        svg += `<polygon points="${x},${evY - 5} ${x + 5},${evY} ${x},${evY + 5} ${x - 5},${evY}" fill="${c}"/>`;
+        svg += `<text x="${x + txOff}" y="${staggerY}" text-anchor="${anchor}" fill="${c}" font-size="9.5" font-weight="600">${ev.date.slice(5)} ${ev.label}</text>`;
+      });
+
+      svg += `</svg>`;
+      mount.innerHTML = svg;
+
+      // Table
+      document.getElementById("validityTbody").innerHTML = fcs.map(fc => {
+        const val = getValidityInfo(fc);
+        return `
+          <tr>
+            <td><strong style="color:var(--text)">${fc.title}</strong><div style="font-size:11px;color:var(--text-3);margin-top:2px;">${fc.bloggerName} · ${fc.system}</div></td>
+            <td>${horizonBadge(fc.horizon)}</td>
+            <td class="mono nowrap">${fc.publishedAt}</td>
+            <td class="mono nowrap">${fc.validFrom} ~ ${fc.validUntil}</td>
+            <td class="mono nowrap">${val.rem >= 0 ? val.rem + " 天" : "超期 " + Math.abs(val.rem) + " 天"}</td>
+            <td><span class="badge ${val.badgeClass}">${val.label}</span>${fc.triggerAlert ? `<div style="font-size:11px;color:#f5b4b9;margin-top:4px;">${fc.triggerAlert}</div>` : ""}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       12. VIEW 4: DAILY MARKET CLOSE LEDGER & VOLUME CHART
+       ============================================================ */
+    function renderMarketView() {
+      const rows = state.data.marketHistory;
+      // Volume SVG Chart
+      const W = 860, H = 200, padL = 46, padR = 20, padT = 18, padB = 30;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const maxV = Math.max(...rows.map(r => r.spyVol || 0), 1);
+      const bw = Math.max(12, Math.min(28, (pW / rows.length) * 0.62));
+
+      let svg = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">`;
+      [50, 100, 150].forEach(v => {
+        if (v <= maxV * 1.1) {
+          const y = padT + pH - (v / maxV) * pH;
+          svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(145,176,214,0.09)"/>`;
+          svg += `<text x="${padL - 6}" y="${y + 3.5}" text-anchor="end" fill="#687e99" font-size="10" font-family="ui-monospace,monospace">${v}M</text>`;
+        }
+      });
+
+      rows.forEach((r, i) => {
+        const cx = padL + ((i + 0.5) / rows.length) * pW;
+        const bh = ((r.spyVol || 0) / maxV) * pH;
+        const up = (r.spyChg || 0) >= 0;
+        const col = up ? "#36c99b" : "#ec6d76";
+        svg += `<rect x="${cx - bw/2}" y="${padT + pH - bh}" width="${bw}" height="${bh}" rx="3" fill="${col}" fill-opacity="0.72"/>`;
+        svg += `<text x="${cx}" y="${padT + pH - bh - 4}" text-anchor="middle" fill="${col}" font-size="9.5" font-family="ui-monospace,monospace">${r.spyVol ? r.spyVol.toFixed(0) : ""}</text>`;
+        svg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="#687e99" font-size="9.5" font-family="ui-monospace,monospace">${r.date.slice(5)}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("volumeChartMount").innerHTML = svg;
+
+      // Table (descending)
+      const rev = [...rows].reverse();
+      document.getElementById("marketTbody").innerHTML = rev.map(r => `
+        <tr>
+          <td class="mono nowrap" style="color:var(--text);font-weight:600;">${r.date}</td>
+          <td class="mono nowrap">${fmtNum(r.spx)} <span class="${chgClass(r.spxChg)}" style="font-size:11px;">${r.spxChg != null ? fmtPct(r.spxChg) : ""}</span></td>
+          <td class="mono nowrap" style="color:var(--text)">$${fmtNum(r.spy)} <span class="${chgClass(r.spyChg)}" style="font-size:11px;">${fmtPct(r.spyChg)}</span></td>
+          <td class="mono nowrap">${fmtNum(r.ixic)} <span class="${chgClass(r.ixicChg)}" style="font-size:11px;">${r.ixicChg != null ? fmtPct(r.ixicChg) : ""}</span></td>
+          <td class="mono nowrap">$${fmtNum(r.qqq)} <span class="${chgClass(r.qqqChg)}" style="font-size:11px;">${fmtPct(r.qqqChg)}</span></td>
+          <td class="mono nowrap">${r.dji ? fmtNum(r.dji) : "--"}</td>
+          <td class="mono nowrap" style="color:${r.vix >= 25 ? "var(--bear)" : r.vix >= 20 ? "var(--amber)" : "var(--text-2)"}">${r.vix ? fmtNum(r.vix) : "--"}</td>
+          <td class="mono nowrap">${r.spyVol ? r.spyVol.toFixed(1) + "M" : "--"}</td>
+          <td style="max-width:300px;font-size:12px;">${r.note || ""}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* ============================================================
+       13. VIEW 5: STOCK RISK RADAR & ASR CHECKLIST
+       ============================================================ */
+    function renderStocksView() {
+      document.getElementById("indexDivCards").innerHTML = state.data.indexDivergence.map(ix => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:14px;color:var(--text)">${ix.name}</strong>
+            <span class="badge badge-${ix.tone}">${ix.status}</span>
+          </div>
+          <div class="mono" style="font-size:12px;color:var(--cyan);margin-bottom:6px;">${ix.latest}</div>
+          <div style="font-size:12.5px;color:var(--text-2);">${ix.detail}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("stockRiskGrid").innerHTML = state.data.stocks.map(st => {
+        let extra = "";
+        if (st.threeZone) {
+          extra = `
+            <div class="zone-bar">
+              <div style="width:33.3%;background:rgba(54,201,155,0.45)"></div>
+              <div style="width:33.4%;background:rgba(230,180,99,0.35)"></div>
+              <div style="width:33.3%;background:rgba(236,109,118,0.52)"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-3);" class="mono">
+              <span style="color:var(--bull)">${st.threeZone.buy}</span>
+              <span style="color:var(--amber)">${st.threeZone.mid}</span>
+              <span style="color:var(--bear)">${st.threeZone.sell}</span>
+            </div>
+          `;
+        } else if (st.ladder) {
+          extra = `<div style="margin-top:10px;display:flex;flex-direction:column;gap:5px;">` +
+            st.ladder.map(l => `
+              <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
+                <span style="width:105px;color:var(--text-3);">${l.label}</span>
+                <div style="flex:1;height:6px;background:var(--surface-well);border-radius:99px;overflow:hidden;">
+                  <div style="width:${l.pct}%;height:100%;background:${l.color};border-radius:99px;"></div>
+                </div>
+                <span class="mono" style="width:60px;text-align:right;color:var(--text);font-weight:600;">${l.val}</span>
+              </div>
+            `).join("") + `</div>`;
+        } else if (st.levels) {
+          extra = `<div style="margin-top:10px;"><span class="badge badge-slate mono">${st.levels}</span></div>`;
+        }
+
+        return `
+          <div class="stock-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <div>
+                <span class="mono" style="font-size:15px;font-weight:700;color:var(--text);">${st.ticker}</span>
+                <span style="font-size:12.5px;color:var(--text-3);margin-left:6px;">${st.name}</span>
+              </div>
+              <span class="badge badge-${st.tone}">${st.risk}</span>
+            </div>
+            <div style="font-size:12px;color:${st.tone === "bear" ? "#f4b4b9" : "var(--amber)"};margin-bottom:6px;font-weight:600;">${st.liveNote}</div>
+            <div style="font-size:12.5px;color:var(--text-2);">${st.summary}</div>
+            ${extra}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("asrTbody").innerHTML = state.data.asrChecklist.map(a => `
+        <tr>
+          <td style="color:var(--text);">${a.raw}</td>
+          <td class="mono" style="color:var(--cyan);">${a.action}</td>
+          <td>${a.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    function toggleAsrTable() {
+      const wrap = document.getElementById("asrTableWrap");
+      const btn = document.getElementById("btnToggleAsr");
+      const open = wrap.style.display === "none";
+      wrap.style.display = open ? "block" : "none";
+      btn.textContent = open ? "收起核对表" : `展开核对表 (${state.data.asrChecklist.length}项)`;
+    }
+
+    /* ============================================================
+       14. VIEW 6: ROSTER & DATA IMPORT/EXPORT
+       ============================================================ */
+    function renderRosterView() {
+      document.getElementById("fullRosterGrid").innerHTML = state.data.bloggers.map(b => {
+        const cnt = state.data.forecasts.filter(f => f.bloggerId === b.id || f.bloggerName === b.name).length;
+        return `
+          <div class="roster-card ${b.status === "standby" ? "standby" : ""}">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <div class="blogger-avatar" style="background:${b.color}22;color:${b.color};border:1px solid ${b.color}55;">${b.shortName}</div>
+              <div>
+                <div style="font-weight:700;color:var(--text);font-size:14px;">${b.name}</div>
+                <div style="font-size:11px;color:var(--text-3);">${b.channel}</div>
+              </div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <span class="badge ${b.status === "active" ? "badge-bull" : "badge-slate"}">${b.status === "active" ? `已收录 ${cnt} 条观点` : "待接入素材"}</span>
+            </div>
+            <div style="font-size:12px;color:var(--cyan);margin-bottom:4px;">体系：${b.system}</div>
+            <div style="font-size:12px;color:var(--text-2);margin-bottom:8px;">风格：${b.style}</div>
+            <div style="font-size:11.5px;color:var(--text-3);">${b.note}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       15. MODALS & LOCAL DATA ENTRY
+       ============================================================ */
+    function openAddModal(presetBlogger) {
+      const today = getTodayISO();
+      const nextWeek = new Date(new Date(today + "T00:00:00Z").getTime() + 7 * 86400000).toISOString().slice(0, 10);
+      document.getElementById("fPubDate").value = today;
+      document.getElementById("fValidUntil").value = nextWeek;
+      document.getElementById("fBlogger").value = presetBlogger || "";
+      document.getElementById("addModal").classList.add("open");
+    }
+
+    function closeAddModal() {
+      document.getElementById("addModal").classList.remove("open");
+    }
+
+    function submitForecast(e) {
+      e.preventDefault();
+      const bName = document.getElementById("fBlogger").value.trim();
+      const sys = document.getElementById("fSystem").value.trim();
+      const horizon = document.getElementById("fHorizon").value;
+      const stanceScore = Number(document.getElementById("fStance").value);
+      const pubDate = document.getElementById("fPubDate").value;
+      const validUntil = document.getElementById("fValidUntil").value;
+      const title = document.getElementById("fTitle").value.trim();
+      const levelsRaw = document.getElementById("fLevels").value.trim();
+      const scenariosRaw = document.getElementById("fScenarios").value.trim();
+      const action = document.getElementById("fAction").value.trim();
+
+      // Match or create blogger
+      let blogger = state.data.bloggers.find(b => b.name === bName || b.shortName === bName);
+      if (!blogger) {
+        blogger = {
+          id: "b-" + Date.now(),
+          name: bName,
+          shortName: bName.slice(0, 2),
+          channel: "用户手动录入",
+          color: "#5bc0eb",
+          system: sys,
+          style: "自定义跟踪",
+          status: "active",
+          note: "手动添加的独立博主点位体系。"
+        };
+        state.data.bloggers.push(blogger);
+      } else {
+        blogger.status = "active";
+        if (sys) blogger.system = sys;
+      }
+
+      const keyLevels = levelsRaw ? levelsRaw.split(/[,，]/).map(s => ({ label: "关键位", value: s.trim(), type: "pivot" })) : [];
+      const scenarios = scenariosRaw ? scenariosRaw.split("\n").filter(Boolean).map((line, idx) => {
+        const parts = line.split("|").map(x => x.trim());
+        return {
+          id: "U" + (idx + 1),
+          name: parts[0] || "剧本" + (idx + 1),
+          prob: parseInt(parts[1], 10) || 50,
+          tone: stanceScore < -15 ? "bear" : stanceScore > 15 ? "bull" : "amber",
+          trigger: parts[2] || "",
+          pathDesc: parts[2] || ""
+        };
+      }) : [];
+
+      const stanceLabel = stanceScore <= -40 ? "明显偏空" : stanceScore < -10 ? "谨慎偏空" : stanceScore <= 10 ? "中性震荡" : stanceScore < 40 ? "温和偏多" : "坚定看多";
+
+      state.data.forecasts.unshift({
+        id: "fc-user-" + Date.now(),
+        bloggerId: blogger.id,
+        bloggerName: blogger.name,
+        system: sys,
+        benchmark: sys,
+        horizon,
+        horizonLabel: horizon === "short" ? "短期预判" : horizon === "medium" ? "中期预判" : "长期定位",
+        publishedAt: pubDate,
+        validFrom: pubDate,
+        validUntil,
+        sourceLabel: "工作台手动录入",
+        stanceScore,
+        stanceLabel,
+        title,
+        summary: title,
+        keyLevels,
+        scenarios,
+        actionAdvice: action || "按关键位纪律执行",
+        bullets: scenarios.map(s => `<strong>${s.name}（${s.prob}%）：</strong>${s.pathDesc}`)
+      });
+
+      saveData();
+      closeAddModal();
+      document.getElementById("addForecastForm").reset();
+      switchView("compare");
+    }
+
+    function openAddPriceModal() {
+      document.getElementById("pDate").value = getTodayISO();
+      document.getElementById("priceModal").classList.add("open");
+    }
+
+    function closePriceModal() {
+      document.getElementById("priceModal").classList.remove("open");
+    }
+
+    function submitPrice(e) {
+      e.preventDefault();
+      const date = document.getElementById("pDate").value;
+      const spx = Number(document.getElementById("pSpx").value);
+      const spy = Number(document.getElementById("pSpy").value);
+      const ixic = Number(document.getElementById("pIxic").value);
+      const qqq = Number(document.getElementById("pQqq").value);
+      const vix = document.getElementById("pVix").value ? Number(document.getElementById("pVix").value) : null;
+      const note = document.getElementById("pNote").value.trim() || "手动补录收盘价";
+
+      const prev = state.data.marketHistory[state.data.marketHistory.length - 1];
+      const spxChg = prev && prev.spx ? ((spx - prev.spx) / prev.spx) * 100 : 0;
+      const spyChg = prev && prev.spy ? ((spy - prev.spy) / prev.spy) * 100 : 0;
+      const ixicChg = prev && prev.ixic ? ((ixic - prev.ixic) / prev.ixic) * 100 : 0;
+      const qqqChg = prev && prev.qqq ? ((qqq - prev.qqq) / prev.qqq) * 100 : 0;
+
+      const idx = state.data.marketHistory.findIndex(r => r.date === date);
+      const entry = { date, spx, spxChg, spy, spyO: spy, spyH: spy, spyL: spy, spyChg, spyVol: null, ixic, ixicChg, qqq, qqqChg, dji: null, vix, note };
+      if (idx >= 0) state.data.marketHistory[idx] = entry;
+      else state.data.marketHistory.push(entry);
+
+      state.data.marketHistory.sort((a, b) => a.date.localeCompare(b.date));
+      saveData();
+      closePriceModal();
+      renderAll();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `starlight-us-desk-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.forecasts && parsed.marketHistory) {
+            state.data = parsed;
+            saveData();
+            renderAll();
+          }
+        } catch (err) {
+          alert("JSON 格式有误，请确认导入的是本工作台导出的备份文件。");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetLocalData() {
+      if (!confirm("确定重置为云端最新数据？本机手动新增的临时条目将被覆盖。")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      loadData();
+      renderAll();
+    }
+
+    /* ============================================================
+       16. BOOTSTRAP
+       ============================================================ */
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    (function init() {
+      loadData();
+      const savedEye = localStorage.getItem("starlight_eye_mode") || "starlight";
+      setEyeMode(savedEye);
+      initStarfield();
+      updateBjtClock();
+      setInterval(updateBjtClock, 30000);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
