@@ -1275,12 +1275,12 @@
               <div class="card-header">
                 <div>
                   <h2 class="card-title">当前生效观点 · 短 / 中 / 长三轨速览</h2>
-                  <div class="card-sub">按时间周期分层展示 A姐 × Rhino × 猫姐 × Jin，杜绝把短线反弹当成中长期反转</div>
+                  <div class="card-sub">按时间周期分层展示 A姐 × Rhino × 猫姐 × Jin × Victor，杜绝把短线反弹当成中长期反转</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                   <div class="pill-group" role="group" aria-label="周期筛选">
-                    <button class="pill-btn active" data-qtab="short" onclick="setQuickTab('short')">短期(3)</button>
-                    <button class="pill-btn" data-qtab="medium" onclick="setQuickTab('medium')">中期(4)</button>
+                    <button class="pill-btn active" data-qtab="short" onclick="setQuickTab('short')">短期(4)</button>
+                    <button class="pill-btn" data-qtab="medium" onclick="setQuickTab('medium')">中期(5)</button>
                     <button class="pill-btn" data-qtab="long" onclick="setQuickTab('long')">长期(2)</button>
                   </div>
                   <button class="btn btn-sm" onclick="switchView('compare')">完整对比 →</button>
@@ -1482,6 +1482,7 @@
                 <button class="pill-btn" data-sblog="A姐" onclick="setStockBloggerFilter('A姐')">A姐 12/13</button>
                 <button class="pill-btn" data-sblog="猫姐" onclick="setStockBloggerFilter('猫姐')">猫姐 12/14</button>
                 <button class="pill-btn" data-sblog="Jin" onclick="setStockBloggerFilter('Jin')">Jin 12/15</button>
+                <button class="pill-btn" data-sblog="Victor" onclick="setStockBloggerFilter('Victor')">Victor 12/15</button>
               </div>
               <span class="badge badge-cyan">个股点位按博主严格标注</span>
             </div>
@@ -1532,7 +1533,7 @@
           </div>
 
           <div class="callout callout-cyan" style="margin-bottom:16px;">
-            <strong>使用说明：</strong>当前已激活 <strong>A姐 × Rhino × 猫姐 × Jin</strong> 四方独立体系对比（技术面与纯宏观产业链分轨对照）。你既可以点击右上角「+ 录入新观点」直接在浏览器记录，也可以直接把 CM 或已有博主的新复盘笔记发给助手——助手会自动按<strong>短/中/长期</strong>与<strong>独立点位体系</strong>结构化入库并推送至在线网页。
+            <strong>使用说明：</strong>当前已激活 <strong>A姐 × Rhino × 猫姐 × Jin × Victor</strong> 五方独立体系对比（技术点位、期权 Gamma、对冲二腿、宏观估值与9序列量化分轨对照）。你既可以点击右上角「+ 录入新观点」直接在浏览器记录，也可以直接把 CM 或已有博主的新复盘笔记发给助手，自动结构化入库并推送至在线网页。
           </div>
 
           <div class="roster-grid" id="fullRosterGrid"></div>
@@ -1655,7 +1656,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-16 10:50 BJT",
+        updatedAt: "2026-12-16 10:55 BJT",
         asOfDate: "2026-12-16",
         lastMarketDate: "2026-12-15",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -1715,6 +1716,17 @@
           style: "eSLR/GSIB 流动性周期 + 半导体估值方差 + CTA 仓位扭曲",
           status: "active",
           note: "⚠️ 纯宏观与产业链独白，无技术买卖点位；严禁与 A姐(SPY)/Rhino(SPX)/猫姐(QQQ) 技术点位混用。"
+        },
+        {
+          id: "victor",
+          name: "Victor（Victor美股投资）",
+          shortName: "Victor",
+          channel: "Victor美股投资 · Telegram/YouTube",
+          color: "#78b7e8",
+          system: "通道结构9序列 + 双趋势仓位量化 + 五浪时间窗",
+          style: "9序列周线/日线计数 + 历史大底概率统计 + 100%仓位定力",
+          status: "active",
+          note: "⚠️ 以 9 序列计数与时间窗口为核心信号，无固定支撑阻力价格点位，与其它频道严格隔离。"
         }
       ],
       /* Verified historical US market closes (Nov 20 – Dec 15, 2026) */
@@ -2177,6 +2189,100 @@
             "<strong>产业链敏感度排序：</strong>新云（最敏感，受 CDS 冲击）→ ODM / 无晶圆厂如 NVDA（垫资囤货熬着但前端需求在）→ 晶圆代工如台积电（对 27/28 年扩产趋于谨慎）。",
             "<strong>制度性流动性锚：</strong>26 年 Q1 靠 eSLR/GSIB 放出约 5 万亿；28 年 1 月巴塞尔 3.8.3 将 GSIB 惩罚门槛从 0.5 调至 0.1，八大行（8800 亿一类资本）粗略可释放 5000~7000 亿（高盛口径约 1.5 万亿）。"
           ]
+        },
+        {
+          id: "fc-victor-20261215-short",
+          bloggerId: "victor",
+          bloggerName: "Victor（Victor美股投资）",
+          system: "通道结构9序列 + 标普双趋势仓位模型",
+          benchmark: "SPX / VTI / 道指结构",
+          horizon: "short",
+          horizonLabel: "短期 · 日线低9与12/16–17时间窗 (12/15–12/18)",
+          publishedAt: "2026-12-15",
+          validFrom: "2026-12-15",
+          validUntil: "2026-12-18",
+          sourceUrl: "https://www.youtube.com/watch?v=OfRUScn2ERw",
+          sourceLabel: "12/14 & 12/15 复盘（Telegram 群摘要 + YouTube）",
+          stanceScore: 68,
+          stanceLabel: "满仓100% · 周三迎日线低9",
+          triggerAlert: "12/15 标普已达「日线低8 + 本周周线低9」，12/16(周三)迎日线低9，且 VTI 12/16–17 步入「何时见何价」时间窗！",
+          title: "标普本周周线低9 + 12/15日线低8，VTI 道指五浪下跌：12/16–17 迎大底共振窗口，个人仓位 100%",
+          summary: "标普 500 仓位量化模型仍处于「短期趋势之下、长期趋势之下」，但 Victor 个人仓位连续两日保持 100%，并明确指出「大底的概率在增加」：12/14 三大指数日线低7 → 12/15 SPX 日线低8且本周周线低9，叠加 VTI 道指五浪下跌、VTI 16/17 日或又是「何时见何价」的关键变盘日。",
+          keyLevels: [
+            { label: "个人量化仓位", value: "100% 满仓", num: null, type: "sup-major", status: "12/14 & 12/15 连续维持" },
+            { label: "标普趋势状态", value: "短期之下 · 长期之下", num: null, type: "res", status: "仅作模型客观标注" },
+            { label: "日线 9 序列进度", value: "12/14低7 → 12/15低8 → 12/16低9", num: null, type: "pivot", status: "周三(12/16)迎共振低9" },
+            { label: "VTI / 道指时间窗", value: "道指五浪下跌 · 12/16–17", num: null, type: "pivot", status: "何时见何价关键窗口" }
+          ],
+          scenarios: [
+            {
+              id: "VA",
+              name: "路径 V-A · 12/16–17 日线低9 + 周线低9 + 五浪共振见大底",
+              prob: 70,
+              tone: "bull",
+              trigger: "12/16(周三) 形成日线低9，配合本周周线低9与 VTI 道指五浪下跌收尾",
+              pathDesc: "确认大底或重要波段低点成立，SOXX 等强结构半导体率先止跌企稳，100% 满仓收获左侧红利"
+            },
+            {
+              id: "VB",
+              name: "路径 V-B · 小概率序列失效，延后重新确认底部",
+              prob: 30,
+              tone: "amber",
+              trigger: "12/16–17 日线低9未能止跌，重演历史上约 24%（4/17）周线低9失效案例",
+              pathDesc: "保持低9失效后的观察耐心，关注 NVDA 日线底部背离与 SOXX 相对抗跌是否遭到破坏"
+            }
+          ],
+          actionAdvice: "无固定价格点位；个人仓位 100% 拿稳等待大底，紧盯 12/16（周三）三大指数/标普日线低9及 VTI 16/17 日「何时见何价」窗口。",
+          bullets: [
+            "<strong>连续两日量化信号演进：</strong>12/14 三大指数日线低7（重点关注周三低9）→ 12/15 标普日线低8、本周周线低9，序列如期推进。",
+            "<strong>结构背离支撑大底判断：</strong>12/14 指出 NVDA 周线低10、日线底部背离；SOXX 横盘 5 个交易日明显强于道指，「希望是跌无可跌」。",
+            "<strong>VTI 五浪与时间窗：</strong>12/15 指出 VTI 道指呈五浪下跌结构，12/16–17 日对应「何时见何价」变盘窗口，大底概率持续增加。"
+          ]
+        },
+        {
+          id: "fc-victor-20261214-medium",
+          bloggerId: "victor",
+          bloggerName: "Victor（Victor美股投资）",
+          system: "通道结构9序列 · 1990年以来的历史统计",
+          benchmark: "NDX / 纳指100 周线",
+          horizon: "medium",
+          horizonLabel: "中期 · 纳指100周线低9历史大底统计 (2026.12–2027.01)",
+          publishedAt: "2026-12-14",
+          validFrom: "2026-12-14",
+          validUntil: "2027-01-31",
+          sourceUrl: "https://www.youtube.com/watch?v=snC28YjqPAc",
+          sourceLabel: "12/14 复盘 · 纳指100周线低9历史统计",
+          stanceScore: 72,
+          stanceLabel: "周线低9 · 历史胜率76%",
+          triggerAlert: null,
+          title: "纳指100 周线低9（1990年来第18次）：前17次6次大底、7次波段低点、仅4次失效",
+          summary: "Victor 统计 1990 年至今纳斯达克 100 指数周线「低9」共出现 17 次，其中 6 次成为历史大底、7 次成为重要波段低点（合计 13/17 ≈ 76.5% 有效见底），仅 4 次失效；当前正是第 18 次，叠加标普本周周线低9，中线左侧置信度极高。",
+          keyLevels: [
+            { label: "纳指100 周线低9", value: "1990年来第18次", num: null, type: "sup-major", status: "前17次：6大底 + 7波段底 + 4失效" },
+            { label: "标普500 周线同步", value: "本周周线低9", num: null, type: "pivot", status: "双指数周线低9共振" }
+          ],
+          scenarios: [
+            {
+              id: "VM1",
+              name: "历史大概率剧本 · 形成大底或重要波段低点",
+              prob: 76,
+              tone: "bull",
+              trigger: "纳指100 周线低9（第18次）复刻前 17 次中 13 次的有效见底规律",
+              pathDesc: "本周至元旦前后确立中期底部区域，100% 仓位顺应周线级反转展开波段或大级别修复"
+            },
+            {
+              id: "VM2",
+              name: "历史小概率失效剧本 · 复刻4次失效样本",
+              prob: 24,
+              tone: "bear",
+              trigger: "宏观突发冲击导致周线低9失效（如历史 4/17 失效情景）",
+              pathDesc: "趋势继续向下延展，需等待周线级别进一步钝化或更深底部背离"
+            }
+          ],
+          actionAdvice: "基于 1990 年以来 76.5%（13/17）的历史统计胜率，维持 100% 个人仓位应对周线级左侧大底窗口。",
+          bullets: [
+            "<strong>历史样本拆解（1990–2026）：</strong>17 次纳指 100 周线低9中，6 次大底（35.3%）、7 次波段低点（41.2%）、4 次失效（23.5%），本次为第 18 次。"
+          ]
         }
       ],
       indexDivergence: [
@@ -2207,13 +2313,13 @@
           ticker: "NVDA",
           name: "英伟达",
           blogger: "A姐",
-          dualBlogger: "Jin",
-          risk: "A姐警破位 · Jin看垫资熬过",
+          bloggers: ["A姐", "Jin", "Victor"],
+          risk: "A姐破位 · Victor周线低10+背离",
           tone: "bear",
-          liveNote: "⚡ 12/15 实盘应验：大跌 -3.59% 收 $119.18，创年内新低！",
-          summary: "A姐 12/13 预警「处在随时要破位的边缘」，12/15 受出口管制与算力支付条款消息冲击直接破位创年内新低。",
-          maoNote: "Jin 12/15 产业链视角：无晶圆厂/ODM 现阶段需垫资囤货比较怕，但前端大模型客户需求仍在，半导体整体 9.9~10x 估值已严重偏离。",
-          levels: "A姐：破位警示 · Jin：前端需求未变"
+          liveNote: "⚡ 12/15 实盘：-3.59% 收 $119.18 创年内新低 | Victor 12/14：周线低10+日线底部背离",
+          summary: "A姐 12/13 预警「处在随时要破位的边缘」，12/15 跌破创年内新低；而 Victor 12/14 观察到「周线低10 + 日线底部背离」，Jin 指出 ODM/无晶圆厂正垫资熬过但前端需求仍在。",
+          maoNote: "多方独立视角：A姐(技术破位警示) vs Victor(周线低10+日线底背离) vs Jin(9.9~10x估值/前端需求仍在)。",
+          levels: "A姐：破位警示 · Victor：周线低10底背离"
         },
         {
           ticker: "TSLA",
@@ -2391,6 +2497,26 @@
           liveNote: "Jin：估值偏移 3~4 个方差，CTA 几近 Max Short",
           summary: "市场已定价 27 年降速与 28 年周期性；台积电等后端对 27/28 年扩产会犹豫，但这反而会造成未来几年半导体更严重的缺产。",
           levels: "Jin：9.9~10x 估值（-3~4σ）"
+        },
+        {
+          ticker: "SOXX",
+          name: "费城半导体 ETF",
+          blogger: "Victor",
+          risk: "横盘5日强于道指 · 跌无可跌",
+          tone: "bull",
+          liveNote: "Victor 12/14：SOXX 横盘 5 个交易日，明显强于道指",
+          summary: "在道指连续走弱（VTI 道指五浪下跌）背景下，SOXX 连续 5 个交易日横向抗跌，Victor 研判「希望是跌无可跌」。",
+          levels: "Victor：横盘5日相对强势"
+        },
+        {
+          ticker: "VTI / 道指",
+          name: "全美股市 ETF & 道指结构",
+          blogger: "Victor",
+          risk: "五浪下跌 · 12/16–17 变盘窗",
+          tone: "amber",
+          liveNote: "Victor 12/15：VTI 道指五浪下跌，12/16–17 或又是何时见何价的日子",
+          summary: "与 A姐「道指下跌中继」不同，Victor 从波浪与时间周期判定 VTI 道指正走五浪下跌尾声，12/16–17 迎「何时见何价」时间变盘窗口。",
+          levels: "Victor：五浪下跌 · 12/16–17"
         }
       ],
       macroEvents: [
@@ -3365,24 +3491,24 @@
         cdMount.innerHTML = `
           <div class="card" style="border-left:3px solid var(--bull);">
             <div class="card-header" style="margin-bottom:8px;">
-              <h2 class="card-title" style="font-size:14px;">✦ A姐 × Rhino × 猫姐 × Jin 四方核心共识</h2>
-              <span class="badge badge-bull">结构高度呼应</span>
+              <h2 class="card-title" style="font-size:14px;">✦ 五方核心共识（12/16–18 决战周 · 长期看多）</h2>
+              <span class="badge badge-bull">时间窗高度重合</span>
             </div>
             <ul class="bullet-list" style="margin-top:0;">
-              <li><strong>短中期仍处左侧磨底/卖压期：</strong>A姐判量价下跌中继，Rhino 盯负 Gamma 逼近 6800，猫姐确认抛售未完且无新买家，Jin 指出流动性收紧叠加 3 月关门/用电政策阴影，Q1 仍需不停测底。</li>
-              <li><strong>明年 1–3 月是共同宏观大拐点：</strong>A姐认为美联储明年 1–3 月转鸽前难有大级反转；Jin 精准锚定 <strong>2027 年 3 月前后</strong>（3/19 政策靴子 + 通胀转好 + CTA 空头见顶 + Rubin 新模型）迎来共振逆转。</li>
-              <li><strong>长期均不看空美股/AI 主线：</strong>A姐坚持长牛不做空，猫姐多仓原则不减，Jin 确认 AI 前端需求（10 倍互联网级 adoption）无虞且反对 2008 年式恐慌。</li>
+              <li><strong>12/16（周三）– 12/18（周五）是共同核心验证窗：</strong>Rhino 盯 12/16–18 圣诞与三巫日 6800 结算；猫姐盯周三前抛售衰减；Victor 精准锁定 <strong>12/16–17 日线低9 + VTI 何时见何价窗口</strong>。</li>
+              <li><strong>短线右侧信号尚未统一确认：</strong>A姐判下跌中继、Rhino 深处负 Gamma、猫姐等收盘重返 QQQ 640、Victor 量化模型亦标注「短期/长期趋势之下」。</li>
+              <li><strong>中长期均不建议在当前位置盲目做空：</strong>A姐坚持长牛不做空；猫姐不减多仓；Jin 指出半导体 9.9~10x 估值与 CTA Max Short 易逼空；Victor 更是 100% 满仓博弈大底。</li>
             </ul>
           </div>
           <div class="card" style="border-left:3px solid var(--amber);">
             <div class="card-header" style="margin-bottom:8px;">
-              <h2 class="card-title" style="font-size:14px;">⇄ 四方关键分歧（技术防线 vs 宏观估值）</h2>
-              <span class="badge badge-amber">4 体系严格隔离</span>
+              <h2 class="card-title" style="font-size:14px;">⇄ 五方核心分歧（极空防跌 vs 满仓赌底）</h2>
+              <span class="badge badge-amber">5 体系严格隔离</span>
             </div>
             <ul class="bullet-list" style="margin-top:0;">
-              <li><strong>标尺维度根本不同：</strong>A姐（<strong>SPY 690</strong> 已破看 660~670）、Rhino（<strong>SPX 6800</strong> 三巫生死线）、猫姐（<strong>QQQ 640 / SPY 706.34</strong> 撤对冲线）各有独立点位；Jin <strong>无技术点位</strong>，只看 <strong>9.9~10x 半导体估值（-3~4σ）与 CTA Max Short</strong>。</li>
-              <li><strong>下探空间与恐慌态度分歧：</strong>A姐/Rhino 严防技术破位后的深跌（SPY 660 / SPX 6400~6500）；Jin 认为行业 top-down 跌幅已超 2008 年 5 月，估值扭曲接近极端，<strong>25%~30% 高空仓的新云反而不易爆雷</strong>。</li>
-              <li><strong>仓位与对冲解法不同：</strong>A姐主张轻仓熬到明年转鸽；Rhino 盯 12/18 三巫日 Gamma 重置；猫姐用 <strong>SQQQ/VXX 轻对冲 + 日内倒手</strong>避洗售税；Jin 从买方视角提示熬过 1–3 月测底迎大逼空。</li>
+              <li><strong>立场光谱跨度拉满（-68 → +72）：</strong>A姐最偏空防御（<strong>-68</strong>，SPY 690 破位防 660~670）；Rhino 谨慎观望（<strong>-38</strong>，SPX 6800 定生死）；Jin 与猫姐温和偏多（<strong>+10 / +15</strong>）；Victor 最乐观（<strong>+68/+72</strong>，100% 满仓看周线低9大底）。</li>
+              <li><strong>道指/VTI 与 NVDA 判读截然相反：</strong>A姐认为道指下跌中继、NVDA 破位风险大；Victor 判 VTI 道指「五浪下跌迎变盘」、NVDA「周线低10 + 日线底背离」、SOXX「横盘5日跌无可跌」。</li>
+              <li><strong>拐点时间表分歧：</strong>Victor 认为大底就在 <strong>12/16–17 本周</strong>；Rhino 看 <strong>12/18 三巫日重置</strong>；猫姐看 <strong>12 月底税损出清</strong>；A姐与 Jin 则认为大级别宏观反转要等到 <strong>2027 年 1–3 月</strong>。</li>
             </ul>
           </div>
         `;
@@ -3651,6 +3777,7 @@
 
       const filteredStocks = state.data.stocks.filter(st => {
         if (state.stockBloggerFilter === "all") return true;
+        if (Array.isArray(st.bloggers) && st.bloggers.includes(state.stockBloggerFilter)) return true;
         return st.blogger === state.stockBloggerFilter || st.dualBlogger === state.stockBloggerFilter;
       });
 
@@ -3684,9 +3811,11 @@
           extra = `<div style="margin-top:10px;"><span class="badge badge-slate mono">${st.levels}</span></div>`;
         }
 
-        const blogTag = st.dualBlogger
+        const blogTag = Array.isArray(st.bloggers)
+          ? `<span class="badge badge-cyan" style="font-size:10px;">${st.bloggers.join(" × ")}</span>`
+          : st.dualBlogger
           ? `<span class="badge badge-cyan" style="font-size:10px;">${st.blogger} × ${st.dualBlogger}</span>`
-          : `<span class="badge ${st.blogger === "猫姐" ? "badge-amber" : "badge-cyan"}" style="font-size:10px;">${st.blogger || "A姐"}体系</span>`;
+          : `<span class="badge ${st.blogger === "猫姐" ? "badge-amber" : st.blogger === "Victor" ? "badge-teal" : "badge-cyan"}" style="font-size:10px;">${st.blogger || "A姐"}体系</span>`;
 
         const maoCallout = st.maoNote
           ? `<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:var(--amber-soft);border:1px solid var(--amber-border);font-size:11.5px;color:#f2d298;">${st.maoNote}</div>`
