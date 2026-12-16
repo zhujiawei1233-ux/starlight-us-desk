@@ -1,0 +1,37 @@
+name: Daily US Market Close Sync (06:00 BJT)
+
+on:
+  schedule:
+    # 22:00 UTC Mon-Fri = 06:00 Beijing Time (UTC+8) Tue-Sat (after US market close)
+    - cron: "0 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-closes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest S&P 500, SPY, Nasdaq, QQQ, DJI & VIX closes
+        run: python3 scripts/sync_market_close.py
+
+      - name: Commit and push updated index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet index.html; then
+            echo "No market close changes to commit."
+            exit 0
+          fi
+          git add index.html
+          git commit -m "chore(market): daily 06:00 BJT US market close sync"
+          git push origin main
