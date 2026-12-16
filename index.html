@@ -1275,13 +1275,13 @@
               <div class="card-header">
                 <div>
                   <h2 class="card-title">当前生效观点 · 短 / 中 / 长三轨速览</h2>
-                  <div class="card-sub">按时间周期分层展示 A姐 × Rhino × 猫姐，杜绝把短线反弹当成中长期反转</div>
+                  <div class="card-sub">按时间周期分层展示 A姐 × Rhino × 猫姐 × Jin，杜绝把短线反弹当成中长期反转</div>
                 </div>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                  <div class="pill-group" role="group" aria-label="速览周期">
+                  <div class="pill-group" role="group" aria-label="周期筛选">
                     <button class="pill-btn active" data-qtab="short" onclick="setQuickTab('short')">短期(3)</button>
-                    <button class="pill-btn" data-qtab="medium" onclick="setQuickTab('medium')">中期(3)</button>
-                    <button class="pill-btn" data-qtab="long" onclick="setQuickTab('long')">长期(1)</button>
+                    <button class="pill-btn" data-qtab="medium" onclick="setQuickTab('medium')">中期(4)</button>
+                    <button class="pill-btn" data-qtab="long" onclick="setQuickTab('long')">长期(2)</button>
                   </div>
                   <button class="btn btn-sm" onclick="switchView('compare')">完整对比 →</button>
                 </div>
@@ -1481,6 +1481,7 @@
                 <button class="pill-btn active" data-sblog="all" onclick="setStockBloggerFilter('all')">全部标的</button>
                 <button class="pill-btn" data-sblog="A姐" onclick="setStockBloggerFilter('A姐')">A姐 12/13</button>
                 <button class="pill-btn" data-sblog="猫姐" onclick="setStockBloggerFilter('猫姐')">猫姐 12/14</button>
+                <button class="pill-btn" data-sblog="Jin" onclick="setStockBloggerFilter('Jin')">Jin 12/15</button>
               </div>
               <span class="badge badge-cyan">个股点位按博主严格标注</span>
             </div>
@@ -1494,10 +1495,10 @@
           <div class="card" style="margin-top:18px;">
             <div class="card-header">
               <div>
-                <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 12/13 + 猫姐 12/14）</h2>
+                <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 + 猫姐 + Jin）</h2>
                 <div class="card-sub">交易下单前建议对照原视频图表核实以下口述数字与关键位</div>
               </div>
-              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (23项)</button>
+              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (32项)</button>
             </div>
             <div class="table-wrap" id="asrTableWrap" style="display:none;">
               <table>
@@ -1531,7 +1532,7 @@
           </div>
 
           <div class="callout callout-cyan" style="margin-bottom:16px;">
-            <strong>使用说明：</strong>当前已激活 <strong>A姐 × Rhino × 猫姐</strong> 三方独立体系对比。你既可以点击右上角「+ 录入新观点」直接在浏览器记录（自动保存在本机 <code>localStorage</code>），也可以直接把 CM、Jin 或已有博主的新复盘笔记发给助手——助手会自动按<strong>短/中/长期</strong>与<strong>独立点位体系</strong>结构化入库并推送至在线网页，每日北京时间 06:00 亦会自动追加最新美股标普与纳指收盘价。
+            <strong>使用说明：</strong>当前已激活 <strong>A姐 × Rhino × 猫姐 × Jin</strong> 四方独立体系对比（技术面与纯宏观产业链分轨对照）。你既可以点击右上角「+ 录入新观点」直接在浏览器记录，也可以直接把 CM 或已有博主的新复盘笔记发给助手——助手会自动按<strong>短/中/长期</strong>与<strong>独立点位体系</strong>结构化入库并推送至在线网页。
           </div>
 
           <div class="roster-grid" id="fullRosterGrid"></div>
@@ -1654,7 +1655,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-16 09:15 BJT",
+        updatedAt: "2026-12-16 10:50 BJT",
         asOfDate: "2026-12-16",
         lastMarketDate: "2026-12-15",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -1706,14 +1707,14 @@
         },
         {
           id: "jin",
-          name: "Jin",
+          name: "Jin（Shanghao Jin）",
           shortName: "Jin",
-          channel: "待接入素材",
+          channel: "Shanghao Jin · 前高盛/买方投资人",
           color: "#ec6d76",
-          system: "独立体系（待投喂标注）",
-          style: "等待首份素材接入",
-          status: "standby",
-          note: "发给助手任意 Jin 观点后自动点亮并进入横向对比。"
+          system: "纯宏观流动性 + 半导体/AI 产业链估值（无技术点位）",
+          style: "eSLR/GSIB 流动性周期 + 半导体估值方差 + CTA 仓位扭曲",
+          status: "active",
+          note: "⚠️ 纯宏观与产业链独白，无技术买卖点位；严禁与 A姐(SPY)/Rhino(SPX)/猫姐(QQQ) 技术点位混用。"
         }
       ],
       /* Verified historical US market closes (Nov 20 – Dec 15, 2026) */
@@ -2088,6 +2089,94 @@
             "<strong>不减仓的税务逻辑：</strong>猫姐认为当前直接减多仓会白白触发 wash sale（洗售）与税收，低于 20% 倒手或交税低于 30% 均不合算，宁可增加对冲保护。",
             "<strong>历史年度目标锚点：</strong>回顾 2024/2025/2026 年度展望目标价基本实现（含 2026 困难期重测的 7800 目标，ASR 记作 SPY 7800，疑为 SPX，已列存疑表），年底及 1 月将更新强弱个股列表与 2027 展望。"
           ]
+        },
+        {
+          id: "fc-jin-20261215-medium",
+          bloggerId: "jin",
+          bloggerName: "Jin（Shanghao Jin）",
+          system: "纯宏观流动性 + 半导体估值/CTA仓位（无技术点位）",
+          benchmark: "流动性 / 半导体估值 / CTA",
+          horizon: "medium",
+          horizonLabel: "中期 · Q1 测底与 3 月共振逆转窗 (2026.12–2027.03)",
+          publishedAt: "2026-12-15",
+          validFrom: "2026-12-15",
+          validUntil: "2027-03-31",
+          sourceUrl: "https://www.youtube.com/watch?v=9YxxwEJZy_o",
+          sourceLabel: "12/15 市场概述 · 全年最后一次更新（33分55秒）",
+          stanceScore: 10,
+          stanceLabel: "筑底勿过空 · 静待3月逆转",
+          triggerAlert: null,
+          title: "3 月前后「所有东西都会逆转」：CTA 几近 Max Short + 半导体 9.9~10x 估值，1–3 月测底后有望大逼空",
+          summary: "核心变量始终是流动性（GSFCI 每升 100bp 拖累增长约 75bp，点阵图鹰派与 34 个数据中心取消压制融资端）。但 Jin 并不特别看空：半导体估值已跌至 9.9~10 倍、自 10 月偏移 3~4 个方差，已定价 27 年降速与 28 年周期性；1–3 月不停测底，待 3/19 关门/用电政策靴子落地、通胀转好压低加息预期（判断 1 月不大加）、CTA 扭曲见顶与新模型上线，3 月前后有望共振逆转。",
+          keyLevels: [
+            { label: "半导体估值偏移", value: "9.9~10x (-3~4σ)", num: null, type: "sup-major", status: "严重估值扭曲 · 已定价降速" },
+            { label: "量化/CTA 仓位", value: "几近 Max Short", num: null, type: "pivot", status: "1–3月扭曲到顶，难再加空" },
+            { label: "政策/关门博弈窗", value: "2027-03-19 前", num: null, type: "res", status: "政府关门风险 + 数据中心用电限制" },
+            { label: "共振逆转锚点", value: "2027年3月前后", num: null, type: "sup-major", status: "通胀转好 + Rubin新模型 + 逼空" }
+          ],
+          scenarios: [
+            {
+              id: "JM1",
+              name: "路径 J-M1 · Q1 反复测底 → 3 月政策/通胀/仓位共振大逼空",
+              prob: 65,
+              tone: "bull",
+              trigger: "1月不大幅加息、3月前通胀数据继续转好、3/19 两党博弈靴子落地且 Rubin 新模型打开新场景",
+              pathDesc: "3 月前反复 retest bottom（未必低于当前），CTA 空头回补与政策预期反转叠加引发大幅逼空"
+            },
+            {
+              id: "J-M2",
+              name: "路径 J-M2 · 关门与用电限制冲击超预期 → 筑底延后",
+              prob: 35,
+              tone: "amber",
+              trigger: "两党在 3/19 前僵持引发长期关门或严苛数据中心配电限制，叠加上游新云融资继续恶化",
+              pathDesc: "压制标普与半导体修复节奏，市场震荡磨底窗口顺延至年中美联储实质转鸽"
+            }
+          ],
+          actionAdvice: "无技术点位买卖指令；反对「像2008年5月」与「新云必定爆雷」的线性恐慌（CRWV 空仓已达 25%~30% 反易被反向逼空），熬过 3 月前测底窗。",
+          bullets: [
+            "<strong>流动性传导机制：</strong>10 月起流动性收紧已导致约 34 个数据中心项目取消；不仅伤 AI，制造业回流与军工产能因同样需要融资且收益率不如数据中心，缺钱时跌得更惨。",
+            "<strong>两个核心反驳：</strong>① <strong>非 2008 年 5 月</strong>——当前行业与资产 top-down 跌幅已远超 08 年 5 月；② <strong>新云爆雷概率低</strong>——Nebius / CoreWeave 空仓高达 25%~30%、恐惧主要来自极小流通盘（10 亿）的 CDS 操纵，12/9 Jane Street 仍大买 CRWV。",
+            "<strong>Anthropic 与新场景判断：</strong>模型改善靠高质量数据而非单纯堆规模（OpenAI 6.2→6.3 大用户采用率反而下降 95%）；明年真正重燃行情的是 <strong>software factory / token factory</strong> 新场景。"
+          ]
+        },
+        {
+          id: "fc-jin-20261215-long",
+          bloggerId: "jin",
+          bloggerName: "Jin（Shanghao Jin）",
+          system: "AI 部署瓶颈 + 2027/2028 流动性时间表",
+          benchmark: "AI 产业链 / GSIB 改革",
+          horizon: "long",
+          horizonLabel: "长期 · 2027 紧流过渡与 2028 GSIB 放水 (2026.12–2028.03)",
+          publishedAt: "2026-12-15",
+          validFrom: "2026-12-15",
+          validUntil: "2028-03-31",
+          sourceUrl: "https://www.youtube.com/watch?v=9YxxwEJZy_o",
+          sourceLabel: "12/15 市场概述 · 2027/2028 展望章节",
+          stanceScore: 45,
+          stanceLabel: "战略看多AI · 熬过27年紧流",
+          triggerAlert: null,
+          title: "AI 前端需求无虞（10 倍互联网级 adoption），但 27 年难见 26 式大放水；大级别放水看 27H2 降息与 28 年 1 月 GSIB",
+          summary: "「流动性好时，模型就是宏观」：AI 依托完备终端与云端部署，adoption 达互联网 10 倍量级；当前真正瓶颈是钱与电（且相互独立）。27 年初流动性仍紧（1 月底短债仅约 100 亿杯水车薪），但今天减少扩产反而造成未来几年半导体更严重的缺产；下一轮制度性大放水锁定 27 年中/末转降息及 28 年 1 月 GSIB / 巴塞尔 3.8.3。",
+          keyLevels: [
+            { label: "AI 部署核心瓶颈", value: "钱 + 电（各自独立）", num: null, type: "pivot", status: "缺钱缺电或推高未来 Token 价格" },
+            { label: "2027 年流动性拐点", value: "27 年中/Q3–Q4 转降息", num: null, type: "sup-weak", status: "远期升息 → 远期降息" },
+            { label: "2028 年 1 月 GSIB 释放", value: "5000~7000亿 (激进1.5万亿)", num: null, type: "sup-major", status: "惩罚门槛 0.5→0.1，八大行释放资本" }
+          ],
+          scenarios: [
+            {
+              id: "JL1",
+              name: "27 年紧流消化后，27H2 降息 + 28 年 GSIB 开启新扩产周期",
+              prob: 75,
+              tone: "bull",
+              trigger: "27 年三/四季度利率曲线转向降息，28 年 1 月八大行（18.5 万亿资产负债表）资本金释放落地",
+              pathDesc: "前期因缺钱延后扩产导致半导体中长期更紧缺，前端需求确定性推动产业链迎来新一轮景气主升"
+            }
+          ],
+          actionAdvice: "理解「流动性收紧→减扩产→未来更缺产」的逆向周期；27 年不幻想重现 26 年 Q1 5 万亿式放水，耐心布局具备融资信用护城河与电/算力确定性的核心资产。",
+          bullets: [
+            "<strong>产业链敏感度排序：</strong>新云（最敏感，受 CDS 冲击）→ ODM / 无晶圆厂如 NVDA（垫资囤货熬着但前端需求在）→ 晶圆代工如台积电（对 27/28 年扩产趋于谨慎）。",
+            "<strong>制度性流动性锚：</strong>26 年 Q1 靠 eSLR/GSIB 放出约 5 万亿；28 年 1 月巴塞尔 3.8.3 将 GSIB 惩罚门槛从 0.5 调至 0.1，八大行（8800 亿一类资本）粗略可释放 5000~7000 亿（高盛口径约 1.5 万亿）。"
+          ]
         }
       ],
       indexDivergence: [
@@ -2118,11 +2207,13 @@
           ticker: "NVDA",
           name: "英伟达",
           blogger: "A姐",
-          risk: "随时破位边缘",
+          dualBlogger: "Jin",
+          risk: "A姐警破位 · Jin看垫资熬过",
           tone: "bear",
           liveNote: "⚡ 12/15 实盘应验：大跌 -3.59% 收 $119.18，创年内新低！",
           summary: "A姐 12/13 预警「处在随时要破位的边缘」，12/15 受出口管制与算力支付条款消息冲击直接破位创年内新低。",
-          levels: "A姐：破位警示 · 观察量能承接"
+          maoNote: "Jin 12/15 产业链视角：无晶圆厂/ODM 现阶段需垫资囤货比较怕，但前端大模型客户需求仍在，半导体整体 9.9~10x 估值已严重偏离。",
+          levels: "A姐：破位警示 · Jin：前端需求未变"
         },
         {
           ticker: "TSLA",
@@ -2280,6 +2371,26 @@
           liveNote: "猫姐：AVGO 12/14 较强；SPCX 与 ANT 非常强",
           summary: "AVGO、SPCX、ANT 均展现强于大盘的抗跌与领涨动能；SPCX 虽临近解禁，但猫姐提示强势股解禁压制意义往往有限。",
           levels: "猫姐观察：强势梯队（核原片代码）"
+        },
+        {
+          ticker: "CRWV / NBIS",
+          name: "CoreWeave & Nebius（新云）",
+          blogger: "Jin",
+          risk: "CDS恐慌 · 25%~30%高空仓",
+          tone: "amber",
+          liveNote: "Jin：12/9 Jane Street 约 40 元买 30 亿 CRWV，爆雷概率低",
+          summary: "新云对 CDS 与融资最敏感，但 CRWV 无抵押债流通仅 10 亿（17%利率/折价一半）极易被操纵放大恐惧；空仓已达 25%~30%，反而容易触发反向逼空。",
+          levels: "Jin：纯宏观/筹码观察（无买点）"
+        },
+        {
+          ticker: "TSM / 半导体",
+          name: "台积电与半导体板块",
+          blogger: "Jin",
+          risk: "估值9.9~10x · 扩产趋谨慎",
+          tone: "amber",
+          liveNote: "Jin：估值偏移 3~4 个方差，CTA 几近 Max Short",
+          summary: "市场已定价 27 年降速与 28 年周期性；台积电等后端对 27/28 年扩产会犹豫，但这反而会造成未来几年半导体更严重的缺产。",
+          levels: "Jin：9.9~10x 估值（-3~4σ）"
         }
       ],
       macroEvents: [
@@ -2312,7 +2423,16 @@
         { source: "猫姐 12/14", raw: "BEBE / 贝贝", action: "已修 → BE", note: "标的简称纠偏" },
         { source: "猫姐 12/14", raw: "两百五十块钱 / 一百九 / 四百 / 老板炒掉", action: "保留", note: "特斯拉拆股前旧事口述原样，请核原片" },
         { source: "猫姐 12/14", raw: "「一天猫一天狗」「请君入瓮」「避雷针」「克己复礼」", action: "保留", note: "猫姐原汁原味口语比喻" },
-        { source: "猫姐 12/14", raw: "四成 / 两成半 / 一两成 / 低于20% / 低于30%", action: "保留", note: "仓位分档与洗售/税收口述比例，请核原片" }
+        { source: "猫姐 12/14", raw: "四成 / 两成半 / 一两成 / 低于20% / 低于30%", action: "保留", note: "仓位分档与洗售/税收口述比例，请核原片" },
+        { source: "Jin 12/15", raw: "eSLR / GSIB「5万亿」、GSFCI「升100bp拖累75bp」", action: "保留", note: "口述流动性数字与高盛模型系数，未外部核实" },
+        { source: "Jin 12/15", raw: "点阵图「加2~3次」、市场定价「100bp」、1月不大加", action: "保留", note: "主讲人对 FOMC 路径判断，以实际纪要为准" },
+        { source: "Jin 12/15", raw: "34个数据中心取消、八大行8800亿/18.5万亿、23~33bp/约300亿", action: "保留", note: "GSIB 巴塞尔 3.8.3 测算口径复杂，请核原片" },
+        { source: "Jin 12/15", raw: "5000~7000亿 / 1.5万亿、1月底短债100亿", action: "保留", note: "2028年1月流动性释放与短期回购口述测算" },
+        { source: "Jin 12/15", raw: "半导体「9.9~10倍」、估值偏移「3~4个方差」", action: "保留", note: "口述估值与量化方差指标" },
+        { source: "Jin 12/15", raw: "3月19日政府关门、数据中心用电限制", action: "保留", note: "两党政策博弈推演，主讲人观点" },
+        { source: "Jin 12/15", raw: "CTA「max short」、CRWV空仓25%~30%、无抵押债17%/10亿/500点、Jane Street 40元买30亿", action: "保留", note: "口述筹码、债市与机构买盘数字" },
+        { source: "Jin 12/15", raw: "6.1/6.2/6.3、Claude 5.5、采用率降95%、瓦鲁本→Rubin", action: "按语义修正", note: "模型版本号、Rubin 与采用率系 ASR 转写，请核原片" },
+        { source: "Jin 12/15", raw: "「butcher」「software/token factory」「Nebius/CoreWeave」", action: "保留/按语义修正", note: "专名与比喻含义以原片为准" }
       ]
     };
 
@@ -3245,24 +3365,24 @@
         cdMount.innerHTML = `
           <div class="card" style="border-left:3px solid var(--bull);">
             <div class="card-header" style="margin-bottom:8px;">
-              <h2 class="card-title" style="font-size:14px;">✦ A姐 × Rhino × 猫姐 三方核心共识</h2>
-              <span class="badge badge-bull">三方高度一致</span>
+              <h2 class="card-title" style="font-size:14px;">✦ A姐 × Rhino × 猫姐 × Jin 四方核心共识</h2>
+              <span class="badge badge-bull">结构高度呼应</span>
             </div>
             <ul class="bullet-list" style="margin-top:0;">
-              <li><strong>短线右侧未到、仍处卖压观察窗：</strong>A姐判量价下跌中继、Rhino 指出做市商深处负 Gamma 且逼近 6800、猫姐确认 12/14 抛售未完且无新买家，三方均提示短期防御不可松懈。</li>
-              <li><strong>本周（12/16–12/18）为共同决战节点：</strong>A姐与 Rhino 短期有效期均锁定 <strong>12/18（周五三巫日）</strong>，猫姐亦明确本周重点看<strong>周三(12/16)前与 MU 财报</strong>。</li>
-              <li><strong>均反对逆势重仓做空：</strong>A姐定位美股长牛不鼓励做空；猫姐强调「只做轻仓对冲、绝不做成做空、多仓不盲目减仓」；Rhino 亦以 6800 守住博弈 Gamma 重置修复。</li>
+              <li><strong>短中期仍处左侧磨底/卖压期：</strong>A姐判量价下跌中继，Rhino 盯负 Gamma 逼近 6800，猫姐确认抛售未完且无新买家，Jin 指出流动性收紧叠加 3 月关门/用电政策阴影，Q1 仍需不停测底。</li>
+              <li><strong>明年 1–3 月是共同宏观大拐点：</strong>A姐认为美联储明年 1–3 月转鸽前难有大级反转；Jin 精准锚定 <strong>2027 年 3 月前后</strong>（3/19 政策靴子 + 通胀转好 + CTA 空头见顶 + Rubin 新模型）迎来共振逆转。</li>
+              <li><strong>长期均不看空美股/AI 主线：</strong>A姐坚持长牛不做空，猫姐多仓原则不减，Jin 确认 AI 前端需求（10 倍互联网级 adoption）无虞且反对 2008 年式恐慌。</li>
             </ul>
           </div>
           <div class="card" style="border-left:3px solid var(--amber);">
             <div class="card-header" style="margin-bottom:8px;">
-              <h2 class="card-title" style="font-size:14px;">⇄ A姐 × Rhino × 猫姐 关键分歧（定性 · 防线 · 对冲）</h2>
-              <span class="badge badge-amber">严格分轨对照</span>
+              <h2 class="card-title" style="font-size:14px;">⇄ 四方关键分歧（技术防线 vs 宏观估值）</h2>
+              <span class="badge badge-amber">4 体系严格隔离</span>
             </div>
             <ul class="bullet-list" style="margin-top:0;">
-              <li><strong>走势定性三轨分化：</strong>A姐最偏空（<strong>-68 下跌中继</strong>，看回补 SPY 660~670）；Rhino 居中观望（<strong>-38 负 Gamma</strong>，SPX 6800 定生死）；猫姐相对乐观（<strong>+15 二腿回撤未变</strong>，认为下面还没到、多仓拿住）。</li>
-              <li><strong>独立防线与触发状态不同：</strong>A姐 <strong>SPY 690</strong>（12/15 约 $688.57）已初步破位；Rhino <strong>SPX 6800</strong>（非前低 6882）尚有 -1.36% 缓冲；猫姐 <strong>QQQ 640 / SPY 706.34</strong> 已触发轻对冲，常规收盘站回 640 即撤保护。</li>
-              <li><strong>仓位动作与年底预期不同：</strong>A姐主张轻仓/空仓熬至明年 1–3 月转鸽；Rhino 押注 2.6 万亿美元三巫日重置定圣诞行情；猫姐主张<strong>不减多仓（避洗售与税收）+ 4成多仓配少量 SQQQ/VXX 日内倒手</strong>，待 12 月底税损出清迎节日修复。</li>
+              <li><strong>标尺维度根本不同：</strong>A姐（<strong>SPY 690</strong> 已破看 660~670）、Rhino（<strong>SPX 6800</strong> 三巫生死线）、猫姐（<strong>QQQ 640 / SPY 706.34</strong> 撤对冲线）各有独立点位；Jin <strong>无技术点位</strong>，只看 <strong>9.9~10x 半导体估值（-3~4σ）与 CTA Max Short</strong>。</li>
+              <li><strong>下探空间与恐慌态度分歧：</strong>A姐/Rhino 严防技术破位后的深跌（SPY 660 / SPX 6400~6500）；Jin 认为行业 top-down 跌幅已超 2008 年 5 月，估值扭曲接近极端，<strong>25%~30% 高空仓的新云反而不易爆雷</strong>。</li>
+              <li><strong>仓位与对冲解法不同：</strong>A姐主张轻仓熬到明年转鸽；Rhino 盯 12/18 三巫日 Gamma 重置；猫姐用 <strong>SQQQ/VXX 轻对冲 + 日内倒手</strong>避洗售税；Jin 从买方视角提示熬过 1–3 月测底迎大逼空。</li>
             </ul>
           </div>
         `;
