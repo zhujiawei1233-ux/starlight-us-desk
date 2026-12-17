@@ -1383,7 +1383,7 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">跨月度观点有效期 &amp; 宏观锚点甘特图（2026.12 — 2027.03）</h2>
-                <div class="card-sub">青色竖线标注当前日期（2026-12-16），菱形标注核心宏观/期权到期事件</div>
+                <div class="card-sub">青色竖线标注当前日期（动态对齐最新北京时间），菱形标注核心宏观/期权到期事件</div>
               </div>
             </div>
             <div class="chart-wrap">
@@ -1499,7 +1499,7 @@
                 <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 + 猫姐 + Jin）</h2>
                 <div class="card-sub">交易下单前建议对照原视频图表核实以下口述数字与关键位</div>
               </div>
-              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (32项)</button>
+              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (34项)</button>
             </div>
             <div class="table-wrap" id="asrTableWrap" style="display:none;">
               <table>
@@ -1656,7 +1656,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-17 06:23 BJT",
+        updatedAt: "2026-12-17 09:32 BJT",
         asOfDate: "2026-12-17",
         lastMarketDate: "2026-12-16",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -1785,7 +1785,7 @@
           sourceLabel: "12/13 周日一周复盘（10分41秒）",
           stanceScore: -68,
           stanceLabel: "偏空 · 下跌中继",
-          triggerAlert: "12/15 收盘 SPY ≈ 688.57 已击穿 690 第一防线！",
+          triggerAlert: "12/15 跌破 690 至 $688.57，12/16 重返 $696.15（量能 64.1M 仍偏温和，待放量阳线确认）！",
           title: "718.3~719.7 双重支撑失守，下周生死线看 SPY 690；失守大概率回补 660~670 缺口",
           summary: "周四放量大阴跌破 718.3~719.7，周五缩量长上影小阳仅为空头回补，留 711.43~714.55 约 3 点空头缺口未补；放量下跌+缩量上涨更像下跌中继而非止跌。",
           keyLevels: [
@@ -1920,53 +1920,55 @@
           id: "fc-rhino-20261214-short",
           bloggerId: "rhino",
           bloggerName: "犀牛哥（Rhino）",
-          system: "SPX 标普500 + 做市商 Gamma",
+          system: "SPX 标普500 + 做市商 Gamma / 12-16 盘后追踪",
           benchmark: "SPX",
           horizon: "short",
-          horizonLabel: "短期 · 三巫日结算与圣诞关键3日 (12/14–12/18)",
-          publishedAt: "2026-12-14",
+          horizonLabel: "短期 · 12/16反弹未确认见底，仍等12/18周五结算6800",
+          publishedAt: "2026-12-16",
           validFrom: "2026-12-14",
           validUntil: "2026-12-18",
           sourceUrl: "",
-          sourceLabel: "12/14 盘后复盘（标普收6984 · 大盘与时间点）",
-          stanceScore: -38,
-          stanceLabel: "负Gamma承压 · 死守6800",
-          triggerAlert: "12/15 SPX 收 6,893.46，逼近前低 6882，距周五生死线 6800 仅剩 -1.36%！",
-          title: "周五三巫日 2.6 万亿美元期权到期定生死：守住 SPX 6800 迎来 Gamma 重置反弹，跌破看 6400~6500",
-          summary: "12 月期权调整后名义敞口达 2.6 万亿美元（为 11 月 3~4 倍），当前仍深处负 Gamma 区间。关键生死线是周五结算的 SPX 6800 整数关口（而非前低 6882）；12/16–12/18 周三至周五三天决定今年是否还有圣诞行情。",
+          sourceLabel: "12/16 盘后更新（延续 12/14 三巫日 6800 框架）",
+          stanceScore: -12,
+          stanceLabel: "短线动能转好 · 仍等周五6800",
+          triggerAlert: "12/16 SPX 收 6,974.08 (+1.17%)，缓冲扩大至 -2.50%：一日上涨不足以确认见底，仍等 12/18 周五期权结算 SPX 6800！",
+          title: "12/16反弹后为何仍不能确认见底：一日上涨难成趋势，死盯周五(12/18)期权结算 SPX 6800；技术放量止跌可激进买入",
+          summary: "12/16（周三）标普收 6,974.08 (+1.17%)、QQQ 收复过去两日跌幅，短线动能和趋势明显好转；但周五前存在期权平仓配合正股操作，仅一天上涨不足以确认趋势彻底反转，最核心仍看周五（12/18）期权结算后标普能否守住 6800（最晚拖至年终期货结算，周五概率更高）。技术面上看到放量止跌形态买入「绝对不算做错」（最多算激进）。",
           keyLevels: [
-            { label: "做市商 Gamma 转正区", value: "SPX 7500", num: 7500, type: "res", status: "距当前仍远(+8.8%)" },
-            { label: "Gamma 稍微改善 / 形势大好", value: "SPX 7300", num: 7300, type: "res", status: "圣诞强反弹确认位" },
-            { label: "前低参考位（非生死线）", value: "SPX 6882", num: 6882, type: "sup-weak", status: "12/15 仅高 11 点" },
-            { label: "周五结算生死线", value: "SPX 6800", num: 6800, type: "pivot", status: "距离仅 -1.36%" },
-            { label: "破位下行冲击目标", value: "SPX 6400~6500", num: 6450, type: "sup-major", status: "跌破6800后目标" }
+            { label: "周五结算生死线（核心）", value: "SPX 6800", num: 6800, type: "pivot", status: "12/16收6974 · 缓冲-2.50%" },
+            { label: "标普 / SPY 反弹目标", value: "728 / 728~753", num: 7300, type: "res", status: "谈反转太早 · 周五未过" },
+            { label: "纳指 / QQQ 较近中等压力", value: "QQQ 642~665", num: null, type: "res", status: "吃掉压力位后上看703/703~728(下方200日均线)" },
+            { label: "前两日强支撑（实盘对应SPY低点）", value: "688(昨) / 687(今)", num: 6882, type: "sup-weak", status: "12/15低688.20 · 12/16低687.77" },
+            { label: "做市商 Gamma 转正区", value: "SPX 7500", num: 7500, type: "res", status: "7300略改善 · 7500才转正" }
           ],
           scenarios: [
             {
               id: "RA",
-              name: "路径 R-A · 周五守住 6800 → Gamma 重置企稳上涨",
-              prob: 55,
+              name: "路径 R-A · 周五守住 6800 → Gamma 重置延续反弹（看 728 / 728~753）",
+              prob: 60,
               tone: "bull",
-              trigger: "12/18（周五）三巫日结算标普守在 SPX 6800 整数关口上方（允许刺破前低 6882 但不破 6800）",
-              pathDesc: "2.6 万亿美元期权到期释放负 Gamma 枷锁，行情由「阴跌 → 震荡稳定 → 上涨」切换，展开圣诞行情修复（站上 7300 则形势大好）",
-              points: [6893.46, 6865, 6845, 6915, 7030, 7140]
+              trigger: "12/18（周五）2.6 万亿美元三巫日期权结算标普守住 SPX 6800，且持续吃掉上方中等压力位",
+              pathDesc: "确认 Gamma 重置成功、告别阴跌，反弹先看 728（上次反弹跌落位），足够强上看 728–753；短线放量止跌介入不算错"
+            ,
+              points: [6974.08, 7035, 7105, 7180, 7250, 7310]
             },
             {
               id: "RB",
-              name: "路径 R-B · 周五收盘跌破 6800 → 下探 6400~6500",
-              prob: 45,
+              name: "路径 R-B · 一日反抽后再度走弱 → 周五收盘失守 6800 下探 6400~6500",
+              prob: 40,
               tone: "bear",
-              trigger: "12/18（周五）三巫日收盘有效跌破 SPX 6800 整数关口",
-              pathDesc: "负 Gamma 抛压未被消化反而强化，需做好继续阴跌下行冲击的准备，下一目标区直指 SPX 6400~6500（距现价约 -5.7%~-7.2%）",
-              points: [6893.46, 6850, 6785, 6710, 6580, 6460]
+              trigger: "周五前平仓盘退潮后重新回落，12/18（周五）三巫日收盘有效跌破 SPX 6800",
+              pathDesc: "印证「一日上涨不足以形成趋势」，负 Gamma 抛压回归，继续防阴跌下探 SPX 6400~6500"
+            ,
+              points: [6974.08, 6910, 6840, 6760, 6610, 6480]
             }
           ],
-          actionAdvice: "紧盯 12/16–12/18（周三至周五）三日走势及周五 6800 结算关口：不破 6800 博弈 Gamma 重置后的稳定上涨；一旦周五收盘失守 6800，立即做好防范阴跌至 6400~6500 的准备。",
+          actionAdvice: "谈反转仍太早（周五未过），不以一天上涨定趋势；但技术面看到放量止跌形态买入「绝对不算做错」（偏激进），每吃掉一个压力位上看 703–728 概率越高，总阀门仍在周五结算 SPX 6800。",
           bullets: [
-            "<strong>三巫日量级罕见：</strong>12 月到期期权经调整名义敞口达 <strong>2.6 万亿美元</strong>，是 11 月到期的 <strong>3~4 倍</strong>，对周五结算前后的波动牵引力极大。",
-            "<strong>精准界定防线：</strong>明确指出生死线是 <strong>SPX 6800 整数关口</strong>，而不是前低 6882（12/15 收 6,893.46，虽逼近 6882 但尚未击穿 6800）。",
-            "<strong>圣诞行情验证窗口：</strong>历年通常 15 号后预热，即从 <strong>12/16（周三）</strong>开始，周三/周四/周五三天走势直接决定今年还有没有圣诞行情。",
-            "<strong>现状提醒：</strong>反弹到 7300 上方才算「形势大好」，但目前离 7300 还很远，离 6800 更近，短期防御不可松懈。"
+            "<strong>为什么不能确认见底（12/16 盘后核心）：</strong>① 关键看<strong>周五（12/18）期权结算后收盘 SPX 6800</strong>（最晚延至年终期货结算，但周五概率更高）；② 周五前有期权平仓配合正股，<strong>一天上涨不足以形成趋势</strong>。",
+            "<strong>可买但偏激进的定位：</strong>技术面看到放量止跌形态就买入「绝对不算做错」，开盘或临近收盘买入均符合技术面买法，但属激进左侧/早右侧。",
+            "<strong>反弹目标与压力梯队（忠实原文+实盘注）：</strong>标普/SPY 先看 <strong>728</strong>、较强看 <strong>728–753</strong>；QQQ 收复前两日跌幅后较近中等压力 <strong>642–665</strong>，够强看 <strong>703</strong>（约七八点空间，对应 SPY 696→703）再上看 <strong>703–728</strong>（下方有 200 日均线压制）。",
+            "<strong>实盘数字交叉注：</strong>笔记所写「QQQ 今日最低约 687、昨日最低约 688」经 12/15–12/16 实盘核对，实为 <strong>SPY 低点（688.20 / 687.77）</strong>，已并入存疑核对表供下单对照。"
           ]
         },
         {
@@ -2577,7 +2579,9 @@
         { source: "Jin 12/15", raw: "3月19日政府关门、数据中心用电限制", action: "保留", note: "两党政策博弈推演，主讲人观点" },
         { source: "Jin 12/15", raw: "CTA「max short」、CRWV空仓25%~30%、无抵押债17%/10亿/500点、Jane Street 40元买30亿", action: "保留", note: "口述筹码、债市与机构买盘数字" },
         { source: "Jin 12/15", raw: "6.1/6.2/6.3、Claude 5.5、采用率降95%、瓦鲁本→Rubin", action: "按语义修正", note: "模型版本号、Rubin 与采用率系 ASR 转写，请核原片" },
-        { source: "Jin 12/15", raw: "「butcher」「software/token factory」「Nebius/CoreWeave」", action: "保留/按语义修正", note: "专名与比喻含义以原片为准" }
+        { source: "Jin 12/15", raw: "「butcher」「software/token factory」「Nebius/CoreWeave」", action: "保留/按语义修正", note: "专名与比喻含义以原片为准" },
+        { source: "Rhino 12/16", raw: "QQQ 今日最低约687 / 昨日最低约688 / 703（约七八点空间）", action: "保留原文并标实盘对照", note: "12/15 SPY低688.20、12/16 SPY低687.77、12/16 SPY收696.15（距703约7点），笔记疑将SPY低点误写于QQQ栏" },
+        { source: "Rhino 12/16", raw: "标普/SPY 728 / 728–753；QQQ 642–665 / 703–728", action: "保留原文", note: "642–665对应QQQ上方压力（12/16收638.94）；728/753对应SPY（或SPX 7280/7530缩写）目标，请核原片" }
       ]
     };
 
@@ -2913,17 +2917,19 @@
       const latest = state.data.marketHistory[state.data.marketHistory.length - 1];
       const spxTo6800 = (((6800 - latest.spx) / latest.spx) * 100).toFixed(2);
       const qqqTo640 = (((latest.qqq - 640) / 640) * 100).toFixed(2);
+      const spyAbove690 = latest.spy >= 690;
+      const qqqAbove640 = latest.qqq >= 640;
       const mount = document.getElementById("triggerBanner");
       mount.innerHTML = `
         <div>
           <div class="alert-banner-title">
             <span>⚡ 主锚高权重预警 · ${latest.date} 美股收盘</span>
             <span class="badge badge-bull">★ Rhino (最稳当·高权重) SPX 6800 缓冲 ${spxTo6800}%</span>
-            <span class="badge badge-bear">中短期 · A姐 SPY 690 已破</span>
-            <span class="badge badge-amber">中短期 · 猫姐 QQQ 640 (${qqqTo640}%) 挂轻对冲</span>
+            <span class="badge ${spyAbove690 ? "badge-amber" : "badge-bear"}">中短期 · A姐 SPY ${spyAbove690 ? "重返690(量能待验)" : "690 已破"}</span>
+            <span class="badge ${qqqAbove640 ? "badge-bull" : "badge-amber"}">中短期 · 猫姐 QQQ 640 (${qqqTo640}%) ${qqqAbove640 ? "已站上" : "挂轻对冲"}</span>
           </div>
           <div class="alert-banner-desc">
-            ${latest.date.slice(5)} 标普 500 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>，QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>核心定锚 Rhino（高权重）</strong>看 12/18 三巫日 <strong>SPX 6800</strong> 结算生死线；② <strong>中短期选手</strong>看 A姐(690已破防660~670) 与 猫姐(QQQ 640下轻对冲)；③ <strong>长线与宏观</strong>看 Victor(100%仓位赌周线低9大底) 与 Jin(流动性/3月逆转窗)。
+            ${latest.date.slice(5)} 标普 500 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>，QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>核心定锚 Rhino（高权重）</strong>12/16 反弹后仍强调「一日上涨难成趋势」，死盯 12/18 周五期权结算 <strong>SPX 6800</strong>（放量止跌可激进买）；② <strong>中短期选手</strong>：A姐 SPY 重返 690 但量能(${latest.spyVol ? latest.spyVol.toFixed(1) + "M" : "--"})未明显放大，猫姐 QQQ 距 640 仅差一点；③ <strong>长线与宏观</strong>看 Victor(12/16–17迎日线低9) 与 Jin(流动性/3月逆转窗)。
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;">
@@ -2938,13 +2944,15 @@
       const latest = state.data.marketHistory[state.data.marketHistory.length - 1];
       const spxTo6800 = (((6800 - latest.spx) / latest.spx) * 100).toFixed(2);
       const qqqTo640 = (((latest.qqq - 640) / 640) * 100).toFixed(2);
+      const spySub = latest.spy >= 690 ? "重返690 · 低于706.34" : "破690 · 低于706.34";
+      const qqqSub = latest.qqq >= 640 ? `站上640 (+${qqqTo640}%)` : `低于640 (${qqqTo640}%)`;
       const cards = [
-        { sym: "SPX", name: "SPX · Rhino", val: fmtNum(latest.spx), chg: latest.spxChg, sub: `距6800仅 ${spxTo6800}%` },
-        { sym: "SPY", name: "SPY · A姐", val: "$" + fmtNum(latest.spy), chg: latest.spyChg, sub: "破690 · 低于706.34" },
-        { sym: "QQQ", name: "QQQ · 猫姐", val: "$" + fmtNum(latest.qqq), chg: latest.qqqChg, sub: `低于640 (${qqqTo640}%)` },
-        { sym: "IXIC", name: "纳斯达克综合", val: fmtNum(latest.ixic), chg: latest.ixicChg, sub: "2026 年内转负" },
-        { sym: "DJI", name: "道琼斯工业", val: fmtNum(latest.dji), chg: -1.62, sub: "-786点 · 抹平年涨" },
-        { sym: "VIX", name: "VIX 恐慌", val: fmtNum(latest.vix), chg: 3.21, sub: ">25 · 观VIX做VXX", invert: true }
+        { sym: "SPX", name: "SPX · Rhino", val: fmtNum(latest.spx), chg: latest.spxChg, sub: `距6800缓冲 ${spxTo6800}%` },
+        { sym: "SPY", name: "SPY · A姐", val: "$" + fmtNum(latest.spy), chg: latest.spyChg, sub: spySub },
+        { sym: "QQQ", name: "QQQ · 猫姐", val: "$" + fmtNum(latest.qqq), chg: latest.qqqChg, sub: qqqSub },
+        { sym: "IXIC", name: "纳斯达克综合", val: fmtNum(latest.ixic), chg: latest.ixicChg, sub: `2026 ${latest.ixicChg >= 0 ? "修复中" : "年内承压"}` },
+        { sym: "DJI", name: "道琼斯工业", val: fmtNum(latest.dji), chg: latest.dji ? Number((((latest.dji - 47713.51) / 47713.51) * 100).toFixed(2)) : null, sub: "五浪尾声观察" },
+        { sym: "VIX", name: "VIX 恐慌", val: fmtNum(latest.vix), chg: latest.vix ? Number((((latest.vix - 25.40) / 25.40) * 100).toFixed(2)) : null, sub: latest.vix >= 25 ? ">25 · 高位警报" : "回落至23.8 · 仍偏高", invert: true }
       ];
       const el = document.getElementById("marketStrip");
       el.innerHTML = cards.map(c => {
@@ -2989,7 +2997,7 @@
         rows = histAll.filter(d => d.spx != null).map(d => ({ date: d.date, close: d.spx, chg: d.spxChg, vol: d.spyVol, note: d.note }));
         activeFc = state.data.forecasts.find(f => f.id === "fc-rhino-20261214-short");
         tag.textContent = "SPX · 犀牛哥 Rhino Gamma体系";
-        sub.textContent = "左侧为标普500官方收盘轨迹，右侧为 Rhino 12/14 复盘：12/18 三巫日 6800 整数生死线双路径推演";
+        sub.textContent = "左侧为标普500官方收盘轨迹，右侧为 Rhino 12/16 盘后更新：反弹未确认见底，仍等 12/18 三巫日 6800 结算";
       } else if (sym === "QQQ") {
         rows = histAll.map(d => ({ date: d.date, close: d.qqq, chg: d.qqqChg, vol: d.spyVol, note: d.note }));
         activeFc = state.data.forecasts.find(f => f.id === "fc-mao-20261214-short");
@@ -3002,7 +3010,7 @@
       }
 
       const showScenarios = (sym === "SPY" || sym === "SPX" || sym === "QQQ") && !!activeFc;
-      const futureLabels = ["12/16", "12/17", "12/18(三巫)", "12/21", "12/23"];
+      const futureLabels = ["12/17", "12/18(三巫)", "12/21", "12/22", "12/23"];
       const scenarios = showScenarios ? activeFc.scenarios : [];
 
       // Chart dimensions
@@ -3226,8 +3234,8 @@
         `;
       } else if (sym === "SPX") {
         legend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>路径R-A 守住6800 → Gamma重置企稳上涨 (55%)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径R-B 周五跌破6800 → 下探6400~6500 (45%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>路径R-A 守住6800 → Gamma重置延续反弹 (60%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径R-B 周五跌破6800 → 下探6400~6500 (40%)</span>
           <span class="legend-item" style="margin-left:auto;color:var(--text-3)">切换 SPY / SPX / QQQ 对比三方独立体系</span>
         `;
       } else if (sym === "QQQ") {
@@ -3363,7 +3371,7 @@
         const maoSpyDist = (((706.34 - latest.spy) / latest.spy) * 100);
         const el = document.getElementById("priceLadder");
         el.innerHTML = [
-          { tag: "A姐 · SPY 690", desc: `现 $${fmtNum(latest.spy)} · 第一防线已失守`, badge: "已跌破", cls: "badge-bear", dist: spyDist, breached: true },
+          { tag: "A姐 · SPY 690", desc: `现 $${fmtNum(latest.spy)} · ${latest.spy >= 690 ? "重返690上方(待放量)" : "第一防线已失守"}`, badge: latest.spy >= 690 ? "暂收复" : "已跌破", cls: latest.spy >= 690 ? "badge-amber" : "badge-bear", dist: spyDist, breached: latest.spy < 690 },
           { tag: "Rhino · SPX 6800", desc: `现 ${fmtNum(latest.spx)} · 12/18 三巫日结算生死线`, badge: "临近警报", cls: "badge-amber", dist: spxDist, breached: false },
           { tag: "猫姐 · QQQ 640", desc: `现 $${fmtNum(latest.qqq)} · 动能线 / 收盘撤对冲线`, badge: "保持对冲", cls: "badge-amber", dist: qqqDist, breached: true },
           { tag: "猫姐 · SPY 706.34", desc: `现 $${fmtNum(latest.spy)} · 强势区间 / 反转必要点`, badge: "上方目标", cls: "badge-cyan", dist: maoSpyDist, breached: false }
@@ -3383,13 +3391,13 @@
         basePrice = latest.spy;
         titleEl.textContent = "关键价位阶梯尺 · A姐 (SPY)";
         subEl.textContent = `相对 ${latest.date.slice(5)} SPY 收盘价的实时偏离幅度（%）`;
-        badgeEl.className = "badge badge-bear";
-        badgeEl.textContent = "SPY 690 已失守";
+        badgeEl.className = latest.spy >= 690 ? "badge badge-amber" : "badge badge-bear";
+        badgeEl.textContent = latest.spy >= 690 ? "已重返 690 上方" : "SPY 690 已失守";
         levels = [
           { price: 719.0, label: "718.3~719.7", desc: "上周双重支撑（已失守转强阻）", badge: "已破", cls: "badge-slate" },
           { price: 713.0, label: "711.43~714.55", desc: "3点空头缺口（多头套牢压制）", badge: "未补缺口", cls: "badge-bear" },
-          { price: 690.0, label: "690.00", desc: "A姐下周第一道生死防线", badge: "刚跌破", cls: "badge-bear", breached: true },
           { price: basePrice, label: fmtNum(basePrice), desc: `${latest.date.slice(5)} 美东最新收盘价（当前位置）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
+          { price: 690.0, label: "690.00", desc: "A姐下周第一道生死防线", badge: latest.spy >= 690 ? "暂收复·待放量" : "刚跌破", cls: latest.spy >= 690 ? "badge-amber" : "badge-bear", breached: latest.spy < 690 },
           { price: 675.5, label: "678~673", desc: "690 失守后的小支撑缓冲带", badge: "弱支撑", cls: "badge-amber" },
           { price: 665.0, label: "660~670", desc: "4/8 缺口区（660 = 高点回撤15%）", badge: "核心目标", cls: "badge-cyan" }
         ];
