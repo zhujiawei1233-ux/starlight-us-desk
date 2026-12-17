@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>璇玑点位观测台 · Xuanji US Market Desk</title>
   <meta name="description" content="低光照星空护眼配色美股投研工作台：多博主短中长期走势预判对比、严格观点有效期管理、多路径推演图、价位阶梯尺与每日北京时间06:00标普/纳指收盘台账。" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308101e'/%3E%3Cpath d='M16 4l2.8 9.2L28 16l-9.2 2.8L16 28l-2.8-9.2L4 16l9.2-2.8z' fill='%235bc0eb'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="256x256" href="assets/logo.png?v=2" />
   <style>
     :root {
       /* Serene Low-Light Starry Observatory Palette (Eye-Friendly, Zero Purple-on-Dark) */
@@ -155,14 +156,14 @@
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(145deg, rgba(91, 192, 235, 0.22), rgba(54, 201, 155, 0.14));
-      border: 1px solid var(--cyan-border);
+      overflow: hidden;
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(91, 192, 235, 0.22);
     }
 
     .brand-title {
@@ -1121,11 +1122,8 @@
     <!-- Left Navigation Rail -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L14.4 9.2L22 12L14.4 14.8L12 22L9.6 14.8L2 12L9.6 9.2L12 2Z" stroke="#5bc0eb" stroke-width="1.7" fill="rgba(91,192,235,0.16)"/>
-            <circle cx="19" cy="5" r="1.4" fill="#e6b463"/>
-          </svg>
+        <div class="brand-mark">
+          <img src="assets/logo.png?v=2" alt="璇玑点位观测台 Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div>
           <div class="brand-title">璇玑点位观测台</div>
@@ -1658,7 +1656,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-17 11:22 BJT",
+        updatedAt: "2026-12-17 20:28 BJT",
         asOfDate: "2026-12-17",
         lastMarketDate: "2026-12-16",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
