@@ -1482,13 +1482,15 @@
                 <button class="pill-btn" data-sblog="A姐" onclick="setStockBloggerFilter('A姐')">A姐 12/13</button>
                 <button class="pill-btn" data-sblog="猫姐" onclick="setStockBloggerFilter('猫姐')">猫姐 12/14</button>
                 <button class="pill-btn" data-sblog="Jin" onclick="setStockBloggerFilter('Jin')">Jin 12/15</button>
-                <button class="pill-btn" data-sblog="Victor" onclick="setStockBloggerFilter('Victor')">Victor 12/15</button>
+                <button class="pill-btn" data-sblog="Victor" onclick="setStockBloggerFilter('Victor')">Victor 12/16</button>
               </div>
               <span class="badge badge-cyan">个股点位按博主严格标注</span>
             </div>
           </div>
 
           <div class="grid-3" id="indexDivCards"></div>
+
+          <div id="victorPortfolioMount" style="margin-bottom:18px;"></div>
 
           <div class="stock-grid" id="stockRiskGrid"></div>
 
@@ -1499,7 +1501,7 @@
                 <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 + 猫姐 + Jin）</h2>
                 <div class="card-sub">交易下单前建议对照原视频图表核实以下口述数字与关键位</div>
               </div>
-              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (35项)</button>
+              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (36项)</button>
             </div>
             <div class="table-wrap" id="asrTableWrap" style="display:none;">
               <table>
@@ -1656,7 +1658,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-17 11:06 BJT",
+        updatedAt: "2026-12-17 11:22 BJT",
         asOfDate: "2026-12-17",
         lastMarketDate: "2026-12-16",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2217,49 +2219,51 @@
           id: "fc-victor-20261215-short",
           bloggerId: "victor",
           bloggerName: "Victor（Victor美股投资）",
-          system: "通道结构9序列 + 标普双趋势仓位模型",
-          benchmark: "SPX / VTI / 道指结构",
+          system: "通道结构9序列 + 标普双趋势仓位 + 4h底部结构",
+          benchmark: "SPX / 道指 / VTI 支撑压力",
           horizon: "short",
-          horizonLabel: "短期 · 日线低9与12/16–17时间窗 (12/15–12/18)",
-          publishedAt: "2026-12-15",
+          horizonLabel: "短期 · 12/16 SPX/道指双低9+4h底部结构与100%仓位 (12/16–12/18)",
+          publishedAt: "2026-12-16",
           validFrom: "2026-12-15",
           validUntil: "2026-12-18",
-          sourceUrl: "https://www.youtube.com/watch?v=OfRUScn2ERw",
-          sourceLabel: "12/14 & 12/15 复盘（Telegram 群摘要 + YouTube）",
-          stanceScore: 68,
-          stanceLabel: "满仓100% · 周三迎日线低9",
-          triggerAlert: "12/15 标普已达「日线低8 + 本周周线低9」，12/16(周三)迎日线低9，且 VTI 12/16–17 步入「何时见何价」时间窗！",
-          title: "标普本周周线低9 + 12/15日线低8，VTI 道指五浪下跌：12/16–17 迎大底共振窗口，个人仓位 100%",
-          summary: "标普 500 仓位量化模型仍处于「短期趋势之下、长期趋势之下」，但 Victor 个人仓位连续两日保持 100%，并明确指出「大底的概率在增加」：12/14 三大指数日线低7 → 12/15 SPX 日线低8且本周周线低9，叠加 VTI 道指五浪下跌、VTI 16/17 日或又是「何时见何价」的关键变盘日。",
+          sourceUrl: "https://youtu.be/cCnEnmbko_Y",
+          sourceLabel: "12/16 操作建议PDF + 盘后复盘（YouTube/TG）",
+          stanceScore: 72,
+          stanceLabel: "满仓100% · SPX/道指双低9",
+          triggerAlert: "12/16 16:00 SPX 形成 4h 底部结构 + 日线底部背离 + 日线低9；道指同步日线低9 + 4h 底部背离！",
+          title: "12/16 SPX 日线底背离+低9+4h底部结构(16点形成)、道指日线低9+4h底背离；100% 实盘长线配置披露",
+          summary: "12/16 标普量化模型仍为「短期趋势之下、长期趋势之下」，但 Victor 个人美股仓位维持 100%（重仓 GOOGL 30% / TSLA 15% / CRCL 15% / NVDA 10% / DRAM 10%）。四大指数全面共振：SPX 日线底部背离+日线低9、12/16 16:00 形成 4h 底部结构；道指日线低9+4h 底部背离；并同步披露 MAGS/SOXX/DRAM 分析与三档严格止损纪律。",
           keyLevels: [
-            { label: "个人量化仓位", value: "100% 满仓", num: null, type: "sup-major", status: "12/14 & 12/15 连续维持" },
-            { label: "标普趋势状态", value: "短期之下 · 长期之下", num: null, type: "res", status: "仅作模型客观标注" },
-            { label: "日线 9 序列进度", value: "12/14低7 → 12/15低8 → 12/16低9", num: null, type: "pivot", status: "周三(12/16)迎共振低9" },
-            { label: "VTI / 道指时间窗", value: "道指五浪下跌 · 12/16–17", num: null, type: "pivot", status: "何时见何价关键窗口" }
+            { label: "个人美股仓位（长线配置）", value: "100% 满仓（9标的）", num: null, type: "sup-major", status: "GOOGL 30% · TSLA/CRCL 15% · NVDA/DRAM 10%" },
+            { label: "SPX 结构共振（12/16）", value: "日线底背离+低9+4h结构", num: null, type: "pivot", status: "4h底部结构形成于 12/16 16:00" },
+            { label: "道指结构共振（12/16）", value: "日线低9 + 4h底部背离", num: null, type: "pivot", status: "与 VTI 支撑 334/330 呼应" },
+            { label: "12/16 支撑/压力（Victor口径）", value: "VTI 334,330 / 343,347", num: null, type: "sup-weak", status: "DIA 474,469 / 480,485 · 严格止损5~10%" }
           ],
           scenarios: [
             {
               id: "VA",
-              name: "路径 V-A · 12/16–17 日线低9 + 周线低9 + 五浪共振见大底",
-              prob: 70,
+              name: "路径 V-A · 日线低9 + 4h 底部结构共振企稳，100% 仓位吃波段/大底",
+              prob: 72,
               tone: "bull",
-              trigger: "12/16(周三) 形成日线低9，配合本周周线低9与 VTI 道指五浪下跌收尾",
-              pathDesc: "确认大底或重要波段低点成立，SOXX 等强结构半导体率先止跌企稳，100% 满仓收获左侧红利"
+              trigger: "12/16 16:00 4h 底部结构配合 SPX/道指双日线低9有效，守住 VTI 334/330 支撑",
+              pathDesc: "确认大底概率进一步上升，MAGS / SOXX / DRAM 及头部科技持仓顺势展开修复（仅在大盘发买进信号时买备选ETF）",
+              points: null
             },
             {
               id: "VB",
-              name: "路径 V-B · 小概率序列失效，延后重新确认底部",
-              prob: 30,
+              name: "路径 V-B · 触发刚性止损纪律，等待下一次规则信号",
+              prob: 28,
               tone: "amber",
-              trigger: "12/16–17 日线低9未能止跌，重演历史上约 24%（4/17）周线低9失效案例",
-              pathDesc: "保持低9失效后的观察耐心，关注 NVDA 日线底部背离与 SOXX 相对抗跌是否遭到破坏"
+              trigger: "跌破 VTI 334/330 等关键支撑且个股回撤触及 5%–10%（无杠杆ETF 2%–3% / 杠杆ETF 5%–7%）",
+              pathDesc: "执行「不管何时何价必须设止损、不取消止损」第一纪律（除非拿 5 年以上），保证不被市场干掉",
+              points: null
             }
           ],
-          actionAdvice: "无固定价格点位；个人仓位 100% 拿稳等待大底，紧盯 12/16（周三）三大指数/标普日线低9及 VTI 16/17 日「何时见何价」窗口。",
+          actionAdvice: "Victor 属长线投资体系：不建议直接照搬个股（应选自己熟悉或头部科技/SPY·DIA·QQQ·IWM），可参考 100% 仓位定力，但任何非 5 年以上持仓必须严守 2%–3%(无杠杆ETF) / 5%–7%(杠杆ETF) / 5%–10%(个股) 止损。",
           bullets: [
-            "<strong>连续两日量化信号演进：</strong>12/14 三大指数日线低7（重点关注周三低9）→ 12/15 标普日线低8、本周周线低9，序列如期推进。",
-            "<strong>结构背离支撑大底判断：</strong>12/14 指出 NVDA 周线低10、日线底部背离；SOXX 横盘 5 个交易日明显强于道指，「希望是跌无可跌」。",
-            "<strong>VTI 五浪与时间窗：</strong>12/15 指出 VTI 道指呈五浪下跌结构，12/16–17 日对应「何时见何价」变盘窗口，大底概率持续增加。"
+            "<strong>12/16 盘后核心信号：</strong>① <strong>SPX</strong> 日线底部背离 + 日线低9 + <strong>4h 底部结构（12/16 16点形成）</strong>；② <strong>道指</strong> 日线低9 + 4h 底部背离；③ 重点跟踪 <strong>MAGS、SOXX、DRAM</strong>。",
+            "<strong>12/16 美股 100% 仓位明细（不含A股/港股）：</strong>GOOGL 30% + TSLA 15% + CRCL 15% + DRAM 10% + NVDA 10% + SPCX 5% + CAT 5% + SOXX 5% + QQQM 5%。",
+            "<strong>第一纪律与备选 ETF 池：</strong>无买进信号不进备选 ETF（无杠杆 SPY/DIA/QQQ/IWM；3倍 UPRO/UDOW/TQQQ/TNA），且「淘汰我们的不是买卖了什么，而是没有严格的风险管理策略」。"
           ]
         },
         {
@@ -2594,8 +2598,40 @@
         { source: "Jin 12/15", raw: "「butcher」「software/token factory」「Nebius/CoreWeave」", action: "保留/按语义修正", note: "专名与比喻含义以原片为准" },
         { source: "Rhino 12/16", raw: "QQQ 今日最低约687 / 昨日最低约688 / 703（约七八点空间）", action: "保留原文并标实盘对照", note: "12/15 SPY低688.20、12/16 SPY低687.77、12/16 SPY收696.15（距703约7点），笔记疑将SPY低点误写于QQQ栏" },
         { source: "Rhino 12/16", raw: "标普/SPY 728 / 728–753；QQQ 642–665 / 703–728", action: "保留原文", note: "642–665对应QQQ上方压力（12/16收638.94）；728/753对应SPY（或SPX 7280/7530缩写）目标，请核原片" },
-        { source: "猫姐 12/16", raw: "QQQ 最低 627.83 vs 关键点位 628.17「仅差 0.17」；XLV 187–19x / 174.4 / 175", action: "保留原文并标实盘差值", note: "628.17-627.83 实际差 0.34 点（原文记仅差 0.17/不到 0.2 点），XLV 12/16 于 175 附近进 60%~70%" }
-      ]
+        { source: "猫姐 12/16", raw: "QQQ 最低 627.83 vs 关键点位 628.17「仅差 0.17」；XLV 187–19x / 174.4 / 175", action: "保留原文并标实盘差值", note: "628.17-627.83 实际差 0.34 点（原文记仅差 0.17/不到 0.2 点），XLV 12/16 于 175 附近进 60%~70%" },
+        { source: "Victor 12/16", raw: "今日支撑压力表：纳指100 253,249 / 261,265；罗素2000 253,249 / 261,265", action: "保留原文并标口径隔离", note: "该组数值与常规 QQQ($638.94) 口径不同且两行完全一致，疑为特定ETF口径或表格复用，切勿直接按此价位挂单 QQQ" }
+      ],
+      victorPortfolio: {
+        date: "2026-12-16",
+        totalPct: 100,
+        note: "12/16 盘前美股账户实盘仓位（不含A股/港股）；Victor 提示：不建议直接跟进个股，可参考仓位比例与严格止损纪律。",
+        holdings: [
+          { ticker: "GOOGL", pct: 30, color: "#5bc0eb", role: "第一重仓科技" },
+          { ticker: "TSLA", pct: 15, color: "#36c99b", role: "核心科技成长" },
+          { ticker: "CRCL", pct: 15, color: "#e6b463", role: "加密/金融科技" },
+          { ticker: "DRAM", pct: 10, color: "#4db8b8", role: "存储芯片(12/16重点分析)" },
+          { ticker: "NVDA", pct: 10, color: "#ec6d76", role: "AI算力(周线低10)" },
+          { ticker: "SPCX", pct: 5, color: "#78b7e8", role: "太空/成长标的" },
+          { ticker: "CAT", pct: 5, color: "#b79c68", role: "传统工业周期" },
+          { ticker: "SOXX", pct: 5, color: "#48b08e", role: "半导体ETF(12/16重点分析)" },
+          { ticker: "QQQM", pct: 5, color: "#7c90a8", role: "纳指100底仓ETF" }
+        ],
+        stopLoss: [
+          { type: "不带杠杆 ETF", rule: "2% – 3% 止损", tone: "cyan" },
+          { type: "2倍 / 3倍杠杆 ETF", rule: "5% – 7% 止损", tone: "amber" },
+          { type: "个股止损", rule: "5% – 10%（波动小 5% / 波动大 10%）", tone: "bear" }
+        ],
+        indexLevels: [
+          { sym: "VTI", support: "334, 330", resistance: "343, 347", note: "全美股市 ETF" },
+          { sym: "纳指 100", support: "253, 249", resistance: "261, 265", note: "⚠️ 非常规 QQQ($639) 口径" },
+          { sym: "道指 (DIA)", support: "474, 469", resistance: "480, 485", note: "4h 底部背离 + 日线低9" },
+          { sym: "罗素 2000", support: "253, 249", resistance: "261, 265", note: "IWM/特定口径核对中" }
+        ],
+        etfPool: {
+          unleveraged: "SPY, DIA, QQQ, IWM",
+          leveraged3x: "UPRO, UDOW, TQQQ, TNA"
+        }
+      }
     };
 
     /* ============================================================
@@ -3648,6 +3684,20 @@
             </div>
             ${fc.triggerAlert ? `<div class="callout" style="border-left:3px solid var(--bear);background:var(--bear-soft);color:#f5b9be;margin-bottom:12px;"><strong>实盘联动校验：</strong>${fc.triggerAlert}</div>` : ""}
             <p style="margin:0 0 10px;font-size:13px;color:var(--text-2);">${fc.summary}</p>
+            ${fc.id === "fc-victor-20261215-short" && state.data.victorPortfolio ? `
+              <div style="padding:10px 12px;border-radius:10px;background:var(--surface-well);border:1px solid var(--border);margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap;">
+                  <strong style="font-size:12px;color:var(--text);">Victor 12/16 实盘仓位结构（${state.data.victorPortfolio.totalPct}% 满仓 · 长线参考）</strong>
+                  <button class="btn btn-sm" onclick="switchView('stocks');setStockBloggerFilter('Victor')">查看支撑压力与止损明细 →</button>
+                </div>
+                <div style="display:flex;height:9px;border-radius:99px;overflow:hidden;border:1px solid var(--border);margin-bottom:7px;">
+                  ${state.data.victorPortfolio.holdings.map(h => `<div title="${h.ticker} ${h.pct}%" style="width:${h.pct}%;background:${h.color};"></div>`).join("")}
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px 12px;font-size:11px;" class="mono">
+                  ${state.data.victorPortfolio.holdings.map(h => `<span style="color:var(--text-2)"><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:${h.color};margin-right:4px;"></span>${h.ticker} ${h.pct}%</span>`).join("")}
+                </div>
+              </div>
+            ` : ""}
             <ul class="bullet-list">
               ${(fc.bullets || []).map(b => `<li>${b}</li>`).join("")}
             </ul>
@@ -3836,6 +3886,75 @@
           <div style="font-size:12.5px;color:var(--text-2);">${ix.detail}</div>
         </div>
       `).join("");
+
+      const vpMount = document.getElementById("victorPortfolioMount");
+      const vp = state.data.victorPortfolio;
+      if (vpMount && vp && (state.stockBloggerFilter === "all" || state.stockBloggerFilter === "Victor")) {
+        vpMount.style.display = "block";
+        vpMount.innerHTML = `
+          <div class="card" style="border-left:3px solid #78b7e8;">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <h2 class="card-title">Victor 12/16 实盘仓位配置（${vp.totalPct}% 长线配置）与四大指数支撑压力 <span class="badge badge-teal">长线投资 · 独立口径</span></h2>
+                <div class="card-sub">${vp.note}</div>
+              </div>
+              <span class="badge badge-cyan">盘前美股仓位 100%</span>
+            </div>
+
+            <div style="display:flex;height:12px;border-radius:99px;overflow:hidden;border:1px solid var(--border);margin-bottom:10px;">
+              ${vp.holdings.map(h => `<div title="${h.ticker} ${h.pct}% (${h.role})" style="width:${h.pct}%;background:${h.color};"></div>`).join("")}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:11.5px;margin-bottom:14px;">
+              ${vp.holdings.map(h => `
+                <span class="mono" style="color:var(--text);">
+                  <span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${h.color};margin-right:5px;"></span>
+                  <strong>${h.ticker}</strong> ${h.pct}% <span style="color:var(--text-3);font-family:var(--font-sans);">(${h.role})</span>
+                </span>
+              `).join("")}
+            </div>
+
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Victor 12/16 指数</th>
+                      <th>支撑位</th>
+                      <th>压力位</th>
+                      <th>口径说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${vp.indexLevels.map(ix => `
+                      <tr>
+                        <td style="color:var(--text);font-weight:600;">${ix.sym}</td>
+                        <td class="mono" style="color:var(--bull);">${ix.support}</td>
+                        <td class="mono" style="color:var(--bear);">${ix.resistance}</td>
+                        <td style="font-size:11.5px;color:var(--text-3);">${ix.note}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="padding:10px 12px;border-radius:10px;background:var(--surface-well);border:1px solid var(--border);">
+                  <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;">第一纪律：三档刚性止损（非 5 年以上必设）</div>
+                  <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;">
+                    ${vp.stopLoss.map(s => `<div style="display:flex;justify-content:space-between;gap:8px;"><span style="color:var(--text-2);">${s.type}</span><span class="badge badge-${s.tone} mono">${s.rule}</span></div>`).join("")}
+                  </div>
+                </div>
+                <div style="padding:10px 12px;border-radius:10px;background:var(--surface-well);border:1px solid var(--border);font-size:12px;color:var(--text-2);">
+                  <strong style="color:var(--cyan);">备选 ETF 池（仅大盘发买进信号时买）：</strong>
+                  <div class="mono" style="margin-top:4px;">无杠杆：${vp.etfPool.unleveraged}</div>
+                  <div class="mono" style="margin-top:2px;color:var(--amber);">三倍杠杆：${vp.etfPool.leveraged3x}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (vpMount) {
+        vpMount.style.display = "none";
+      }
 
       const filteredStocks = state.data.stocks.filter(st => {
         if (state.stockBloggerFilter === "all") return true;
