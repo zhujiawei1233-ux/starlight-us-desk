@@ -1494,8 +1494,9 @@
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <div class="pill-group" role="group" aria-label="个股博主筛选">
                 <button class="pill-btn active" data-sblog="all" onclick="setStockBloggerFilter('all')">全部标的</button>
+                <button class="pill-btn" data-sblog="Rhino" onclick="setStockBloggerFilter('Rhino')">Rhino 12/18</button>
                 <button class="pill-btn" data-sblog="A姐" onclick="setStockBloggerFilter('A姐')">A姐 12/13</button>
-                <button class="pill-btn" data-sblog="猫姐" onclick="setStockBloggerFilter('猫姐')">猫姐 12/14</button>
+                <button class="pill-btn" data-sblog="猫姐" onclick="setStockBloggerFilter('猫姐')">猫姐 12/16</button>
                 <button class="pill-btn" data-sblog="Jin" onclick="setStockBloggerFilter('Jin')">Jin 12/15</button>
                 <button class="pill-btn" data-sblog="Victor" onclick="setStockBloggerFilter('Victor')">Victor 12/16</button>
               </div>
@@ -1513,10 +1514,10 @@
           <div class="card" style="margin-top:18px;">
             <div class="card-header">
               <div>
-                <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 + 猫姐 + Jin）</h2>
+                <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 + 猫姐 + Jin + Victor + Rhino）</h2>
                 <div class="card-sub">交易下单前建议对照原视频图表核实以下口述数字与关键位</div>
               </div>
-              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (37项)</button>
+              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (41项)</button>
             </div>
             <div class="table-wrap" id="asrTableWrap" style="display:none;">
               <table>
@@ -1673,7 +1674,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-19 09:42 BJT",
+        updatedAt: "2026-12-19 11:28 BJT",
         asOfDate: "2026-12-19",
         lastMarketDate: "2026-12-18",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -1939,106 +1940,105 @@
           id: "fc-rhino-20261214-short",
           bloggerId: "rhino",
           bloggerName: "犀牛哥（Rhino）",
-          system: "SPX 标普500 + 养老金/Gamma被动买盘结构",
-          benchmark: "SPX / QQQ",
+          system: "SPX 7250 年末期权锚 + 抬轿者退场节奏",
+          benchmark: "SPX / CTA / 12-31 期权",
           horizon: "short",
-          horizonLabel: "短期 · 12/17大涨后高位震荡与圣诞节前窗 (12/17–12/26)",
-          publishedAt: "2026-12-17",
-          validFrom: "2026-12-14",
-          validUntil: "2026-12-26",
+          horizonLabel: "短期 · 12/31 7250期权锚与抬轿者退场 (12/18–12/31)",
+          publishedAt: "2026-12-18",
+          validFrom: "2026-12-18",
+          validUntil: "2026-12-31",
           sourceUrl: "",
-          sourceLabel: "12/17 盘后更新（两天大涨后 · 圣诞预热行情）",
-          stanceScore: 20,
-          stanceLabel: "位置安全 · 高位震荡非V反",
-          triggerAlert: "12/17 SPX 放量收 7,196.60 (+3.19%)、QQQ 收 $667.39 (+4.45%)：守住周五 6800 问题不大，但反弹「最简单部分已近尾声」，看高位震荡非激进 V 反！",
-          title: "两天大涨后反弹「最简单部分近尾声」：被动买盘推动非主动追涨，周五守 6800 无虞，现实看高位震荡蓄势",
-          summary: "两天标普涨逾 +4%、纳指100 约 +6%+ 后，市场已相对安全（不必看暴跌也不必看暴涨）。Rhino 指出这波主要由养老金再平衡 + 做市商 Gamma 等机械式被动买盘推动，并非基本面主动买盘；看 V 型反转过于激进，更现实的是企稳后小幅回撤震荡、挺在高位为节后突破蓄势（最怕节前不涨反跌重回 6800 附近）。",
+          sourceLabel: "12/18 三巫日盘后复盘（SPX收7301 · 抬轿者退场）",
+          stanceScore: 15,
+          stanceLabel: "7250上方有利 · 抬轿退场",
+          triggerAlert: "12/18 三巫日平稳收 7,301.33 (+1.46%)！Gamma 平仓已做完，新锚锁定 12/31 SPX 7250（最大未平仓）：守住有利挤压，跌破则买盘撤走！",
+          title: "三巫日后「抬轿者正退场」：12/31 最大未平仓锚定 SPX 7250，7500 上方才触发 CTA 大买单；平常心防穿插破位",
+          summary: "本周标普 +3%、纳指100 +5.7%、半导体 +11%，但剔除 AI 后标普基本持平且宽度很差（0 新高 vs 33 新低）。三巫日 gamma 平仓已做完、养老金再平衡随上涨递减、CTA 在 7164 小买但需过 7500 才发大买单。新核心锚在 12/31 最大未平仓 SPX 7250：在其上方越近月底越有利 gamma 挤压，跌破则对冲基金顺势做空。",
           keyLevels: [
-            { label: "SPX 主动追涨回归线", value: "SPX 7500", num: 7500, type: "res", status: "至少过 7500 才吸引主动追涨资金" },
-            { label: "SPX 近期目标与改善位", value: "7255 → 7300", num: 7255, type: "res", status: "12/17 收 7,196.60 · 稳在高位即佳" },
-            { label: "QQQ 支撑 / 上方阻", value: "667 / 684~698", num: null, type: "pivot", status: "12/17 收 667.39 精准抵 667；前高看 7208(注)" },
-            { label: "周五三巫结算底线", value: "SPX 6800", num: 6800, type: "sup-major", status: "守住问题不大（最怕节前跌回此处）" }
+            { label: "CTA 大买单触发线", value: "SPX 7500+", num: 7500, type: "res", status: "12月底前站上才可稳妥看大涨" },
+            { label: "12/31 期权最大未平仓锚", value: "SPX 7250", num: 7250, type: "pivot", status: "12/18收7,301 · 守住有利挤压" },
+            { label: "CTA 小买触发位", value: "SPX 7164", num: 7164, type: "sup-weak", status: "能量不足 · 距7500还差200点" },
+            { label: "本周宽度警报", value: "0新高 / 33新低", num: null, type: "res", status: "剔除AI后标普持平 · MU最差" }
           ],
           scenarios: [
             {
               id: "RA",
-              name: "路径 R-A · 守住 6800 后高位震荡蓄势，节后冲击突破（主剧本）",
-              prob: 65,
+              name: "路径 R-A · 稳在 7250 上方 → 越近 12/31 越易受 Gamma 挤压上行（主剧本）",
+              prob: 55,
               tone: "bull",
-              trigger: "12/18（周五）三巫日平稳守住 6800，圣诞前几日挺在 7100~7255 高位消化被动买盘",
-              pathDesc: "小幅回撤后企稳震荡，越靠高位节后越有机会突破 7300 / 7500 吸引主动追涨资金",
-              points: [7196.60, 7225, 7180, 7240, 7275, 7310]
+              trigger: "12/18–12/31 维持在 SPX 7250 最大未平仓上方运行",
+              pathDesc: "越接近 12/31 越有利于 gamma 挤压带来被动推动力；若月底前能推至 7500 上方则可稳妥看涨",
+              points: [7301.33, 7325, 7350, 7390, 7430, 7475]
             },
             {
               id: "RB",
-              name: "路径 R-B · 被动买盘退潮后回踩消化（7000~7100 拉锯）",
-              prob: 25,
+              name: "路径 R-B · 围绕 7250 反复穿插破位与收回（高位拉锯）",
+              prob: 30,
               tone: "amber",
-              trigger: "养老金再平衡与 Gamma 平仓买盘结束后缺乏基本面主动买盘接力",
-              pathDesc: "温和回吐部分涨幅至 7000~7100 震荡整固，等待基本面/情绪/机构资金合力",
-              points: [7196.60, 7140, 7075, 7040, 7090, 7135]
+              trigger: "距 12/31 尚早且养老金买盘递减，7164~7330 区间双向测试",
+              pathDesc: "越临近月末 7250 点位越重要，中途穿插破位再收回属正常震荡，保持平常心不涨看更高、不跌看崩",
+              points: [7301.33, 7260, 7225, 7275, 7245, 7295]
             },
             {
               id: "RC",
-              name: "路径 R-C · 节前不涨反跌重回 6800 附近（最怕情景）",
-              prob: 10,
+              name: "路径 R-C · 有效跌破 7250 → 买盘撤走、对冲基金顺势做空",
+              prob: 15,
               tone: "bear",
-              trigger: "圣诞前最后几个交易日情绪再度恶化、回吐全部两天涨幅跌向 6800",
-              pathDesc: "最差剧本：虽非立刻暴跌，但重回 6800 附近将导致明年开年情绪糟糕",
-              points: [7196.60, 7100, 7010, 6930, 6860, 6815]
+              trigger: "抬轿买盘枯竭且标普有效失守 7250 无法迅速收回",
+              pathDesc: "支撑买盘撤走，对冲基金逢高做空动机增强（顺势不逆势），回测 7164 及下方 7050~7100",
+              points: [7301.33, 7240, 7185, 7130, 7090, 7050]
             }
           ],
-          actionAdvice: "不必看暴跌也不必看暴涨（看 V 型反转过于激进）：接受「最简单部分近尾声」，以高位震荡心态对待圣诞预热行情，紧盯 7255→7300/7500 突破节奏，防范节前跌回 6800。",
+          actionAdvice: "圣诞老人已提前送礼，保持平常心：不要涨了就看更高、跌了就看崩。紧盯 12/31 最大未平仓锚 SPX 7250（越近月末越重要），7250 上方顺势拿稳，跌破防对冲基金顺势做空。",
           bullets: [
-            "<strong>买盘性质拆解（Rhino 核心提醒）：</strong>这两天大涨主要由<strong>养老金再平衡 + 做市商 Gamma</strong> 等机械式被动买盘推动，<strong>不是基本面主动买盘</strong>，因此反弹「最简单的部分已接近尾声」。",
-            "<strong>圣诞预热与节前期望：</strong>「市场很给面子」，属圣诞前预热行情。周五守 6800 问题不大，后续小幅回撤震荡很正常；越靠高位节后越易突破，最怕节前不涨反跌回到 6800 导致开年情绪糟糕。",
-            "<strong>标普点位梯队：</strong>对应 <strong>7255</strong> 一带往上到 <strong>7300 / 7500</strong>；真正走好至少要过 <strong>7500</strong> 才会吸引主动追涨资金（当前稳在高位就是不错结果）。",
-            "<strong>QQQ 点位梯队：</strong>中间 <strong>667</strong> 是中等支撑/压力（12/17 实盘收 $667.39 精准吻合！），上方还有 <strong>684–698</strong>；需过前高附近的 <strong>7208</strong>（疑为 720.8，已列核对表）才能看更高。"
+            "<strong>抬轿者退场三部曲：</strong>① <strong>三巫日 gamma 平仓</strong>已做完、已消失；② <strong>养老金再平衡</strong>随股市上涨递减（买股金额变少）；③ <strong>CTA</strong> 在 7164 仅小买，需再涨至 <strong>7500 上方</strong>才触发大买单。",
+            "<strong>宽度与体感真相：</strong>本周 0 新高 vs 33 新低，剔除 AI 后标普持平；摩根大通统计近 6 个月下跌日占比升至 45.5%、夏普 -1.24，但平均涨日 +0.76% 略高于跌日 -0.7%，亏损高度集中在三大跌日。",
+            "<strong>7250 期权锚机制：</strong>12/31 最大未平仓集中在 7250，在其上方越近月底越有利 gamma 挤压；跌破则买盘撤走、CTA/对冲基金顺势做空。"
           ]
         },
         {
           id: "fc-rhino-20261214-medium",
           bloggerId: "rhino",
           bloggerName: "犀牛哥（Rhino）",
-          system: "SPX 做市商 Gamma 结构（区别于 CTA）",
-          benchmark: "SPX",
+          system: "1月利好出尽窗口 + 机构2027目标区间",
+          benchmark: "SPX / 2027 目标",
           horizon: "medium",
-          horizonLabel: "中期 · 做市商 Gamma 修复与圣诞窗口 (12/16–12/31)",
-          publishedAt: "2026-12-14",
-          validFrom: "2026-12-16",
-          validUntil: "2026-12-31",
+          horizonLabel: "中期 · 1月第2周利好出尽与2027目标 (12/18–2027.01)",
+          publishedAt: "2026-12-18",
+          validFrom: "2026-12-18",
+          validUntil: "2027-01-31",
           sourceUrl: "",
-          sourceLabel: "12/14 盘后复盘 · Gamma 与圣诞行情章节",
-          stanceScore: -25,
-          stanceLabel: "谨慎观察 · 负Gamma压制",
+          sourceLabel: "12/18 盘后复盘 · 时间线与机构2027目标章节",
+          stanceScore: 18,
+          stanceLabel: "1月第2周防回撤 · 长看7700+",
           triggerAlert: null,
-          title: "做市商 Gamma 转正远在 SPX 7500（7300 仅略改善），三巫日重置是年末唯一转机",
-          summary: "明确区分「做市商 Gamma」与「CTA 资金流」是两回事；在标普收复 7300 之前，市场仍易受负 Gamma 放大日内双向波动，年末能否走出圣诞行情取决于三巫日能否守住 6800 完成结构重置。",
+          title: "1 月第 2 周起季节性/养老金/Gamma 利好全出尽 + 1月加息已计价；机构 2027 目标 7700–9000",
+          summary: "养老金再平衡、gamma 平仓与圣诞季节性利好将在「1 月第二个星期」起全部出尽，且美联储 1 月加息已近乎完全计价（潜在利空），垃圾债与投资级债亦「该走的都走了」。但拉长看 2027 年，大摩(7700)、高盛(8700) 等机构目标普遍在 7700–9000，相对 7300 几乎一致看涨。",
           keyLevels: [
-            { label: "Gamma 正值回归线", value: "SPX 7500", num: 7500, type: "res", status: "距7000差约500点" },
-            { label: "Gamma 稍微改善位", value: "SPX 7300", num: 7300, type: "res", status: "收复才算形势大好" }
+            { label: "利好全出尽时间窗", value: "2027年1月第2周", num: null, type: "res", status: "养老金+Gamma+圣诞季节性结束" },
+            { label: "机构 2027 目标区间", value: "SPX 7700–9000", num: 8200, type: "sup-major", status: "大摩7700 / 另有8200 / 高盛8700" }
           ],
           scenarios: [
             {
               id: "RM1",
-              name: "6800 守住 · 年末温和修复圣诞行情",
-              prob: 55,
+              name: "1 月第 2 周前后消化利好出尽与加息落地 → 震荡后向 2027 目标推进",
+              prob: 65,
               tone: "bull",
-              trigger: "三巫日 Gamma 重置成功且未破 6800",
-              pathDesc: "波动收敛，市场逐步由阴跌转入震荡修复，尝试向 7300 靠拢"
+              trigger: "圣诞行情与 1 月初资金消化完毕，市场适应 1 月加息定价",
+              pathDesc: "短期被动买盘退潮带来正常回撤后，中线回归机构与期权市场看涨共识（未来一年上涨概率高于下跌）"
             },
             {
               id: "RM2",
-              name: "6800 失守 · 年末延续负Gamma阴跌",
-              prob: 45,
-              tone: "bear",
-              trigger: "三巫日收盘失守 6800 且无圣诞买盘承接",
-              pathDesc: "圣诞行情落空，延续阴跌结构下探 6400~6500"
+              name: "1 月利好真空期叠加密集抛压 → 回踩 7000 下方寻底",
+              prob: 35,
+              tone: "amber",
+              trigger: "宽度恶化未改善且 1 月中旬缺乏新主动买盘承接",
+              pathDesc: "考验前期低位平台支撑，待基本面与财报季重新凝聚机构合力"
             }
           ],
-          actionAdvice: "在 SPX 重返 7300 改善做市商 Gamma 前，切勿把小级别反抽误判为大势反转；以 6800 作为年末攻守总阀门。",
+          actionAdvice: "1 月第二个星期起谨防季节性与再平衡利好出尽带来的波动；中长线对 2027 年维持温和偏多（期权真金白银亦押注未来一年上涨概率更高）。",
           bullets: [
-            "<strong>概念辨析：</strong>7300/7500 阈值指的是<strong>做市商 Gamma 分布</strong>，与 CTA 趋势模型抛压是两套独立机制，需分开跟踪。"
+            "<strong>跨年时间线：</strong>1 月第 2 周后被动支撑全面退出，美联储 1 月加息近乎完全计价；好在信用债（垃圾债创 4 月来最佳单日）已同步修复。"
           ]
         },
         {
@@ -2388,23 +2388,24 @@
           ticker: "GOOGL",
           name: "谷歌",
           blogger: "A姐",
-          dualBlogger: "猫姐",
-          risk: "A姐警265.5 · 猫姐看磨底",
-          tone: "bear",
-          liveNote: "A姐：一旦有效跌破 265.5 下方缺大支撑",
-          summary: "A姐认为 265.5 箱体下边缘岌岌可危，失守后技术面下方支撑稀薄。",
-          maoNote: "猫姐 12/14 补充视角：还在探底、企稳过程中，慢慢磨。",
-          levels: "A姐生死位：265.5"
+          bloggers: ["A姐", "猫姐", "Rhino"],
+          risk: "Rhino:压制最强看325 · A姐警265.5",
+          tone: "amber",
+          liveNote: "Rhino 12/18：大型科技压制最强，看能否回 325（上方前低 308 / 298）",
+          summary: "A姐 12/13 警示 265.5 下方缺大支撑；猫姐 12/14 看探底磨底；Rhino 12/18 指出基本面偏差节奏慢或等 Q4 财报，308 已较强，若到 325 反转概率极高。",
+          maoNote: "Rhino 12/18：技术面压制大型科技最强，仅「有可能性」到 325；Victor 12/16 账户第一重仓(30%)。",
+          levels: "Rhino: 298/308/325 · A姐: 265.5"
         },
         {
           ticker: "MSFT",
           name: "微软",
           blogger: "A姐",
-          risk: "明确下跌趋势",
-          tone: "bear",
-          liveNote: "右侧趋势未改，看不到任何反转迹象",
-          summary: "非常明确的下降通道中运行，尚未出现左侧或右侧反转信号，切忌盲目抄底。",
-          levels: "A姐：明确空头排列 · 观望"
+          bloggers: ["A姐", "Rhino"],
+          risk: "Rhino:近3日启明星 · A姐:空头排列",
+          tone: "amber",
+          liveNote: "Rhino 12/18：近三个交易日呈明显看涨组合「启明星」，继续走强",
+          summary: "A姐 12/13 认为处下降通道未改；Rhino 12/18 最新观察近三日已走出明显看涨组合形态（启明星），短线延续修复（形态描述待核原片）。",
+          levels: "Rhino: 启明星看涨 · A姐: 下降趋势"
         },
         {
           ticker: "META",
@@ -2531,11 +2532,12 @@
           ticker: "AVGO / SPCX / ANT",
           name: "博通 & 强势成长标的",
           blogger: "猫姐",
-          risk: "强势领跑 · 注意解禁节奏",
+          bloggers: ["猫姐", "Rhino"],
+          risk: "波段上行 · Rhino看416/419/465",
           tone: "bull",
-          liveNote: "猫姐：AVGO 12/14 较强；SPCX 与 ANT 非常强",
-          summary: "AVGO、SPCX、ANT 均展现强于大盘的抗跌与领涨动能；SPCX 虽临近解禁，但猫姐提示强势股解禁压制意义往往有限。",
-          levels: "猫姐观察：强势梯队（核原片代码）"
+          liveNote: "Rhino 12/18：波段思路再起，看到 416 / 419 / 465 一带，未来回做",
+          summary: "猫姐 12/14 提示 AVGO 较强、SPCX 与 ANT 非常强；Rhino 12/18 明确 AVGO 属波段思路，下跌后再次波段上行（416/419/465 数字待核原片）。",
+          levels: "Rhino波段：416 / 419 / 465"
         },
         {
           ticker: "CRWV / NBIS",
@@ -2551,21 +2553,43 @@
           ticker: "TSM / 半导体",
           name: "台积电与半导体板块",
           blogger: "Jin",
-          risk: "估值9.9~10x · 扩产趋谨慎",
-          tone: "amber",
-          liveNote: "Jin：估值偏移 3~4 个方差，CTA 几近 Max Short",
-          summary: "市场已定价 27 年降速与 28 年周期性；台积电等后端对 27/28 年扩产会犹豫，但这反而会造成未来几年半导体更严重的缺产。",
-          levels: "Jin：9.9~10x 估值（-3~4σ）"
+          bloggers: ["Jin", "Rhino"],
+          risk: "Rhino重仓观望 · 空仓可买",
+          tone: "bull",
+          liveNote: "Rhino 12/18：已重仓等放量突破趋势线，空仓/轻仓当前价极好可买",
+          summary: "Jin 12/15 看半导体估值 9.9~10x；Rhino 12/18 指出三巫日成交低迷属横盘无效走势不急追，但空仓/轻仓者当前价格非常好（下周若被卖下来还能再测一次）。",
+          levels: "Rhino: 空仓可买 · 重仓等放量突破"
         },
         {
           ticker: "SOXX",
           name: "费城半导体 ETF",
           blogger: "Victor",
-          risk: "横盘5日强于道指 · 跌无可跌",
+          bloggers: ["Victor", "Rhino"],
+          risk: "本周+11% · Rhino不急抢加",
+          tone: "amber",
+          liveNote: "Rhino 12/18：虽在慢慢盘底，但估值与位置偏高，已有仓位不过分抢加",
+          summary: "本周费半大涨 +11%（5月来最佳单周，周五 12 跌 18 涨、MU 最差）；Victor 持仓 5%，Rhino 提示已有仓位不急（ASR 记「sRG」待核）。",
+          levels: "Rhino: 位置高不抢加 · 等盘底"
+        },
+        {
+          ticker: "NFLX",
+          name: "奈飞（长线加仓计划）",
+          blogger: "Rhino",
+          risk: "仓位已加完 · 过65.5加速",
           tone: "bull",
-          liveNote: "Victor 12/14：SOXX 横盘 5 个交易日，明显强于道指",
-          summary: "在道指连续走弱（VTI 道指五浪下跌）背景下，SOXX 连续 5 个交易日横向抗跌，Victor 研判「希望是跌无可跌」。",
-          levels: "Victor：横盘5日相对强势"
+          liveNote: "Rhino 12/18：下周突破后看慢涨，过 65.5 显著加速，长线目标 90+",
+          summary: "Rhino 长线看好并已加完仓位（会员帖披露过加仓计划），突破后看缓步推升，站上 65.5 后有望显著加速，长线目标看 90 以上。",
+          levels: "Rhino长线：过65.5加速 → 目标90+"
+        },
+        {
+          ticker: "TRV",
+          name: "旅行者保险",
+          blogger: "Rhino",
+          risk: "非激进 · 358~383大分水岭",
+          tone: "amber",
+          liveNote: "Rhino 12/18：若大盘从 7300–7500 回撤，在 358–383 一线考虑加仓",
+          summary: "视市场动态而定，不激进追高；若标普在 7300–7500 附近遇阻回撤，重点观察 358–383 大分水岭一线的加仓机会。",
+          levels: "Rhino加仓窗：358–383（未定）"
         },
         {
           ticker: "VTI / 道指",
@@ -2622,7 +2646,11 @@
         { source: "Rhino 12/16", raw: "标普/SPY 728 / 728–753；QQQ 642–665 / 703–728", action: "保留原文", note: "642–665对应QQQ上方压力（12/16收638.94）；728/753对应SPY（或SPX 7280/7530缩写）目标，请核原片" },
         { source: "猫姐 12/16", raw: "QQQ 最低 627.83 vs 关键点位 628.17「仅差 0.17」；XLV 187–19x / 174.4 / 175", action: "保留原文并标实盘差值", note: "628.17-627.83 实际差 0.34 点（原文记仅差 0.17/不到 0.2 点），XLV 12/16 于 175 附近进 60%~70%" },
         { source: "Victor 12/16", raw: "今日支撑压力表：纳指100 253,249 / 261,265；罗素2000 253,249 / 261,265", action: "保留原文并标口径隔离", note: "该组数值与常规 QQQ($638.94) 口径不同且两行完全一致，疑为特定ETF口径或表格复用，切勿直接按此价位挂单 QQQ" },
-        { source: "Rhino 12/17", raw: "QQQ 需过前高附近的 7208 才能看更高", action: "保留原文", note: "12/17 QQQ 实盘收 $667.39（精准抵 667），7208 疑为 720.8 少小数点或跨指数笔误，请核原片" }
+        { source: "Rhino 12/17", raw: "QQQ 需过前高附近的 7208 才能看更高", action: "保留原文", note: "12/17 QQQ 实盘收 $667.39（精准抵 667），7208 疑为 720.8 少小数点或跨指数笔误，请核原片" },
+        { source: "Rhino 12/18", raw: "摩根大通统计：6个月跌日45.5% / 夏普-1.24 / 涨+0.76% vs 跌-0.7%", action: "保留（标注存疑）", note: "引用机构统计数字与夏普比率，请对照原图核实口径" },
+        { source: "Rhino 12/18", raw: "机构2027目标 7700–9000（摩根大通7700 / 某机构9000→8200 / 高盛8700）", action: "保留（标注存疑）", note: "机构名与具体目标点位来自复盘转述，请核原片" },
+        { source: "Rhino 12/18", raw: "AVGO 416/419/465、GOOGL 325/308/298、NFLX 65.5→90+、TRV 358–383", action: "保留（标注存疑）", note: "个股技术价位（含 TSM 买入价与 MSFT 启明星形态）建议下单前核实原图" },
+        { source: "Rhino 12/18", raw: "SOXX / 半导体 ETF 原文 ASR 为「sRG」", action: "按语义标注 → SOXX/半导体ETF", note: "ASR 转写存疑「sRG」，请对照原片确认标的代码" }
       ],
       victorPortfolio: {
         date: "2026-12-16",
@@ -2987,7 +3015,7 @@
 
     function renderTriggerBanner() {
       const latest = state.data.marketHistory[state.data.marketHistory.length - 1];
-      const spxTo6800 = (((6800 - latest.spx) / latest.spx) * 100).toFixed(2);
+      const spxTo7250 = (((7250 - latest.spx) / latest.spx) * 100).toFixed(2);
       const qqqTo640 = (((latest.qqq - 640) / 640) * 100).toFixed(2);
       const spyAbove690 = latest.spy >= 690;
       const qqqAbove640 = latest.qqq >= 640;
@@ -2996,12 +3024,12 @@
         <div>
           <div class="alert-banner-title">
             <span>⚡ 主锚高权重预警 · ${latest.date} 美股收盘</span>
-            <span class="badge badge-bull">★ Rhino (总权重#1·最稳当) SPX 6800 缓冲 ${spxTo6800}%</span>
-            <span class="badge badge-amber">★ 猫姐 (总权重#2·短线最高) QQQ 628.17已补至5成</span>
-            <span class="badge ${spyAbove690 ? "badge-cyan" : "badge-bear"}">A姐 SPY ${spyAbove690 ? "重返690(待放量)" : "690 已破"}</span>
+            <span class="badge badge-bull">★ Rhino (总权重#1·最稳当) SPX 7250新锚 (缓冲 ${spxTo7250}%)</span>
+            <span class="badge badge-amber">★ 猫姐 (总权重#2·短线最高) QQQ +${qqqTo640}% 站稳640上方</span>
+            <span class="badge ${spyAbove690 ? "badge-cyan" : "badge-bear"}">A姐 SPY $${fmtNum(latest.spy)} 已返前阻719上方</span>
           </div>
           <div class="alert-banner-desc">
-            ${latest.date.slice(5)} 标普 500 放量大涨收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>（量能 ${latest.spyVol ? latest.spyVol.toFixed(1) + "M" : "--"}），QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>总权重#1 Rhino</strong> 判反弹「最简单部分已近尾声」（养老金再平衡+Gamma被动买盘），周五守 6800 问题不大，看高位震荡非V反（7255→7300/7500）；② <strong>总权重#2·短线#1 猫姐</strong> QQQ 大幅收复 640 线，迈向完全右侧；③ <strong>A姐</strong> SPY 放量冲回 719.14（回补 711.43 缺口并重抵 718.3~719.7）。
+            ${latest.date.slice(5)} 三巫日收官：SPX 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>（放量 ${latest.spyVol ? latest.spyVol.toFixed(1) + "M" : "--"}），QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>总权重#1 Rhino</strong> 判三巫日后「抬轿者正退场」，新锚锁定 <strong>12/31 SPX 7250</strong>（最大未平仓），守住有利挤压、跌破防顺势做空，1月第2周起利好全出尽；② <strong>总权重#2·短线#1 猫姐</strong> QQQ 大幅高于 640 线，迈向完全右侧；③ 本周宽度 0 新高 vs 33 新低，保持平常心。
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;">
@@ -3068,8 +3096,8 @@
       } else if (sym === "SPX") {
         rows = histAll.filter(d => d.spx != null).map(d => ({ date: d.date, close: d.spx, chg: d.spxChg, vol: d.spyVol, note: d.note }));
         activeFc = state.data.forecasts.find(f => f.id === "fc-rhino-20261214-short");
-        tag.textContent = "SPX · 犀牛哥 Rhino Gamma体系";
-        sub.textContent = "左侧为标普500官方收盘轨迹，右侧为 Rhino 12/17 盘后更新：被动买盘近尾声，守 6800 看高位震荡蓄势";
+        tag.textContent = "SPX · 犀牛哥 Rhino 7250期权锚";
+        sub.textContent = "左侧为标普500官方收盘轨迹，右侧为 Rhino 12/18 三巫日盘后更新：抬轿者退场，12/31 7250最大未平仓锚三路径推演";
       } else if (sym === "QQQ") {
         rows = histAll.map(d => ({ date: d.date, close: d.qqq, chg: d.qqqChg, vol: d.spyVol, note: d.note }));
         activeFc = state.data.forecasts.find(f => f.id === "fc-mao-20261214-short");
@@ -3082,7 +3110,9 @@
       }
 
       const showScenarios = (sym === "SPY" || sym === "SPX" || sym === "QQQ") && !!activeFc;
-      const futureLabels = ["12/18(三巫)", "12/21", "12/22", "12/23", "12/24"];
+      const futureLabels = sym === "SPX"
+        ? ["12/21", "12/23", "12/26", "12/29", "12/31"]
+        : ["12/18(三巫)", "12/21", "12/22", "12/23", "12/24"];
       const scenarios = showScenarios ? activeFc.scenarios : [];
 
       // Chart dimensions
@@ -3138,7 +3168,7 @@
         const splitX = xOf(histN - 1);
         svg += `<rect x="${splitX}" y="${padT}" width="${W - padR - splitX}" height="${priceH}" fill="url(#futureBg)"/>`;
         svg += `<line x1="${splitX}" y1="${padT}" x2="${splitX}" y2="${padT + priceH}" stroke="rgba(91,192,235,0.45)" stroke-dasharray="4 4" stroke-width="1.2"/>`;
-        const futHeader = sym === "SPY" ? "A姐下周多路径推演 →" : sym === "SPX" ? "Rhino 三巫/圣诞推演 →" : "猫姐二腿回撤/对冲推演 →";
+        const futHeader = sym === "SPY" ? "A姐下周多路径推演 →" : sym === "SPX" ? "Rhino 12/31 推演 →" : "猫姐二腿回撤/对冲推演 →";
         svg += `<text x="${splitX + 8}" y="${padT + 14}" fill="${sym === "QQQ" ? "#e6b463" : "#5bc0eb"}" font-size="10.5" font-weight="600">${futHeader}</text>`;
 
         if (sym === "SPY") {
@@ -3164,31 +3194,23 @@
           svg += `<rect x="${padL}" y="${bTop}" width="${plotW}" height="${Math.max(6, bBot - bTop)}" fill="rgba(91,192,235,0.13)" stroke="rgba(91,192,235,0.32)" stroke-dasharray="3 3" stroke-width="0.8"/>`;
           svg += `<text x="${W - padR + 6}" y="${(bTop + bBot)/2 + 3.5}" fill="#5bc0eb" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">660~670 缺口区</text>`;
         } else if (sym === "SPX") {
-          // Rhino SPX + Dealer Gamma Structural Zones
+          // Rhino SPX 12/31 7250 Option Pin + CTA Levels
           const y7500 = yOf(7500);
           svg += `<line x1="${padL}" y1="${y7500}" x2="${W - padR}" y2="${y7500}" stroke="rgba(54,201,155,0.55)" stroke-dasharray="4 3" stroke-width="1.2"/>`;
-          svg += `<text x="${W - padR + 6}" y="${y7500 + 3.5}" fill="#36c99b" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">7500 Gamma转正</text>`;
+          svg += `<text x="${W - padR + 6}" y="${y7500 + 3.5}" fill="#36c99b" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">7500 CTA大买/转强</text>`;
 
-          const y7300 = yOf(7300);
-          svg += `<line x1="${padL}" y1="${y7300}" x2="${W - padR}" y2="${y7300}" stroke="rgba(91,192,235,0.55)" stroke-dasharray="3 3" stroke-width="1.2"/>`;
-          svg += `<text x="${W - padR + 6}" y="${y7300 + 3.5}" fill="#5bc0eb" font-size="9.5" font-family="ui-monospace,monospace">7300 稍微改善</text>`;
+          const y7250 = yOf(7250);
+          svg += `<line x1="${padL}" y1="${y7250}" x2="${W - padR}" y2="${y7250}" stroke="#36c99b" stroke-dasharray="5 3" stroke-width="1.5"/>`;
+          svg += `<rect x="${W - padR + 5}" y="${y7250 - 8}" width="108" height="16" rx="4" fill="rgba(54,201,155,0.18)" stroke="rgba(54,201,155,0.55)"/>`;
+          svg += `<text x="${W - padR + 59}" y="${y7250 + 3.5}" text-anchor="middle" fill="#8df0d0" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">7250 12/31期权锚</text>`;
 
-          const y7255 = yOf(7255);
-          svg += `<line x1="${padL}" y1="${y7255}" x2="${W - padR}" y2="${y7255}" stroke="rgba(230,180,99,0.55)" stroke-dasharray="3 3" stroke-width="1.1"/>`;
-          svg += `<text x="${W - padR + 6}" y="${y7255 + 5.5}" fill="#e6b463" font-size="9.2" font-family="ui-monospace,monospace">7255 上攻目标带</text>`;
-
-          const y6882 = yOf(6882);
-          svg += `<line x1="${padL}" y1="${y6882}" x2="${W - padR}" y2="${y6882}" stroke="rgba(230,180,99,0.45)" stroke-dasharray="2 3" stroke-width="1"/>`;
-          svg += `<text x="${W - padR + 6}" y="${y6882 + 2}" fill="#e6b463" font-size="9" font-family="ui-monospace,monospace">6882 前低参考</text>`;
+          const y7164 = yOf(7164);
+          svg += `<line x1="${padL}" y1="${y7164}" x2="${W - padR}" y2="${y7164}" stroke="rgba(230,180,99,0.55)" stroke-dasharray="3 3" stroke-width="1.1"/>`;
+          svg += `<text x="${W - padR + 6}" y="${y7164 + 4.5}" fill="#e6b463" font-size="9.2" font-family="ui-monospace,monospace">7164 CTA小买位</text>`;
 
           const y6800 = yOf(6800);
-          svg += `<line x1="${padL}" y1="${y6800}" x2="${W - padR}" y2="${y6800}" stroke="#ec6d76" stroke-dasharray="5 3" stroke-width="1.5"/>`;
-          svg += `<rect x="${W - padR + 5}" y="${y6800 - 8}" width="98" height="16" rx="4" fill="rgba(236,109,118,0.20)" stroke="rgba(236,109,118,0.55)"/>`;
-          svg += `<text x="${W - padR + 54}" y="${y6800 + 3.5}" text-anchor="middle" fill="#f7b3b8" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">6800 结算生死线</text>`;
-
-          const zTop = yOf(6500), zBot = yOf(6400);
-          svg += `<rect x="${padL}" y="${zTop}" width="${plotW}" height="${Math.max(8, zBot - zTop)}" fill="rgba(236,109,118,0.14)" stroke="rgba(236,109,118,0.34)" stroke-dasharray="3 3" stroke-width="0.8"/>`;
-          svg += `<text x="${W - padR + 6}" y="${(zTop + zBot)/2 + 3.5}" fill="#ec6d76" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">6400~6500 目标</text>`;
+          svg += `<line x1="${padL}" y1="${y6800}" x2="${W - padR}" y2="${y6800}" stroke="rgba(124,144,168,0.45)" stroke-dasharray="3 3" stroke-width="1"/>`;
+          svg += `<text x="${W - padR + 6}" y="${y6800 + 3.5}" fill="#7c90a8" font-size="9.2" font-family="ui-monospace,monospace">6800 前三巫底线(过)</text>`;
         } else if (sym === "QQQ") {
           // 猫姐 QQQ 640 Momentum / Hedge-Removal Structural Zones
           const y654 = yOf(654);
@@ -3255,7 +3277,8 @@
           const endX = xOf(lastIdx + sc.points.length - 1);
           const endY = yOf(sc.points[sc.points.length - 1]);
           svg += `<circle cx="${endX}" cy="${endY}" r="${isHl ? 4.5 : 3.2}" fill="${color}" opacity="${op}"/>`;
-          svg += `<text x="${endX - 6}" y="${endY - 8}" text-anchor="end" fill="${color}" opacity="${isHl ? 1 : 0.75}" font-size="10.5" font-weight="700">路径${sc.id} (${sc.prob}%)</text>`;
+          const labelY = endY - 8 < padT + 24 ? endY + 14 : endY - 8;
+          svg += `<text x="${endX - 6}" y="${labelY}" text-anchor="end" fill="${color}" opacity="${isHl ? 1 : 0.75}" font-size="10.5" font-weight="700">路径${sc.id} (${sc.prob}%)</text>`;
         });
       }
 
@@ -3310,10 +3333,10 @@
         `;
       } else if (sym === "SPX") {
         legend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>路径R-A 守6800高位震荡蓄势 (65%)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>路径R-B 被动买盘退潮回踩7000~7100 (25%)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径R-C 节前跌回6800最怕情景 (10%)</span>
-          <span class="legend-item" style="margin-left:auto;color:var(--text-3)">切换 SPY / SPX / QQQ 对比三方独立体系</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>路径R-A 稳7250上方→近12/31受Gamma挤压上行 (55%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>路径R-B 围绕7250穿插破位与收回拉锯 (30%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径R-C 跌破7250买盘撤走、对冲顺势做空 (15%)</span>
+          <span class="legend-item" style="margin-left:auto;color:var(--text-3)">三巫平仓已完 · 抬轿者正退场</span>
         `;
       } else if (sym === "QQQ") {
         legend.innerHTML = `
@@ -3406,19 +3429,19 @@
       let basePrice, levels;
       if (sym === "SPX") {
         basePrice = latest.spx;
-        const spxTo6800 = (((6800 - basePrice) / basePrice) * 100).toFixed(2);
+        const spxTo7250 = (((7250 - basePrice) / basePrice) * 100).toFixed(2);
         titleEl.textContent = "关键价位阶梯尺 · Rhino (SPX)";
         subEl.textContent = `相对 ${latest.date.slice(5)} 标普500收盘价的实时偏离幅度（%）`;
-        badgeEl.className = "badge badge-bull";
-        badgeEl.textContent = `距 6800 缓冲 ${spxTo6800}% (安全)`;
+        badgeEl.className = basePrice >= 7250 ? "badge badge-bull" : "badge badge-bear";
+        badgeEl.textContent = basePrice >= 7250 ? `稳在 7250 锚上方 (${spxTo7250}%)` : `已跌破 7250 锚`;
         levels = [
-          { price: 7500, label: "7,500", desc: "至少过此线才吸引主动追涨资金 / Gamma转正", badge: "主动买盘线", cls: "badge-bull" },
-          { price: 7300, label: "7,300", desc: "Gamma 稍微改善 / 圣诞节后突破目标", badge: "改善确认", cls: "badge-cyan" },
-          { price: 7255, label: "7,255", desc: "Rhino 近期上攻目标一带（稳在高位即佳）", badge: "近期目标", cls: "badge-amber" },
-          { price: basePrice, label: fmtNum(basePrice), desc: `${latest.date.slice(5)} 标普500 官方收盘（被动买盘推升）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
-          { price: 6800, label: "6,800", desc: "12/18 周五结算底线（最怕节前跌回此处）", badge: "节前底线", cls: "badge-slate" }
+          { price: 7500, label: "7,500+", desc: "CTA 触发大买单线 / 月底站上可稳妥看大涨", badge: "CTA大买线", cls: "badge-bull" },
+          { price: basePrice, label: fmtNum(basePrice), desc: `${latest.date.slice(5)} 三巫日官方收盘（7250锚上方）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
+          { price: 7250, label: "7,250", desc: "12/31 标普期权最大未平仓锚（守住有利挤压）", badge: "月末核心锚", cls: "badge-bull", breached: basePrice < 7250 },
+          { price: 7164, label: "7,164", desc: "CTA 触发小买位置（能量有限，跌破防加速）", badge: "CTA小买位", cls: "badge-amber" },
+          { price: 6800, label: "6,800", desc: "12/18 前期三巫结算底线（已平稳度过）", badge: "已度过", cls: "badge-slate" }
         ];
-        calloutEl.innerHTML = `<strong style="color:var(--bull)">被动买盘性质与节前节奏（Rhino 12/17）：</strong>两天大涨系<strong>养老金再平衡 + 做市商 Gamma</strong> 机械买盘推动，反弹「最简单部分近尾声」；周五守 6800 问题不大，看企稳后小幅回撤震荡（非 V 反），QQQ 中等位 <strong>667</strong>、上方 <strong>684–698</strong>。`;
+        calloutEl.innerHTML = `<strong style="color:var(--bull)">抬轿者退场 &amp; 7250 锚（Rhino 12/18）：</strong>三巫日 gamma 平仓已做完，养老金再平衡随上涨递减，CTA 距 7500 大买还差 ~200 点；<strong>12/31 最大未平仓集中在 7250</strong>，越临近月末点位越关键（1月第2周起季节性/被动利好出尽）。`;
       } else if (sym === "QQQ") {
         basePrice = latest.qqq;
         const qqqTo640 = (((640 - basePrice) / basePrice) * 100).toFixed(2);
@@ -3442,13 +3465,13 @@
         badgeEl.className = "badge badge-cyan";
         badgeEl.textContent = "3 独立体系隔离";
         const spyDist = (((690 - latest.spy) / latest.spy) * 100);
-        const spxDist = (((6800 - latest.spx) / latest.spx) * 100);
+        const spxDist = (((7250 - latest.spx) / latest.spx) * 100);
         const qqqDist = (((640 - latest.qqq) / latest.qqq) * 100);
         const maoSpyDist = (((706.34 - latest.spy) / latest.spy) * 100);
         const el = document.getElementById("priceLadder");
         el.innerHTML = [
-          { tag: "A姐 · SPY 690", desc: `现 $${fmtNum(latest.spy)} · ${latest.spy >= 690 ? "重返690上方(待放量)" : "第一防线已失守"}`, badge: latest.spy >= 690 ? "暂收复" : "已跌破", cls: latest.spy >= 690 ? "badge-amber" : "badge-bear", dist: spyDist, breached: latest.spy < 690 },
-          { tag: "Rhino · SPX 6800", desc: `现 ${fmtNum(latest.spx)} · 12/18 三巫日结算生死线`, badge: "临近警报", cls: "badge-amber", dist: spxDist, breached: false },
+          { tag: "A姐 · SPY 690", desc: `现 $${fmtNum(latest.spy)} · ${latest.spy >= 690 ? "重返690上方(放量冲719)" : "第一防线已失守"}`, badge: latest.spy >= 690 ? "暂收复" : "已跌破", cls: latest.spy >= 690 ? "badge-amber" : "badge-bear", dist: spyDist, breached: latest.spy < 690 },
+          { tag: "Rhino · SPX 7250", desc: `现 ${fmtNum(latest.spx)} · 12/31期权最大未平仓锚`, badge: latest.spx >= 7250 ? "稳在锚上" : "跌破预警", cls: latest.spx >= 7250 ? "badge-bull" : "badge-bear", dist: spxDist, breached: latest.spx < 7250 },
           { tag: "猫姐 · QQQ 640", desc: `现 $${fmtNum(latest.qqq)} · 动能线 / 收盘撤对冲线`, badge: "保持对冲", cls: "badge-amber", dist: qqqDist, breached: true },
           { tag: "猫姐 · SPY 706.34", desc: `现 $${fmtNum(latest.spy)} · 强势区间 / 反转必要点`, badge: "上方目标", cls: "badge-cyan", dist: maoSpyDist, breached: false }
         ].map(lv => `
