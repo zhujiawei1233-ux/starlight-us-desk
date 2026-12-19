@@ -1674,7 +1674,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-19 11:28 BJT",
+        updatedAt: "2026-12-19 11:34 BJT",
         asOfDate: "2026-12-19",
         lastMarketDate: "2026-12-18",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2564,12 +2564,21 @@
           ticker: "SOXX",
           name: "费城半导体 ETF",
           blogger: "Victor",
-          bloggers: ["Victor", "Rhino"],
-          risk: "本周+11% · Rhino不急抢加",
+          risk: "横盘5日强于道指 · 跌无可跌",
+          tone: "bull",
+          liveNote: "Victor 12/14 & 12/16：SOXX 横盘抗跌且 12/16 重点分析，账户占 5%",
+          summary: "在道指连续走弱背景下，SOXX 连续横向抗跌，Victor 研判「希望是跌无可跌」，并列为 12/16 盘后重点追踪标的。",
+          levels: "Victor：横盘抗跌 · 仓位 5%"
+        },
+        {
+          ticker: "ISRG",
+          name: "直觉外科（Intuitive Surgical）",
+          blogger: "Rhino",
+          risk: "慢慢盘底 · 估值位置偏高",
           tone: "amber",
-          liveNote: "Rhino 12/18：虽在慢慢盘底，但估值与位置偏高，已有仓位不过分抢加",
-          summary: "本周费半大涨 +11%（5月来最佳单周，周五 12 跌 18 涨、MU 最差）；Victor 持仓 5%，Rhino 提示已有仓位不急（ASR 记「sRG」待核）。",
-          levels: "Rhino: 位置高不抢加 · 等盘底"
+          liveNote: "Rhino 12/18：慢慢在盘底，但估值太高、位置太高，已有仓位不急",
+          summary: "虽然图形处于慢慢盘底阶段，但估值与位置均偏高，Rhino 建议已有仓位就不急、不过分抢加（已由用户确认原稿「sRG」实为 ISRG）。",
+          levels: "Rhino: 已有仓位不急 · 不抢加"
         },
         {
           ticker: "NFLX",
@@ -2650,7 +2659,7 @@
         { source: "Rhino 12/18", raw: "摩根大通统计：6个月跌日45.5% / 夏普-1.24 / 涨+0.76% vs 跌-0.7%", action: "保留（标注存疑）", note: "引用机构统计数字与夏普比率，请对照原图核实口径" },
         { source: "Rhino 12/18", raw: "机构2027目标 7700–9000（摩根大通7700 / 某机构9000→8200 / 高盛8700）", action: "保留（标注存疑）", note: "机构名与具体目标点位来自复盘转述，请核原片" },
         { source: "Rhino 12/18", raw: "AVGO 416/419/465、GOOGL 325/308/298、NFLX 65.5→90+、TRV 358–383", action: "保留（标注存疑）", note: "个股技术价位（含 TSM 买入价与 MSFT 启明星形态）建议下单前核实原图" },
-        { source: "Rhino 12/18", raw: "SOXX / 半导体 ETF 原文 ASR 为「sRG」", action: "按语义标注 → SOXX/半导体ETF", note: "ASR 转写存疑「sRG」，请对照原片确认标的代码" }
+        { source: "Rhino 12/18", raw: "原稿 ASR 误写为「sRG / SOXX」", action: "已确认修正 → ISRG（直觉外科）", note: "用户已核实原视频实为 ISRG（慢慢盘底但估值/位置偏高，已有仓位不急抢加）" }
       ],
       victorPortfolio: {
         date: "2026-12-16",
