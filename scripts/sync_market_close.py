@@ -163,20 +163,24 @@ def main() -> int:
         f'vix: {js_val(new_row["vix"])}, note: {js_val(new_row["note"])} }}'
     )
 
-    # Replace existing row for latest_date or append before closing bracket of marketHistory
-    existing_pat = re.compile(rf'^\s*\{{ date: "{re.escape(latest_date)}",.*?\}},?$', re.MULTILINE)
-    if existing_pat.search(html):
-        html = existing_pat.sub(js_line, html, count=1)
+    # Replace existing row ONLY inside marketHistory array, or append before its closing bracket
+    hist_pat = re.compile(r'(marketHistory:\s*\[[\s\S]*?)(\n\s*\],)', re.MULTILINE)
+    m = hist_pat.search(html)
+    if not m:
+        print("Could not locate marketHistory array in index.html", file=sys.stderr)
+        return 1
+
+    hist_body = m.group(1)
+    existing_pat = re.compile(rf'^(\s*\{{ date: "{re.escape(latest_date)}",.*?\}})(,?)$', re.MULTILINE)
+    if existing_pat.search(hist_body):
+        hist_body = existing_pat.sub(lambda match: js_line + match.group(2), hist_body, count=1)
     else:
-        hist_pat = re.compile(r'(marketHistory:\s*\[[\s\S]*?)(\n\s*\],)', re.MULTILINE)
-        m = hist_pat.search(html)
-        if not m:
-            print("Could not locate marketHistory array in index.html", file=sys.stderr)
-            return 1
-        prefix = m.group(1).rstrip()
-        if not prefix.endswith(","):
-            prefix += ","
-        html = html[: m.start()] + prefix + "\n" + js_line + m.group(2) + html[m.end() :]
+        hist_body = hist_body.rstrip()
+        if not hist_body.endswith(","):
+            hist_body += ","
+        hist_body = hist_body + "\n" + js_line
+
+    html = html[: m.start()] + hist_body + m.group(2) + html[m.end() :]
 
     # Update meta timestamps (Beijing Time UTC+8)
     bjt_now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)
