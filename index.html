@@ -1517,7 +1517,7 @@
                 <h2 class="card-title">原文 ASR 数字与专名存疑核对表（A姐 + 猫姐 + Jin + Victor + Rhino）</h2>
                 <div class="card-sub">交易下单前建议对照原视频图表核实以下口述数字与关键位</div>
               </div>
-              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (43项)</button>
+              <button class="btn btn-sm" id="btnToggleAsr" onclick="toggleAsrTable()">展开核对表 (46项)</button>
             </div>
             <div class="table-wrap" id="asrTableWrap" style="display:none;">
               <table>
@@ -1674,8 +1674,8 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-19 12:30 BJT",
-        asOfDate: "2026-12-19",
+        updatedAt: "2026-12-20 17:20 BJT",
+        asOfDate: "2026-12-20",
         lastMarketDate: "2026-12-18",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
       },
@@ -1794,62 +1794,60 @@
           id: "fc-alpha-20261213-short",
           bloggerId: "alpha-jie",
           bloggerName: "A姐（美股Alpha姐）",
-          system: "SPY / QQQ 独立技术点位",
-          benchmark: "SPY",
+          system: "SPY 690双底 / 709–713回踩 / VIX 15–16对冲",
+          benchmark: "SPY / QQQ",
           horizon: "short",
-          horizonLabel: "短期 · 下周剧本 (12/14–12/18)",
-          publishedAt: "2026-12-13",
-          validFrom: "2026-12-14",
-          validUntil: "2026-12-18",
-          sourceUrl: "https://www.youtube.com/watch?v=BSyP0VProjE",
-          sourceLabel: "12/13 周日一周复盘（10分41秒）",
-          stanceScore: -68,
-          stanceLabel: "偏空 · 下跌中继",
-          triggerAlert: "12/15 跌破 690 至 $688.57，12/16 重返 $696.15（量能 64.1M 仍偏温和，待放量阳线确认）！",
-          title: "718.3~719.7 双重支撑失守，下周生死线看 SPY 690；失守大概率回补 660~670 缺口",
-          summary: "周四放量大阴跌破 718.3~719.7，周五缩量长上影小阳仅为空头回补，留 711.43~714.55 约 3 点空头缺口未补；放量下跌+缩量上涨更像下跌中继而非止跌。",
+          horizonLabel: "短期 · 690双底确认，圣诞二腿上看748–750 (12/19–12/31)",
+          publishedAt: "2026-12-19",
+          validFrom: "2026-12-19",
+          validUntil: "2026-12-31",
+          sourceUrl: "https://youtu.be/eNnqFtnCdkQ?si=nOf_0vqlls9H5-El",
+          sourceLabel: "12/19 周六一周复盘（8分31秒 · 双底确认）",
+          stanceScore: 32,
+          stanceLabel: "顺应双底 · 小仓右侧或等回踩",
+          triggerAlert: "12/18 SPY 放量(99.9M)收 $727.39：上周「补660缺口」剧本落空，SPY 在 690 做标准双底且放量上涨，A姐顺应走势改变短期看空 bias！",
+          title: "690 双底确认 + 周四周五放量上涨：改变短期看空 bias，圣诞二腿上看 12 月高点/748–750，回踩 709–713 更佳",
+          summary: "上周判断「守不住、补 660 缺口」落空——市场在 SPY 690 做出标准 double bottom 并于周四跳空高开、周五放量阳线。本次上涨与此前「缩量涨、放量跌」不同，结构更夯实，大概率迎来第二腿上涨与圣诞行情（大周期 lower low/lower high 下跌趋势未改）。追多可小仓位右侧或等回踩 709–713；现在无做空信号，做空先缓一缓、等 VIX 回到 15–16 再部署。",
           keyLevels: [
-            { label: "前双重支撑（已破）", value: "718.3~719.7", num: 719.0, type: "res", status: "已失守" },
-            { label: "3点空头缺口（未补）", value: "711.43~714.55", num: 713.0, type: "gap-res", status: "上方套牢压制" },
-            { label: "下周第一道生死线", value: "690.0", num: 690.0, type: "pivot", status: "12/15 刚跌破" },
-            { label: "下方小支撑带", value: "678~673", num: 675.5, type: "sup-weak", status: "较弱抵抗" },
-            { label: "4/8 缺口回补目标", value: "660~670", num: 665.0, type: "sup-major", status: "高概率回测(-15%回撤)" }
+            { label: "SPY 远端突破目标", value: "748~750", num: 749.0, type: "res", status: "先看 12 月初高点(~741)，再看 748–750" },
+            { label: "SPY 更好回踩接多区", value: "709~713", num: 711.0, type: "pivot", status: "或等 50% 回撤（但未必回得到）" },
+            { label: "SPY 已确认标准双底", value: "690.0", num: 690.0, type: "sup-major", status: "本周精准守住 · 放量上攻" },
+            { label: "QQQ / IWM / VIX 指标", value: "QQQ 707~712 · VIX 15~16", num: null, type: "sup-weak", status: "IWM 270~271.9 · VIX 15~16 再部署对冲" }
           ],
           scenarios: [
             {
-              id: "B",
-              name: "路径 B · 失守 690 回补 4/8 缺口（主剧本）",
+              id: "A",
+              name: "路径 A · 圣诞第二腿上涨 → 突破 12 月高点看 748–750（主剧本）",
               prob: 60,
-              tone: "bear",
-              trigger: "690 确认失守（12/15 已初步跌破至 ~688.57），无法迅速放量收复",
-              pathDesc: "下探 678~673 弱支撑后惯性走低，至少回补一半 4/8 缺口，回测 660~670 箱体（660 距上周五收盘约 -6.3%，对应高点回撤 15%）",
-              points: [688.57, 682, 676, 673, 667, 663]
+              tone: "bull",
+              trigger: "周四周五放量双底结构延续，VIX 保持 20 以下运行",
+              pathDesc: "走第二条腿上涨，先突破 12 月初高点（~741，ASR 口述 540 疑为 7140），强则上看 748–750",
+              points: [727.39, 732, 738, 742, 746, 750]
             },
             {
-              id: "A",
-              name: "路径 A · 收复 690 放量阳线止跌（反转/震荡）",
+              id: "B",
+              name: "路径 B · 温和回踩 709–713 接多区后再起第二腿（更稳买点）",
               prob: 25,
-              tone: "bull",
-              trigger: "快速重返 690 上方 + 出现「放量阳线收在高位」（参照 4 月 3/31 放量阳线标准）",
-              pathDesc: "确认短线筹码换手完成，进入低位箱体震荡或组织有效反弹，向上测试 705~711.43 缺口下沿",
-              points: [688.57, 693, 699, 703, 708, 711]
+              tone: "amber",
+              trigger: "短线获利盘回吐，指数回踩 709–713 区间或 50% 回撤位",
+              pathDesc: "A姐认为比直接追多更好的做多位置，企稳后再组织圣诞上攻",
+              points: [727.39, 720, 713, 711, 724, 736]
             },
             {
               id: "C",
-              name: "路径 C · 缩量弱反抽掠夺流动性（空头陷阱）",
+              name: "路径 C · 大周期压制提前显现 → 等 VIX 15–16 部署明年 1 月对冲",
               prob: 15,
-              tone: "amber",
-              trigger: "盘中或单日无量反抽至 698~705 区间，但量能萎缩、受阻于 711.43 缺口下方",
-              pathDesc: "空头借弱反抽往上掠夺流动性后再度砸盘，重回下行通道考验 678~673",
-              points: [688.57, 696, 703, 697, 688, 680]
+              tone: "bear",
+              trigger: "反弹遇阻后未能突破 12 月高点，且 VIX 跌入 15–16 红色箱体",
+              pathDesc: "大周期 lower high 结构仍在，待 VIX 降至 15–16 低位再低成本布局空头/对冲应对明年 1 月波动",
+              points: [727.39, 722, 715, 709, 702, 696]
             }
           ],
-          actionAdvice: "不鼓励做空，但做多必须极度谨慎：仅在关键位参与数日（不到一周）的短线反弹，做完回到空仓/小仓位；若持仓难受，应主动做好仓位管理。",
+          actionAdvice: "追多可选当前小仓位右侧，更稳是等回踩 709–713 再接；做空先缓一缓（日线逆趋势、无做空信号），等 VIX 回到 15–16 红色箱体再部署对冲。",
           bullets: [
-            "<strong>上周复盘：</strong>周一至周三在 713~719.7 勉强守住，周四放量大阴线直接跌破；周K线实体阴线仍大，下影线不长。",
-            "<strong>周五反弹成色存疑：</strong>周五最高 711.43 vs 周三最低 714.55，留 3 点空头缺口，周三抄底多头连 breakeven 都没摸到就被压回。",
-            "<strong>量能定性：</strong>近期呈现「红柱高（放量跌）、绿柱矮（缩量涨）」，前一波 7%~8% 反弹偏虚，明显弱于今年 4 月放量反转结构。",
-            "<strong>12/14–12/15 实盘印证：</strong>周一高点 711.64 精准受阻于缺口下沿后跌破 700；周二继续下行收 ~688.57，已触发 690 破位观察条件！"
+            "<strong>顺应市场修正 bias：</strong>上周补 660 缺口剧本落空后，A姐坦诚「只能顺应走势、改变短期看空 bias」，但强调大周期 lower low / lower high 下跌趋势仍未改变。",
+            "<strong>本次上涨性质不同：</strong>周四跳空高开 + 周五放量阳线（99.9M）+ 690 标准双底，彻底区别于此前「缩量上涨、放量下跌」的虚反弹。",
+            "<strong>VIX 对冲时机：</strong>VIX 已从高点回落至 17.39（跌破 20 助推上涨），但现买期权仍有 IV 损耗，等回到 <strong>15–16 红色箱体</strong> 才是更佳对冲部署位。"
           ]
         },
         {
@@ -2335,24 +2333,24 @@
       indexDivergence: [
         {
           name: "QQQ / 纳指 100",
-          status: "震荡偏空（相对稍强，非反转）",
-          tone: "amber",
-          latest: "QQQ $626.56 (-0.83%) · IXIC 23,106.43",
-          detail: "上周表现相对最好，但仍只是震荡偏空结构，并非右侧反转信号；12/14–12/15 亦同步回落。"
+          status: "结构最强 · 头肩底目标 707–712",
+          tone: "bull",
+          latest: "12/18 收 $677.90 (+1.57%) · IXIC 24,888.18",
+          detail: "A姐 12/19 指出 QQQ 结构比标普更强，未跌破 11 月底低点并形成头肩底，继续看多，下一目标 707–712 箱体；猫姐亦确认站上 675.49。"
         },
         {
           name: "道琼斯工业指数 (DJI)",
-          status: "明确下跌中继 · 无任何底信号",
-          tone: "bear",
-          latest: "47,713.51 (-1.62%) · 回吐2026涨幅",
-          detail: "没有任何左侧或右侧止跌信号；12/15 单日大跌 786 点，传统蓝筹与金融板块同步承压。"
+          status: "形成双底 · 同步修复",
+          tone: "amber",
+          latest: "12/18 收 49,574.63 · 4h底背离+低9",
+          detail: "A姐 12/19 确认道指已走出双底形态；Victor 12/16 亦观测到道指日线低9 + 4h底部背离。"
         },
         {
           name: "罗素 2000 (IWM)",
-          status: "明确下跌中继 · 领跌大盘",
-          tone: "bear",
-          latest: "12/15 IWM -1.67% · 周度跌幅居前",
-          detail: "小盘股对高利率与流动性收紧最为敏感，从道指与 IWM 形态看大盘仍有向下空间。"
+          status: "双底形成 · 先看 270–271.9",
+          tone: "amber",
+          latest: "A姐 12/19：双底结构同步形成",
+          detail: "A姐 12/19 指出 IWM 同样走出双底形态，先看 270–271.9 大支撑，站上去后再往下一步看。"
         }
       ],
       stocks: [
@@ -2361,26 +2359,26 @@
           name: "英伟达",
           blogger: "A姐",
           bloggers: ["A姐", "Jin", "Victor"],
-          risk: "A姐破位 · Victor周线低10+背离",
-          tone: "bear",
-          liveNote: "⚡ 12/15 实盘：-3.59% 收 $119.18 创年内新低 | Victor 12/14：周线低10+日线底部背离",
-          summary: "A姐 12/13 预警「处在随时要破位的边缘」，12/15 跌破创年内新低；而 Victor 12/14 观察到「周线低10 + 日线底部背离」，Jin 指出 ODM/无晶圆厂正垫资熬过但前端需求仍在。",
-          maoNote: "多方独立视角：A姐(技术破位警示) vs Victor(周线低10+日线底背离) vs Jin(9.9~10x估值/前端需求仍在)。",
-          levels: "A姐：破位警示 · Victor：周线低10底背离"
+          risk: "A姐破20日线看152→165",
+          tone: "bull",
+          liveNote: "A姐 12/19：顺利突破 20 日均线，中短线看多 → 下一目标 152 → 165",
+          summary: "A姐 12/19 最新观点转为中短线看多（20 日均线已突破，先看 152，突破再看 165）；呼应 Victor 周线低 10 + 日线底背离及 Jin 前端需求无虞。",
+          maoNote: "多方共振：A姐(破20日线看152→165) · Victor(周线低10+仓位10%) · Jin(9.9~10x估值)。",
+          levels: "A姐：152 → 165 · 20日线已破"
         },
         {
           ticker: "TSLA",
           name: "特斯拉",
           blogger: "A姐",
           bloggers: ["A姐", "猫姐"],
-          risk: "A姐第5次测下沿 · 猫姐部分止盈",
+          risk: "A姐守345看404~409 · 猫姐减仓",
           tone: "amber",
-          liveNote: "猫姐 12/18：趋势线上基本都是卖点，小幅左侧减仓、落袋周三抄底筹码",
-          summary: "A姐 12/13 警示 345~346 下沿连测 5 次（下看 270~282 / 213~230）；猫姐 12/18 提示强趋势下多仓继续持有，但趋势线上可先落袋一部分周三抄底筹码。",
+          liveNote: "A姐 12/19：守住 345 看箱体 404–409 逐批止盈（破 345 回 270）",
+          summary: "A姐 12/19 明确箱体通道守住 345 才成立，箱体下沿接的可在 404–409 目标位逐批减仓止盈；猫姐 12/18 亦在趋势线小幅左侧落袋周三抄底筹码。",
           ladder: [
-            { label: "A姐箱体下沿(第5次测)", val: "345~346", pct: 90, color: "var(--amber)" },
-            { label: "A姐第一大支撑区", val: "270~282", pct: 55, color: "var(--cyan)" },
-            { label: "A姐深水大支撑区", val: "213~230", pct: 25, color: "var(--bear)" }
+            { label: "A姐箱体止盈目标", val: "404~409", pct: 92, color: "var(--bull)" },
+            { label: "A姐必守分水岭", val: "345", pct: 62, color: "var(--amber)" },
+            { label: "破345下方大支撑", val: "270", pct: 30, color: "var(--bear)" }
           ]
         },
         {
@@ -2549,14 +2547,15 @@
           ticker: "BTC",
           name: "比特币（Bitcoin）",
           blogger: "猫姐",
-          risk: "罕见三卖点警示 · 死守4万",
-          tone: "bear",
-          liveNote: "猫姐 12/18：连续三个卖点罕见警示！4万底线不可破，守44.9(音)可期突破",
-          summary: "罕见出现连续三个卖点（通常都是买点）；4 万是绝对底线不可跌破（跌破下方 3万/3万2 区间很薄弱），日线再确认买点更扎实，周末守住 44.9(音) 可期下周突破。",
+          bloggers: ["猫姐", "A姐"],
+          risk: "A姐4.2万双底看5.5万 · 猫姐警三卖点",
+          tone: "amber",
+          liveNote: "A姐 12/19：42,000 双底破 49,000 看 55k–57k | 猫姐 12/18：三卖点守 4 万",
+          summary: "罕见分歧对照：A姐看 42,000 双底后上攻，突破 10 日线 49,000 下看 55,000–57,000 大压力；猫姐则警示罕见连续三卖点、4 万是绝对底线不可破（周末守 44.9 音可期突破）。",
           ladder: [
-            { label: "周末守住突破位", val: "44.9k (音)", pct: 80, color: "var(--bull)" },
-            { label: "绝对生死底线", val: "40,000", pct: 52, color: "var(--bear)" },
-            { label: "破位薄弱支撑", val: "30k~32k", pct: 22, color: "var(--slate)" }
+            { label: "A姐大压力目标", val: "55k~57k", pct: 90, color: "var(--bull)" },
+            { label: "A姐10日均线突破", val: "49,000", pct: 65, color: "var(--cyan)" },
+            { label: "双底/生死底线", val: "40k~42k", pct: 35, color: "var(--bear)" }
           ]
         },
         {
@@ -2692,7 +2691,10 @@
         { source: "Rhino 12/18", raw: "AVGO 416/419/465、GOOGL 325/308/298、NFLX 65.5→90+、TRV 358–383", action: "保留（标注存疑）", note: "个股技术价位（含 TSM 买入价与 MSFT 启明星形态）建议下单前核实原图" },
         { source: "Rhino 12/18", raw: "原稿 ASR 误写为「sRG / SOXX」", action: "已确认修正 → ISRG（直觉外科）", note: "用户已核实原视频实为 ISRG（慢慢盘底但估值/位置偏高，已有仓位不急抢加）" },
         { source: "猫姐 12/18", raw: "BTC「周末守住 44.9（音）区间」", action: "保留原文（音译存疑）", note: "44.9 疑指 44.9k 或特定关键位，需对照原片确认" },
-        { source: "猫姐 12/18", raw: "Anthropic 11/19上市、260根30mK、此前83现提至136；INTC 45/65/80", action: "保留原文", note: "标的上市日期与技术点位以原片图表为准" }
+        { source: "猫姐 12/18", raw: "Anthropic 11/19上市、260根30mK、此前83现提至136；INTC 45/65/80", action: "保留原文", note: "标的上市日期与技术点位以原片图表为准" },
+        { source: "A姐 12/19", raw: "12月初高点口述「标普 540 附近」", action: "保留原音（明显ASR误听）", note: "结合实盘与上下文疑为 SPX 7140（或 SPY 740），请务必核对原片" },
+        { source: "A姐 12/19", raw: "QQQ 707–712 / IWM 270–271.9 / SPY 709–713 / 748–750 / NVDA 152→165", action: "保留原文", note: "口述技术目标与支撑区间，下单前请对照原片图表核实" },
+        { source: "A姐 12/19", raw: "「向ラ versison」「保罗塔尔」「检查指引」「成组」", action: "按语义推断 → 向下反转/波动/减仓止盈/守住", note: "faster-whisper 混杂音译词，以原视频上下文为准" }
       ],
       victorPortfolio: {
         date: "2026-12-16",
@@ -2738,7 +2740,7 @@
       showExpired: false,
       searchQuery: "",
       chartSymbol: "SPY",
-      highlightedScenario: "B",
+      highlightedScenario: "A",
       quickTab: "short",
       stockBloggerFilter: "all",
       starsAnimated: true
@@ -2995,7 +2997,7 @@
 
     function setChartSymbol(sym) {
       state.chartSymbol = sym;
-      if (sym === "SPY") state.highlightedScenario = "B";
+      if (sym === "SPY") state.highlightedScenario = "A";
       else if (sym === "SPX") state.highlightedScenario = "RA";
       else if (sym === "QQQ") state.highlightedScenario = "M-A";
       document.querySelectorAll("[data-sym]").forEach(b => b.classList.toggle("active", b.dataset.sym === sym));
@@ -3068,10 +3070,10 @@
             <span>⚡ 主锚高权重预警 · ${latest.date} 美股收盘</span>
             <span class="badge badge-bull">★ Rhino (总权重#1·最稳当) SPX 7250新锚 (缓冲 ${spxTo7250}%)</span>
             <span class="badge badge-amber">★ 猫姐 (总权重#2·短线最高) QQQ站上675.49(近满仓6-8成)</span>
-            <span class="badge ${spyAbove690 ? "badge-cyan" : "badge-bear"}">A姐 SPY $${fmtNum(latest.spy)} 放量返719上方</span>
+            <span class="badge badge-cyan">A姐 SPY $${fmtNum(latest.spy)} 690双底确认·转向看多二腿</span>
           </div>
           <div class="alert-banner-desc">
-            ${latest.date.slice(5)} 三巫日收官：SPX 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>，QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>总权重#1 Rhino</strong> 判「抬轿者正退场」，新锚 <strong>12/31 SPX 7250</strong>；② <strong>总权重#2·短线#1 猫姐</strong> 确认 QQQ 站上 <strong>675.49</strong> 启动圣诞行情（周三近满仓 6–8 成 + 极少空头保险），但两家均提示<strong>靠空头回补/被动买盘而非新买家</strong>——盯紧下周新买家数据与 <strong>SOXL 30</strong> 风向标！
+            ${latest.date.slice(5)} 三巫日收官：SPX 收 <strong>${fmtNum(latest.spx)} (${fmtPct(latest.spxChg)})</strong>，SPY 收 <strong>$${fmtNum(latest.spy)} (${fmtPct(latest.spyChg)})</strong>，QQQ 收 <strong>$${fmtNum(latest.qqq)} (${fmtPct(latest.qqqChg)})</strong>：① <strong>总权重#1 Rhino</strong> 判「抬轿者正退场」，盯 <strong>12/31 SPX 7250</strong>；② <strong>总权重#2·短线#1 猫姐</strong> 确认 QQQ 站上 <strong>675.49</strong> 近满仓 6–8 成（但警示纯空头回补无新买家，盯 <strong>SOXL 30</strong>）；③ <strong>A姐 12/19</strong> 认错修正偏空 bias，确认 <strong>690 双底+放量</strong> 迎圣诞二腿（回踩 709–713 更佳，VIX 15–16 再部署对冲）。
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;">
@@ -3133,8 +3135,8 @@
       if (sym === "SPY") {
         rows = histAll.map(d => ({ date: d.date, close: d.spy, o: d.spyO, h: d.spyH, l: d.spyL, chg: d.spyChg, vol: d.spyVol, note: d.note }));
         activeFc = state.data.forecasts.find(f => f.id === "fc-alpha-20261213-short");
-        tag.textContent = "SPY · A姐独立点位体系";
-        sub.textContent = "左侧为 SPY 真实日K线与成交量（红跌放量、绿涨缩量），右侧为 A姐 12/13 周末复盘三条推演路径";
+        tag.textContent = "SPY · A姐 12/19 双底确认体系";
+        sub.textContent = "左侧为 SPY 真实日K线与成交量，右侧为 A姐 12/19 周末复盘（690双底确认，圣诞二腿看 748–750 / 回踩 709–713）";
       } else if (sym === "SPX") {
         rows = histAll.filter(d => d.spx != null).map(d => ({ date: d.date, close: d.spx, chg: d.spxChg, vol: d.spyVol, note: d.note }));
         activeFc = state.data.forecasts.find(f => f.id === "fc-rhino-20261214-short");
@@ -3152,9 +3154,7 @@
       }
 
       const showScenarios = (sym === "SPY" || sym === "SPX" || sym === "QQQ") && !!activeFc;
-      const futureLabels = sym === "SPX"
-        ? ["12/21", "12/23", "12/26", "12/29", "12/31"]
-        : ["12/18(三巫)", "12/21", "12/22", "12/23", "12/24"];
+      const futureLabels = ["12/21", "12/23", "12/26", "12/29", "12/31"];
       const scenarios = showScenarios ? activeFc.scenarios : [];
 
       // Chart dimensions
@@ -3172,7 +3172,7 @@
       // Y range
       let vals = rows.flatMap(r => [r.close, r.h || r.close, r.l || r.close]);
       if (sym === "SPY") {
-        vals.push(658, 742);
+        vals.push(684, 755);
       } else if (sym === "SPX") {
         vals.push(6380, 7530);
       } else if (sym === "QQQ") {
@@ -3214,27 +3214,23 @@
         svg += `<text x="${splitX + 8}" y="${padT + 14}" fill="${sym === "QQQ" ? "#e6b463" : "#5bc0eb"}" font-size="10.5" font-weight="600">${futHeader}</text>`;
 
         if (sym === "SPY") {
-          // A姐 SPY Structural Zones
-          const gTop = yOf(714.55), gBot = yOf(711.43);
-          svg += `<rect x="${padL}" y="${gTop}" width="${plotW}" height="${Math.max(3, gBot - gTop)}" fill="rgba(236,109,118,0.22)"/>`;
-          svg += `<text x="${W - padR + 6}" y="${(gTop + gBot)/2 + 3.5}" fill="#ec6d76" font-size="9.5" font-family="ui-monospace,monospace">711.4~714.6 缺口</text>`;
+          // A姐 12/19 SPY Double-Bottom + Christmas 2nd-Leg Structural Zones
+          const tTop = yOf(750), tBot = yOf(748);
+          svg += `<rect x="${padL}" y="${tTop}" width="${plotW}" height="${Math.max(4, tBot - tTop)}" fill="rgba(54,201,155,0.16)" stroke="rgba(54,201,155,0.4)" stroke-dasharray="3 3" stroke-width="0.8"/>`;
+          svg += `<text x="${W - padR + 6}" y="${(tTop + tBot)/2 + 3.5}" fill="#36c99b" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">748~750 远端目标</text>`;
 
-          const sTop = yOf(719.7);
-          svg += `<line x1="${padL}" y1="${sTop}" x2="${W - padR}" y2="${sTop}" stroke="rgba(230,180,99,0.42)" stroke-dasharray="3 3" stroke-width="1"/>`;
-          svg += `<text x="${W - padR + 6}" y="${sTop + 3}" fill="#b3945f" font-size="9.5" font-family="ui-monospace,monospace">719.7 前支撑(破)</text>`;
+          const hTop = yOf(741.32);
+          svg += `<line x1="${padL}" y1="${hTop}" x2="${W - padR}" y2="${hTop}" stroke="rgba(91,192,235,0.5)" stroke-dasharray="3 3" stroke-width="1.1"/>`;
+          svg += `<text x="${W - padR + 6}" y="${hTop + 3.5}" fill="#5bc0eb" font-size="9.5" font-family="ui-monospace,monospace">741.3 12月初高点</text>`;
+
+          const mTop = yOf(713), mBot = yOf(709);
+          svg += `<rect x="${padL}" y="${mTop}" width="${plotW}" height="${Math.max(5, mBot - mTop)}" fill="rgba(230,180,99,0.16)" stroke="rgba(230,180,99,0.4)" stroke-dasharray="3 3" stroke-width="0.8"/>`;
+          svg += `<text x="${W - padR + 6}" y="${(mTop + mBot)/2 + 3.5}" fill="#e6b463" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">709~713 回踩接多</text>`;
 
           const y690 = yOf(690);
-          svg += `<line x1="${padL}" y1="${y690}" x2="${W - padR}" y2="${y690}" stroke="#ec6d76" stroke-dasharray="5 3" stroke-width="1.4"/>`;
-          svg += `<rect x="${W - padR + 5}" y="${y690 - 8}" width="84" height="16" rx="4" fill="rgba(236,109,118,0.20)" stroke="rgba(236,109,118,0.5)"/>`;
-          svg += `<text x="${W - padR + 47}" y="${y690 + 3.5}" text-anchor="middle" fill="#f7b3b8" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace">690 生死线</text>`;
-
-          const mTop = yOf(678), mBot = yOf(673);
-          svg += `<rect x="${padL}" y="${mTop}" width="${plotW}" height="${Math.max(4, mBot - mTop)}" fill="rgba(230,180,99,0.11)"/>`;
-          svg += `<text x="${W - padR + 6}" y="${(mTop + mBot)/2 + 3.5}" fill="#e6b463" font-size="9.5" font-family="ui-monospace,monospace">673~678 小支撑</text>`;
-
-          const bTop = yOf(670), bBot = yOf(660);
-          svg += `<rect x="${padL}" y="${bTop}" width="${plotW}" height="${Math.max(6, bBot - bTop)}" fill="rgba(91,192,235,0.13)" stroke="rgba(91,192,235,0.32)" stroke-dasharray="3 3" stroke-width="0.8"/>`;
-          svg += `<text x="${W - padR + 6}" y="${(bTop + bBot)/2 + 3.5}" fill="#5bc0eb" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">660~670 缺口区</text>`;
+          svg += `<line x1="${padL}" y1="${y690}" x2="${W - padR}" y2="${y690}" stroke="#36c99b" stroke-dasharray="5 3" stroke-width="1.4"/>`;
+          svg += `<rect x="${W - padR + 5}" y="${y690 - 8}" width="96" height="16" rx="4" fill="rgba(54,201,155,0.18)" stroke="rgba(54,201,155,0.55)"/>`;
+          svg += `<text x="${W - padR + 53}" y="${y690 + 3.5}" text-anchor="middle" fill="#8df0d0" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">690 标准双底</text>`;
         } else if (sym === "SPX") {
           // Rhino SPX 12/31 7250 Option Pin + CTA Levels
           const y7500 = yOf(7500);
@@ -3364,9 +3360,9 @@
       // Legend
       if (sym === "SPY") {
         legend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径B 破位回补660~670 (60%)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>路径A 收复690放量反转 (25%)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>路径C 缩量弱反抽陷阱 (15%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>路径A 圣诞第二腿→破12月高点看748~750 (60%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>路径B 温和回踩709~713更好接多点 (25%)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径C 大周期压制→VIX 15~16再布对冲 (15%)</span>
           <span class="legend-item" style="margin-left:auto;color:var(--text-3)">悬停 K 线查看当日收盘与事件</span>
         `;
       } else if (sym === "SPX") {
@@ -3507,7 +3503,7 @@
         const maoSpyDist = (((706.34 - latest.spy) / latest.spy) * 100);
         const el = document.getElementById("priceLadder");
         el.innerHTML = [
-          { tag: "A姐 · SPY 690", desc: `现 $${fmtNum(latest.spy)} · ${latest.spy >= 690 ? "重返690上方(放量冲719)" : "第一防线已失守"}`, badge: latest.spy >= 690 ? "暂收复" : "已跌破", cls: latest.spy >= 690 ? "badge-amber" : "badge-bear", dist: spyDist, breached: latest.spy < 690 },
+          { tag: "A姐 · SPY 690双底", desc: `现 $${fmtNum(latest.spy)} · 标准双底确认，回踩709~713更佳`, badge: "已确认双底", cls: "badge-bull", dist: spyDist, breached: false },
           { tag: "Rhino · SPX 7250", desc: `现 ${fmtNum(latest.spx)} · 12/31期权最大未平仓锚`, badge: latest.spx >= 7250 ? "稳在锚上" : "跌破预警", cls: latest.spx >= 7250 ? "badge-bull" : "badge-bear", dist: spxDist, breached: latest.spx < 7250 },
           { tag: "猫姐 · QQQ 640", desc: `现 $${fmtNum(latest.qqq)} · 动能线 / 收盘撤对冲线`, badge: "保持对冲", cls: "badge-amber", dist: qqqDist, breached: true },
           { tag: "猫姐 · SPY 706.34", desc: `现 $${fmtNum(latest.spy)} · 强势区间 / 反转必要点`, badge: "上方目标", cls: "badge-cyan", dist: maoSpyDist, breached: false }
@@ -3527,17 +3523,16 @@
         basePrice = latest.spy;
         titleEl.textContent = "关键价位阶梯尺 · A姐 (SPY)";
         subEl.textContent = `相对 ${latest.date.slice(5)} SPY 收盘价的实时偏离幅度（%）`;
-        badgeEl.className = latest.spy >= 690 ? "badge badge-amber" : "badge badge-bear";
-        badgeEl.textContent = latest.spy >= 690 ? "已重返 690 上方" : "SPY 690 已失守";
+        badgeEl.className = "badge badge-bull";
+        badgeEl.textContent = "690 双底确认 · 看二腿";
         levels = [
-          { price: 719.0, label: "718.3~719.7", desc: "上周双重支撑（已失守转强阻）", badge: "已破", cls: "badge-slate" },
-          { price: 713.0, label: "711.43~714.55", desc: "3点空头缺口（多头套牢压制）", badge: "未补缺口", cls: "badge-bear" },
-          { price: basePrice, label: fmtNum(basePrice), desc: `${latest.date.slice(5)} 美东最新收盘价（当前位置）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
-          { price: 690.0, label: "690.00", desc: "A姐下周第一道生死防线", badge: latest.spy >= 690 ? "暂收复·待放量" : "刚跌破", cls: latest.spy >= 690 ? "badge-amber" : "badge-bear", breached: latest.spy < 690 },
-          { price: 675.5, label: "678~673", desc: "690 失守后的小支撑缓冲带", badge: "弱支撑", cls: "badge-amber" },
-          { price: 665.0, label: "660~670", desc: "4/8 缺口区（660 = 高点回撤15%）", badge: "核心目标", cls: "badge-cyan" }
+          { price: 749.0, label: "748~750", desc: "圣诞第二腿远端目标（强则测试）", badge: "远端目标", cls: "badge-bull" },
+          { price: 741.32, label: "741.32", desc: "12月初高点参考（预计能够突破）", badge: "前高目标", cls: "badge-cyan" },
+          { price: basePrice, label: fmtNum(basePrice), desc: `${latest.date.slice(5)} 美东最新收盘（放量99.9M）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
+          { price: 711.0, label: "709~713", desc: "A姐认为更好的回踩接多点（或50%回撤）", badge: "回踩接多", cls: "badge-amber" },
+          { price: 690.0, label: "690.00", desc: "标准双底确认位（上周补660剧本已修正）", badge: "标准双底", cls: "badge-bull" }
         ];
-        calloutEl.innerHTML = `<strong style="color:var(--amber)">量价结构警报（A姐）：</strong>12/10 放量大阴（69.8M）跌破 718.3~719.7 双重支撑；12/11 缩量（61.2M）长上影小阳未补 711.43~714.55 缺口，性质偏向<strong>下跌中继</strong>。`;
+        calloutEl.innerHTML = `<strong style="color:var(--bull)">A姐 12/19 修正偏空 bias：</strong>市场在 690 做出标准双底且周四周五<strong>放量上涨</strong>（99.9M），预计有圣诞第二腿；现在无做空信号、做空先缓一缓，等 <strong>VIX 回到 15–16</strong> 再部署明年 1 月对冲。`;
       }
 
       const el = document.getElementById("priceLadder");
