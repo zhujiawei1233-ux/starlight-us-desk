@@ -83,15 +83,15 @@
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
 
-    /* Day Theme: 青瑶素月 (Qingyao Celadon Mist, Moon White, Ink Grey & Sand Gold) */
+    /* Day Theme: 青瑶素月 (Qingyao Celadon Mist, Moon White & Bright Tian-Gong Gold) */
     [data-eye="qingyao"] {
       --sky-top: #f3f6f5;
       --sky-mid: #ebf1ef;
       --sky-bot: #e1eae8;
 
-      --gold: #bc9b6c;
-      --gold-bright: #d9be92;
-      --ochre: #9e744b;
+      --gold: #d4aa57;
+      --gold-bright: #f5d684;
+      --ochre: #b58445;
       --jade: #7a9493;
 
       --surface: rgba(255, 255, 255, 0.86);
@@ -1214,9 +1214,106 @@
       .form-grid { grid-template-columns: 1fr; }
       .alert-banner .badge { white-space: normal; line-height: 1.35; }
     }
+
+    /* Celestial Day Clouds & Night Starfield Decor Layers */
+    .celestial-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .celestial-decor svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.45s ease;
+    }
+
+    .decor-day { opacity: 0; }
+    .decor-night { opacity: 1; }
+    [data-eye="qingyao"] .decor-day { opacity: 1; }
+    [data-eye="qingyao"] .decor-night { opacity: 0; }
   </style>
 </head>
 <body>
+  <div class="celestial-decor" aria-hidden="true">
+    <!-- Day: 天宫淡淡亮金色祥云与金轮弧线 -->
+    <svg class="decor-day" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <linearGradient id="brightGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFF5CC"/>
+          <stop offset="45%" stop-color="#F2C864"/>
+          <stop offset="100%" stop-color="#C99B42"/>
+        </linearGradient>
+        <linearGradient id="cloudFill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.28"/>
+          <stop offset="55%" stop-color="#F0C76A" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#7A9493" stop-opacity="0.02"/>
+        </linearGradient>
+        <radialGradient id="sunHalo" cx="85%" cy="12%" r="42%">
+          <stop offset="0%" stop-color="#FFE999" stop-opacity="0.30"/>
+          <stop offset="55%" stop-color="#F3D078" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#F3F6F5" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#sunHalo)"/>
+      <!-- 天宫金轮弧线 (右上) -->
+      <circle cx="1270" cy="110" r="240" stroke="url(#brightGold)" stroke-width="1.2" stroke-opacity="0.32" stroke-dasharray="6 4"/>
+      <circle cx="1270" cy="110" r="310" stroke="url(#brightGold)" stroke-width="0.9" stroke-opacity="0.22"/>
+      <!-- 右上淡淡亮金祥云 -->
+      <g opacity="0.58">
+        <path d="M1080 120 C1120 82, 1185 88, 1205 122 C1232 95, 1288 98, 1308 134 C1345 118, 1392 135, 1410 170 C1375 186, 1320 182, 1288 164 C1260 185, 1205 184, 1175 162 C1138 178, 1090 164, 1080 120 Z" fill="url(#cloudFill)" stroke="url(#brightGold)" stroke-width="1.25"/>
+        <path d="M1118 148 C1148 132, 1178 138, 1192 154 C1218 140, 1255 144, 1272 162" stroke="url(#brightGold)" stroke-width="1.1" stroke-opacity="0.72" stroke-linecap="round"/>
+        <path d="M1200 126 C1212 110, 1236 112, 1242 128 C1246 138, 1234 146, 1224 140" stroke="url(#brightGold)" stroke-width="1.1" stroke-opacity="0.68" stroke-linecap="round"/>
+      </g>
+      <!-- 左下角淡淡亮金祥云 -->
+      <g opacity="0.52">
+        <path d="M180 790 C220 748, 295 752, 322 786 C355 755, 420 760, 448 796 C495 776, 556 792, 578 832 C535 852, 472 848, 434 826 C398 852, 336 850, 298 826 C254 844, 198 832, 180 790 Z" fill="url(#cloudFill)" stroke="url(#brightGold)" stroke-width="1.25"/>
+        <path d="M225 816 C262 798, 298 804, 316 822 C348 806, 392 810, 412 830" stroke="url(#brightGold)" stroke-width="1.1" stroke-opacity="0.70" stroke-linecap="round"/>
+      </g>
+      <!-- 右下微云卷纹 -->
+      <g opacity="0.40">
+        <path d="M1120 760 C1160 726, 1225 732, 1248 762 C1282 738, 1340 744, 1364 778 C1392 768, 1422 778, 1440 800" stroke="url(#brightGold)" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M1160 784 C1195 768, 1230 772, 1248 790" stroke="url(#brightGold)" stroke-width="0.95" stroke-opacity="0.7" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <!-- Night: 玄金古玉 · 流光溢彩星辰与星轨 -->
+    <svg class="decor-night" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <linearGradient id="nightGoldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFE8A3" stop-opacity="0.55"/>
+          <stop offset="50%" stop-color="#7BE0D6" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#C8A65A" stop-opacity="0.08"/>
+        </linearGradient>
+        <radialGradient id="nebulaGold" cx="82%" cy="18%" r="45%">
+          <stop offset="0%" stop-color="#E8CFA0" stop-opacity="0.14"/>
+          <stop offset="45%" stop-color="#7BE0D6" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#10121C" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="nebulaJade" cx="22%" cy="82%" r="42%">
+          <stop offset="0%" stop-color="#945F44" stop-opacity="0.16"/>
+          <stop offset="50%" stop-color="#B9C2B3" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#10121C" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#nebulaGold)"/>
+      <rect width="1440" height="900" fill="url(#nebulaJade)"/>
+      <!-- 流光星轨 -->
+      <ellipse cx="960" cy="420" rx="520" ry="210" transform="rotate(-18 960 420)" stroke="url(#nightGoldArc)" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="5 5"/>
+      <ellipse cx="960" cy="420" rx="640" ry="270" transform="rotate(-18 960 420)" stroke="url(#nightGoldArc)" stroke-width="0.8" stroke-opacity="0.20"/>
+      <!-- 华丽四芒/八芒主星辰 -->
+      <g fill="#FFE8A3" opacity="0.72">
+        <path d="M1240 120 L1244 136 L1260 140 L1244 144 L1240 160 L1236 144 L1220 140 L1236 136 Z"/>
+        <path d="M360 190 L362.5 200 L372.5 202.5 L362.5 205 L360 215 L357.5 205 L347.5 202.5 L357.5 200 Z" fill="#82ECE1"/>
+        <path d="M1110 730 L1113 742 L1125 745 L1113 748 L1110 760 L1107 748 L1095 745 L1107 742 Z"/>
+        <path d="M460 760 L462 768 L470 770 L462 772 L460 780 L458 772 L450 770 L458 768 Z" fill="#E8A473"/>
+      </g>
+    </svg>
+  </div>
   <canvas id="starfield" aria-hidden="true"></canvas>
 
   <div class="app-shell">
@@ -1759,7 +1856,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-21 14:52 BJT",
+        updatedAt: "2026-12-21 15:02 BJT",
         asOfDate: "2026-12-20",
         lastMarketDate: "2026-12-18",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2922,19 +3019,21 @@
         canvas.style.height = h + "px";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.min(180, Math.max(85, Math.floor((w * h) / 10500)));
+        const count = Math.min(200, Math.max(95, Math.floor((w * h) / 9600)));
         stars = [];
         for (let i = 0; i < count; i++) {
-          const isBright = i % 14 === 0;
+          const isBright = i % 11 === 0;
+          const isSparkle = i % 23 === 0;
           stars.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: isBright ? (1.25 + Math.random() * 0.7) : (0.5 + Math.random() * 0.8),
-            baseA: isBright ? 0.64 : (0.18 + Math.random() * 0.34),
-            amp: isBright ? 0.28 : (0.12 + Math.random() * 0.18),
-            speed: 0.0005 + Math.random() * 0.0009,
+            r: isSparkle ? (1.8 + Math.random() * 0.9) : isBright ? (1.25 + Math.random() * 0.65) : (0.5 + Math.random() * 0.8),
+            baseA: isSparkle ? 0.78 : isBright ? 0.62 : (0.18 + Math.random() * 0.34),
+            amp: isSparkle ? 0.22 : isBright ? 0.28 : (0.12 + Math.random() * 0.18),
+            speed: 0.0005 + Math.random() * 0.001,
             phase: Math.random() * Math.PI * 2,
-            variant: i % 4
+            variant: i % 4,
+            isSparkle
           });
         }
         draw(performance.now());
@@ -2944,27 +3043,40 @@
         ctx.clearRect(0, 0, w, h);
         const isDay = document.documentElement.getAttribute("data-eye") === "qingyao";
         const nightTints = [
-          [232, 207, 160], // 流金
+          [255, 232, 163], // 亮流金
           [200, 166, 90],  // 贵金
-          [185, 194, 179], // 古玉
-          [148, 95, 68]    // 赭石金辉
+          [130, 236, 225], // 流光玉青
+          [232, 164, 115]  // 暖赭金辉
         ];
         const dayTints = [
-          [188, 155, 108], // 砂金
+          [255, 232, 148], // 亮金箔
+          [242, 200, 100], // 亮鎏金
           [122, 148, 147], // 青瑶
-          [214, 185, 140], // 浅砂金
-          [255, 255, 255]  // 月白珠光
+          [255, 255, 255]  // 天宫珠光
         ];
         const palette = isDay ? dayTints : nightTints;
         for (const s of stars) {
           const a = state.starsAnimated
-            ? Math.max(0.08, Math.min(0.88, s.baseA + Math.sin(t * s.speed + s.phase) * s.amp))
+            ? Math.max(0.08, Math.min(0.92, s.baseA + Math.sin(t * s.speed + s.phase) * s.amp))
             : s.baseA;
           const c = palette[s.variant];
-          ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(isDay ? a * 0.65 : a).toFixed(3)})`;
+          const alpha = isDay ? a * 0.72 : a;
+          ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
+
+          if (s.isSparkle) {
+            const ray = s.r * (isDay ? 2.6 : 3.4);
+            ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${(alpha * 0.55).toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(s.x - ray, s.y);
+            ctx.lineTo(s.x + ray, s.y);
+            ctx.moveTo(s.x, s.y - ray);
+            ctx.lineTo(s.x, s.y + ray);
+            ctx.stroke();
+          }
         }
         if (state.starsAnimated) {
           starRAF = requestAnimationFrame(draw);
