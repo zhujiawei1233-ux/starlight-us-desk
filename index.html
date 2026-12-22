@@ -1437,7 +1437,6 @@
                   <button class="pill-btn active" data-sym="SPY" onclick="setChartSymbol('SPY')">SPY (A姐·中短)</button>
                   <button class="pill-btn" data-sym="SPX" onclick="setChartSymbol('SPX')">SPX (Rhino·★总权重#1)</button>
                   <button class="pill-btn" data-sym="QQQ" onclick="setChartSymbol('QQQ')">QQQ (猫姐·★短线#1)</button>
-                  <button class="pill-btn" data-sym="MAO_SPY" onclick="setChartSymbol('MAO_SPY')">SPY (猫姐·10线图)</button>
                   <button class="pill-btn" data-sym="IXIC" onclick="setChartSymbol('IXIC')">IXIC 纳指综合</button>
                 </div>
               </div>
@@ -1505,6 +1504,18 @@
                 <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>VIX 恐慌指数（右轴）</span>
               </div>
             </div>
+          </div>
+
+          <!-- Mao-Jie Raw Key-Level Charts Archive (SPY & QQQ) -->
+          <div class="card" style="margin-top:18px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">📌 猫姐关键点位图（SPY &amp; QQQ 原图存档）</h2>
+                <div class="card-sub">原样保留猫姐 TradingView 实盘点位原图，每次投喂新图自动识别 SPY / QQQ 并覆盖旧图；点击图片可放大查看细节</div>
+              </div>
+              <span class="badge badge-amber" id="maoChartsBadge">SPY + QQQ · 最新原图</span>
+            </div>
+            <div class="grid-2" id="maoChartsMount"></div>
           </div>
         </section>
 
@@ -1743,6 +1754,19 @@
     </div>
   </div>
 
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="imgLightboxModal" onclick="if(event.target===this)closeImgLightbox()">
+    <div class="modal" role="dialog" aria-modal="true" style="max-width:1080px;width:95vw;padding:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong id="imgLightboxTitle" style="font-size:15px;color:var(--text);">猫姐关键点位原图</strong>
+        <button class="btn btn-sm" onclick="closeImgLightbox()">✕ 关闭</button>
+      </div>
+      <div style="text-align:center;background:rgba(0,0,0,0.28);border-radius:10px;padding:8px;overflow:auto;max-height:80vh;">
+        <img id="imgLightboxImg" src="" alt="猫姐关键点位原图" style="max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto;" />
+      </div>
+    </div>
+  </div>
+
   <!-- Add Forecast Modal -->
   <div class="modal-backdrop" id="addModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
@@ -1857,7 +1881,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-22 22:28 BJT",
+        updatedAt: "2026-12-22 23:12 BJT",
         asOfDate: "2026-12-22",
         lastMarketDate: "2026-12-21",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2231,20 +2255,20 @@
           benchmark: "QQQ / SOXL风向标",
           horizon: "short",
           horizonLabel: "短期 · 圣诞行情启动(站675.49)，盯新买家与SOXL 30 (12/18–12/26)",
-          publishedAt: "2026-12-18",
+          publishedAt: "2026-12-22",
           validFrom: "2026-12-14",
           validUntil: "2026-12-26",
           sourceUrl: "https://www.youtube.com/watch?v=WSPBZTf5FZs",
-          sourceLabel: "12/18 周末复盘（圣诞行情启动 · 仓位近满）",
-          stanceScore: 48,
+          sourceLabel: "12/22 盘后跟踪 + 12/18 周末复盘",
+          stanceScore: 52,
           stanceLabel: "近满仓6-8成 · 盯新买家",
-          triggerAlert: "12/21 QQQ 收 $677.99 稳在 675.49 上方，SPY 收 $731.48（盘中最高 733.45 精准受阻于猫姐 733.98 黄线）！同步收入猫姐 12/21 SPY 10 级关键点位图！",
-          title: "圣诞行情已启动（QQQ 站上 675.49 初步右侧）：周三近满仓 6–8 成+微对冲，但谨防纯空头回补无新买家顶多走一周",
-          summary: "QQQ 周二周三守住 628.17 第二道防线，周三系统近 20 个指标过关重仓出击加至约 6–8 成近满仓，随后从 640 直接跳空并于周五站上 675.49 启动圣诞行情（周一再确认一次成功概率大；SPY 尚在下降趋势待确认）。但猫姐反复警示「先别高兴太早」：周四周五强行情全是空头回补、暂无新买家数据；留极少量空头对冲当保险，并把 SOXL 30 设为下周散户风向标第一指标。",
+          triggerAlert: "12/22 猫姐最新：节前清淡无话可说，股指延续「空头回补」行情、趋势未改；「第二次回测性质不变」定性坚决不动，多仓盈利继续持有、对冲可撤但留一点无妨，新买家指标虽有变化但不足以发提示，估计要等 1 月份。",
+          title: "节前清淡趋势未改（仍属空头回补 · 非新买家）：第二次回测性质不变，多仓盈利持有、对冲可撤留一点，新买家提示等 1 月",
+          summary: "12/22 最新跟踪：节前清淡、无话可说，股指继续行情、趋势未改，推动力仍是「空头回补」而非新买家进场。猫姐强调「第二次回测性质不变」的定性坚决不动——多仓在盈利就继续持有，对冲可撤但留一点无妨；新买家指标虽有变化但仍不足以发提示，估计要等 1 月份。下周仍盯 SOXL 30 风向标，SPY / QQQ 最新点位原图已原样归档于首页下方。",
           keyLevels: [
             { label: "QQQ 圣诞启动 / 右侧初确线", value: "QQQ 675.49", num: 675.49, type: "sup-major", status: "12/21收$677.99稳站上方" },
-            { label: "SPY 猫姐 12/21 关键压力梯队", value: "733.98 / 748.62 / 759.57 / 768~773(红)", num: 733.98, type: "res", status: "12/21 最高 733.45 精准受阻 733.98" },
-            { label: "SPY 猫姐 12/21 关键支撑梯队", value: "724.00 / 722.06 / 706.34 / 696.37", num: 724.00, type: "sup-weak", status: "均已收复转支撑（706.34强势区）" },
+            { label: "QQQ 跳空起飞线", value: "QQQ 640.0", num: 640, type: "pivot", status: "640跳空上来 · 短期回补概率不大" },
+            { label: "QQQ 第二道防线（加仓锚）", value: "QQQ 628.17", num: 628.17, type: "sup-weak", status: "周二三精准守住 · 已加至近满仓" },
             { label: "下周第一风向标（必减红线）", value: "SOXL 30.0", num: null, type: "res", status: "跌破30必须减(不管有无半导体) · 右侧52.29" }
           ],
           scenarios: [
@@ -2278,11 +2302,11 @@
           ],
           actionAdvice: "周三已近满仓（6–8成）坚定持有，并在前低/下降趋势的 SPY 留极少量空头对冲当保险费（完全右侧再出）；下周把 SOXL 30 当第一指标（跌破必减），密切跟踪新买家数据决定能否拿进一月。",
           bullets: [
-            "<strong>为什么先别高兴太早：</strong>周四周五的强行情全是<strong>空头回补</strong>、目前还没有新买家数据；美股空头回补极其迅猛，短期利好，但要延续到一月份必须靠新买家介入。",
-            "<strong>仓位与保险费逻辑：</strong>个人近满仓约 <strong>6–8 成</strong>（周三近 20 个指标过关加满），因 SPY 尚在下降趋势且接近前低位置，留极少量空头对冲当保险（VIX 翻倍时可保护一小部分多仓）。",
+            "<strong>12/22 最新跟踪（节前清淡 · 定性不变）：</strong>节前清淡、无话可说，股指继续行情、趋势未改，仍是<strong>「空头回补」</strong>而非新买家进场。猫姐强调<strong>「第二次回测性质不变」</strong>的定性坚决不动——多仓在盈利就继续持有，对冲可撤但留一点无妨；新买家指标虽有变化但不足以发提示，估计要等 1 月份。",
+            "<strong>为什么先别高兴太早：</strong>美股空头回补极其迅猛，短期利好，但要延续到一月份必须靠新买家介入；若一直未见新买家，圣诞行情结束后 1 月仍防回调。",
+            "<strong>仓位与保险费逻辑：</strong>个人近满仓约 <strong>6–8 成</strong>（周三近 20 个指标过关加满），多仓盈利继续拿住，极少量空头对冲可撤也可留一点当保险。",
             "<strong>下周第一风向标 SOXL：</strong>虽三倍杠杆有技术扭曲，但本次是市场资金风向标——<strong>跌破 30 一定要减（不管有没有半导体）</strong>，严格右侧看 52.29。",
-            "<strong>12/21 SPY 10 级关键点位图：</strong>上方压力 <strong>733.98</strong>（12/21 最高 733.45 精准遇阻）、<strong>748.62</strong>、<strong>759.57</strong>、<strong>768.06 / 770.43 / 772.91（三红线强阻）</strong>；下方支撑 <strong>724.00 / 722.06 / 706.34 / 696.37</strong>，可在首页切换「SPY (猫姐·10线图)」查看完整实盘对照。",
-            "<strong>心法与复盘：</strong>周二恐慌时提示「抛售接近尾声、不以人的意志为转移」，一切以数据为依据、克服情绪；周末复盘全年收获与不足。"
+            "<strong>关键点位原图存档：</strong>猫姐最新 <strong>SPY / QQQ</strong> TradingView 关键点位原图已原样收入首页下方「猫姐关键点位图」专区（不做额外拆线解读，点击可放大）。"
           ]
         },
         {
@@ -2912,17 +2936,21 @@
           leveraged3x: "UPRO, UDOW, TQQQ, TNA"
         }
       },
-      maoSpyLevels: [
-        { price: 772.91, label: "772.91", lineColor: "bear", badge: "红线强阻顶", cls: "badge-bear", desc: "前高顶部三红线强阻上沿" },
-        { price: 770.43, label: "770.43", lineColor: "bear", badge: "红线强阻中", cls: "badge-bear", desc: "前高顶部三红线强阻中轨" },
-        { price: 768.06, label: "768.06", lineColor: "bear", badge: "红线强阻底", cls: "badge-bear", desc: "前高顶部三红线强阻下沿" },
-        { price: 759.57, label: "759.57", lineColor: "amber", badge: "黄线压力", cls: "badge-amber", desc: "11月中旬破位前重要黄线压力" },
-        { price: 748.62, label: "748.62", lineColor: "bull", badge: "绿线压力", cls: "badge-bull", desc: "波段上行中继关键绿线" },
-        { price: 733.98, label: "733.98", lineColor: "amber", badge: "黄线·刚遇阻", cls: "badge-amber", desc: "12/21 最高 $733.45 精准受阻于此线下方" },
-        { price: 724.00, label: "724.00", lineColor: "bull", badge: "绿线支撑", cls: "badge-bull", desc: "近期突破后转化的第一道绿线支撑" },
-        { price: 722.06, label: "722.06", lineColor: "amber", badge: "黄线支撑", cls: "badge-amber", desc: "紧邻 724 的黄线双支撑下沿" },
-        { price: 706.34, label: "706.34", lineColor: "amber", badge: "黄线·强势区", cls: "badge-cyan", desc: "12/14 以来强势区间分界线（已稳站上方）" },
-        { price: 696.37, label: "696.37", lineColor: "amber", badge: "黄线底防", cls: "badge-slate", desc: "12月中旬回测支撑防线" }
+      maoCharts: [
+        {
+          sym: "SPY",
+          title: "SPY · 猫姐关键点位原图",
+          src: "assets/mao-spy-levels.jpg?v=20261222",
+          updatedAt: "2026-12-21 收盘",
+          note: "SPDR S&P 500 ETF (1D · AMEX) · 收 $731.48 / Post $731.66"
+        },
+        {
+          sym: "QQQ",
+          title: "QQQ · 猫姐关键点位原图",
+          src: "assets/mao-qqq-levels.jpg?v=20261222",
+          updatedAt: "2026-12-21 收盘",
+          note: "Invesco QQQ Trust (1D · NASDAQ) · 收 $677.99 / Post $677.68"
+        }
       ]
     };
 
@@ -3320,6 +3348,7 @@
       renderPriceLadder();
       renderHorizonQuickCards();
       renderDualIndexChart();
+      renderMaoCharts();
       renderCompareView();
       renderTimelineView();
       renderMarketView();
@@ -3417,10 +3446,6 @@
         activeFc = state.data.forecasts.find(f => f.id === "fc-mao-20261214-short");
         tag.textContent = "QQQ · 猫姐 675.49 圣诞启动体系";
         sub.textContent = "左侧为 QQQ 官方常规时段收盘轨迹，右侧为猫姐 12/18 周末复盘：站上 675.49 初步右侧，6–8 成近满仓盯新买家数据";
-      } else if (sym === "MAO_SPY") {
-        rows = histAll.map(d => ({ date: d.date, close: d.spy, o: d.spyO, h: d.spyH, l: d.spyL, chg: d.spyChg, vol: d.spyVol, note: d.note }));
-        tag.textContent = "SPY · 猫姐 12/21 十级关键点位图";
-        sub.textContent = "左侧为 SPY 真实日K线与成交量，右侧标尺完整还原猫姐 12/21 TradingView 10根水平关键线（红阻/黄线/绿线）";
       } else {
         rows = histAll.filter(d => d.ixic != null).map(d => ({ date: d.date, close: d.ixic, chg: d.ixicChg, vol: d.spyVol, note: d.note }));
         tag.textContent = "IXIC · 纳斯达克综合指数";
@@ -3435,7 +3460,7 @@
       const pal = getChartPalette();
       const W = 840, H = 370;
       const padL = 54, padR = 124, padT = 22, padB = 34;
-      const volH = (sym === "SPY" || sym === "MAO_SPY") ? 56 : 0;
+      const volH = sym === "SPY" ? 56 : 0;
       const priceH = H - padT - padB - volH - (volH ? 12 : 0);
       const plotW = W - padL - padR;
 
@@ -3452,8 +3477,6 @@
         vals.push(6380, 7530);
       } else if (sym === "QQQ") {
         vals.push(606, 706);
-      } else if (sym === "MAO_SPY") {
-        vals.push(690, 778);
       }
       const minV = Math.min(...vals) * 0.994;
       const maxV = Math.max(...vals) * 1.005;
@@ -3547,32 +3570,8 @@
         }
       }
 
-      if (sym === "MAO_SPY" && Array.isArray(state.data.maoSpyLevels)) {
-        // Draw all 10 horizontal lines from 猫姐's 12/21 TradingView SPY chart
-        state.data.maoSpyLevels.forEach(lv => {
-          const ly = yOf(lv.price);
-          const col = lv.lineColor === "red" ? pal.bear : lv.lineColor === "green" ? pal.bull : pal.amber;
-          const op = lv.lineColor === "red" ? 0.72 : 0.78;
-          svg += `<line x1="${padL}" y1="${ly}" x2="${W - padR}" y2="${ly}" stroke="${col}" stroke-opacity="${op}" stroke-width="1.35"/>`;
-        });
-        // Non-overlapping right-side labels (grouping tight clusters 772.91/770.43/768.06 and 724.00/722.06)
-        const maoLabels = [
-          { price: 770.43, text: "772.9/770.4/768.1 三红阻", color: pal.bear, bold: true },
-          { price: 759.57, text: "759.57 黄线阻力", color: pal.amber },
-          { price: 748.62, text: "748.62 绿线阻力", color: pal.bull },
-          { price: 733.98, text: "733.98 日高受阻", color: pal.amber, bold: true },
-          { price: 723.03, text: "724.0绿 / 722.1黄", color: pal.bull },
-          { price: 706.34, text: "706.34 黄线支撑", color: pal.amber },
-          { price: 696.37, text: "696.37 黄线底线", color: pal.amber }
-        ];
-        maoLabels.forEach(lbl => {
-          const ly = yOf(lbl.price);
-          svg += `<text x="${W - padR + 6}" y="${ly + 3.5}" fill="${lbl.color}" font-size="9.2" font-weight="${lbl.bold ? "700" : "600"}" font-family="ui-monospace,monospace">${lbl.text}</text>`;
-        });
-      }
-
       // Historical price area + line or candlesticks
-      if (sym === "SPY" || sym === "MAO_SPY") {
+      if (sym === "SPY") {
         const candleW = Math.max(6, Math.min(13, (plotW / totalSlots) * 0.56));
         rows.forEach((r, i) => {
           const cx = xOf(i);
@@ -3680,13 +3679,6 @@
           <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>路径M-C 破675.49/SOXL破30→保险对冲保护 (15%)</span>
           <span class="legend-item" style="margin-left:auto;color:var(--amber)">近满仓 6–8 成 + 极少空头保险 · 盯 SOXL 30</span>
         `;
-      } else if (sym === "MAO_SPY") {
-        legend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bear)"></span>顶部三红阻：772.91 / 770.43 / 768.06</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--bull)"></span>绿线：748.62 · 724.00</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>黄线：759.57 · 733.98 · 722.06 · 706.34 · 696.37</span>
-          <span class="legend-item" style="margin-left:auto;color:var(--text-3)">12/21 收 $731.48 (Post $731.66)</span>
-        `;
       } else {
         legend.innerHTML = `<span class="legend-item"><span class="legend-swatch" style="background:var(--cyan)"></span>${sym} 官方收盘价轨迹</span><span class="legend-item" style="margin-left:auto;color:var(--text-3)">切换 SPY (A姐) / SPX (Rhino) / QQQ (猫姐) 查看多路径剧本</span>`;
       }
@@ -3723,22 +3715,6 @@
     function renderScenarioCards() {
       const sym = state.chartSymbol;
       const mount = document.getElementById("scenarioCards");
-      if (sym === "MAO_SPY") {
-        mount.style.gridTemplateColumns = "1fr";
-        mount.innerHTML = `
-          <div class="callout callout-amber" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div>
-              <strong>猫姐 12/21 SPY 十级点位图（TradingView 实盘标尺）：</strong>
-              12/21 SPY 收 <strong>$731.48 (+0.56%)</strong>，盘中最高 <strong>$733.45</strong> 精准受阻于 <strong>733.98</strong> 黄线下方。上方依次为 <strong>748.62(绿) → 759.57(黄) → 768.06/770.43/772.91(三红强阻)</strong>；下方支撑依次为 <strong>724.00(绿) → 722.06(黄) → 706.34(黄) → 696.37(黄)</strong>。
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0;">
-              <button class="btn btn-sm" onclick="setChartSymbol('QQQ')">切回 猫姐 QQQ 多路径</button>
-              <button class="btn btn-sm" onclick="setChartSymbol('SPY')">对比 A姐 SPY 体系</button>
-            </div>
-          </div>
-        `;
-        return;
-      }
       if (sym === "IXIC") {
         mount.style.gridTemplateColumns = "1fr";
         mount.innerHTML = `
@@ -3815,29 +3791,6 @@
           { price: 608.45, label: "$608.45", desc: "11/20 阶段急跌前低（极端保险底线）", badge: "前低参考", cls: "badge-slate" }
         ];
         calloutEl.innerHTML = `<strong style="color:var(--amber)">猫姐 12/18 核心警示：</strong>周三近 20 指标过关已加至 <strong>6–8 成近满仓</strong>，因 SPY 仍在下降趋势留<strong>极少量空头对冲当保险</strong>（完全右侧再出）；但周四周五全是<strong>空头回补</strong>、无新买家则顶多走一周！下周第一指标盯 <strong>SOXL 30</strong>（跌破必减）。`;
-      } else if (sym === "MAO_SPY") {
-        basePrice = latest.spy;
-        titleEl.textContent = "关键价位阶梯尺 · 猫姐 (SPY 10线图)";
-        subEl.textContent = `基于猫姐 12/21 TradingView 10线图 · 相对 ${latest.date.slice(5)} SPY 收盘价偏离（%）`;
-        badgeEl.className = "badge badge-amber";
-        badgeEl.textContent = `12/21 高 $${fmtNum(latest.spyH || basePrice)} 受阻 733.98`;
-        const maoLv = (state.data.maoSpyLevels || []).map(lv => ({
-          price: lv.price,
-          label: lv.label,
-          desc: lv.desc,
-          badge: lv.badge,
-          cls: lv.cls
-        }));
-        maoLv.push({
-          price: basePrice,
-          label: "$" + fmtNum(basePrice),
-          desc: `${latest.date.slice(5)} 美东收盘（日高 $${fmtNum(latest.spyH || basePrice)} · 盘后 $731.66）`,
-          badge: "当前现价",
-          cls: "badge-cyan",
-          isNow: true
-        });
-        levels = maoLv.sort((a, b) => b.price - a.price);
-        calloutEl.innerHTML = `<strong style="color:var(--amber)">猫姐 SPY 10线图隔离提示：</strong>本阶梯尺完整收录猫姐 12/21 TradingView 图表中的 <strong>10 根关键水平线</strong>（与 A姐 SPY 690/709~713/748~750 体系严格隔离）。当前 <strong>$731.48</strong> 贴近 <strong>733.98</strong> 黄线阻力，回踩先看 <strong>724.00 / 722.06</strong> 支撑区。`;
       } else if (sym === "IXIC") {
         // Show clean cross-blogger isolated boundary board when viewing IXIC
         titleEl.textContent = "三方独立标尺总览（严格分轨）";
@@ -3899,6 +3852,45 @@
           </div>
         `;
       }).join("");
+    }
+
+    function renderMaoCharts() {
+      const mount = document.getElementById("maoChartsMount");
+      if (!mount) return;
+      const charts = state.data.maoCharts || [];
+      mount.innerHTML = charts.map(c => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface-2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:13.5px;color:var(--text);">${c.title}</strong>
+              <div style="font-size:11.5px;color:var(--text-3);margin-top:2px;">${c.note}</div>
+            </div>
+            <span class="badge badge-cyan">${c.updatedAt}</span>
+          </div>
+          <div onclick="openImgLightbox('${c.src}','${c.title} (${c.updatedAt})')" style="cursor:zoom-in;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#0d1117;" title="点击放大查看原图">
+            <img src="${c.src}" alt="${c.title}" style="width:100%;height:auto;display:block;" loading="lazy" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:var(--text-3);">
+            <span>原图直存 · 不做额外解读</span>
+            <button class="btn btn-sm" onclick="openImgLightbox('${c.src}','${c.title} (${c.updatedAt})')">🔍 放大原图</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openImgLightbox(src, title) {
+      const modal = document.getElementById("imgLightboxModal");
+      const img = document.getElementById("imgLightboxImg");
+      const ttl = document.getElementById("imgLightboxTitle");
+      if (!modal || !img) return;
+      img.src = src;
+      if (ttl) ttl.textContent = title || "猫姐关键点位原图";
+      modal.classList.add("open");
+    }
+
+    function closeImgLightbox() {
+      const modal = document.getElementById("imgLightboxModal");
+      if (modal) modal.classList.remove("open");
     }
 
     function renderHorizonQuickCards() {
