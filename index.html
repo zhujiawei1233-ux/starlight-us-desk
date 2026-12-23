@@ -1881,7 +1881,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-23 06:27 BJT",
+        updatedAt: "2026-12-23 09:46 BJT",
         asOfDate: "2026-12-23",
         lastMarketDate: "2026-12-22",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2147,60 +2147,60 @@
           id: "fc-rhino-20261214-short",
           bloggerId: "rhino",
           bloggerName: "犀牛哥（Rhino）",
-          system: "SPX 7250 年末期权锚 + 抬轿者退场节奏",
-          benchmark: "SPX / CTA / 12-31 期权",
+          system: "SPX 7200情绪底 / 7300-7400震荡 / 7500 CTA追涨 + 被动资金节奏",
+          benchmark: "SPX / CTA / 被动再平衡",
           horizon: "short",
-          horizonLabel: "短期 · 12/31 7250期权锚与抬轿者退场 (12/18–12/31)",
-          publishedAt: "2026-12-18",
+          horizonLabel: "短期 · 守7200震荡 & 等12/31后真买盘 (12/22–2027.01初)",
+          publishedAt: "2026-12-22",
           validFrom: "2026-12-18",
-          validUntil: "2026-12-31",
+          validUntil: "2027-01-03",
           sourceUrl: "",
-          sourceLabel: "12/18 三巫日盘后复盘（SPX收7301 · 抬轿者退场）",
+          sourceLabel: "12/22 盘后更新 + 12/18 三巫日框架",
           stanceScore: 15,
-          stanceLabel: "7250上方有利 · 抬轿退场",
-          triggerAlert: "12/18 三巫日平稳收 7,301.33 (+1.46%)！Gamma 平仓已做完，新锚锁定 12/31 SPX 7250（最大未平仓）：守住有利挤压，跌破则买盘撤走！",
-          title: "三巫日后「抬轿者正退场」：12/31 最大未平仓锚定 SPX 7250，7500 上方才触发 CTA 大买单；平常心防穿插破位",
-          summary: "本周标普 +3%、纳指100 +5.7%、半导体 +11%，但剔除 AI 后标普基本持平且宽度很差（0 新高 vs 33 新低）。三巫日 gamma 平仓已做完、养老金再平衡随上涨递减、CTA 在 7164 小买但需过 7500 才发大买单。新核心锚在 12/31 最大未平仓 SPX 7250：在其上方越近月底越有利 gamma 挤压，跌破则对冲基金顺势做空。",
+          stanceLabel: "守7200即稳 · 观望真买盘",
+          triggerAlert: "12/22 Rhino 最新：当前买盘多为养老金/指数再平衡与上周五 Gamma 到期等「不得不买」资金，主动资金仍在观望；守住 7200 情绪不恶化（本周 7300–7400 混正常），7500 上方 CTA 才大追涨，真正买盘要等 12/31 后新年首日检验！",
+          title: "「不得不买」撑场、主动资金观望：本周守住 7200 即好（7300–7400 来回混正常），7500+ CTA 才追涨，真买盘等 12/31 后检验",
+          summary: "12/22 更新：基金这边没怎么动，当前上涨主要由养老金再平衡、指数再平衡、做市商 Gamma 上周五到期等「不得不买」的被动资金推动；可买可不买的主动资金位置尴尬、仍在观望。关键位看 SPX 7200（守住情绪不会恶化，守不住急转直下）与 7500（站上后 CTA 才会大幅追涨带来顺势借力）。本周在 7300–7400 来回混也属正常，要等 12/31 之后新年第一个交易日才看得出真正的买盘还进不进。",
           keyLevels: [
-            { label: "CTA 大买单触发线", value: "SPX 7500+", num: 7500, type: "res", status: "12月底前站上才可稳妥看大涨" },
-            { label: "12/31 期权最大未平仓锚", value: "SPX 7250", num: 7250, type: "pivot", status: "12/18收7,301 · 守住有利挤压" },
-            { label: "CTA 小买触发位", value: "SPX 7164", num: 7164, type: "sup-weak", status: "能量不足 · 距7500还差200点" },
-            { label: "本周宽度警报", value: "0新高 / 33新低", num: null, type: "res", status: "剔除AI后标普持平 · MU最差" }
+            { label: "CTA 大幅追涨线", value: "SPX 7500+", num: 7500, type: "res", status: "7500上方 CTA 才大幅追涨、顺势借力" },
+            { label: "本周正常震荡带", value: "SPX 7300–7400", num: 7350, type: "pivot", status: "本周在此区间来回混也正常" },
+            { label: "12/31 期权最大未平仓锚", value: "SPX 7250", num: 7250, type: "pivot", status: "越近月末越关键" },
+            { label: "情绪底线（本周关键）", value: "SPX 7200", num: 7200, type: "sup-major", status: "守住情绪不恶化，守不住急转直下" }
           ],
           scenarios: [
             {
               id: "RA",
-              name: "路径 R-A · 稳在 7250 上方 → 越近 12/31 越易受 Gamma 挤压上行（主剧本）",
+              name: "路径 R-A · 守住 7200 在 7300–7400 来回震荡 → 等新年首日检验真买盘（主剧本）",
               prob: 55,
               tone: "bull",
-              trigger: "12/18–12/31 维持在 SPX 7250 最大未平仓上方运行",
-              pathDesc: "越接近 12/31 越有利于 gamma 挤压带来被动推动力；若月底前能推至 7500 上方则可稳妥看涨",
-              points: [7301.33, 7325, 7350, 7390, 7430, 7475]
+              trigger: "本周维持在 SPX 7200 上方（7300–7400 区间震荡混完节前）",
+              pathDesc: "守住 7200 情绪就不恶化，本周能守住 7200 就很好；等待 12/31 后新年第一个交易日验证主动资金是否跟进",
+              points: [7318.07, 7345, 7320, 7365, 7350, 7380]
             },
             {
               id: "RB",
-              name: "路径 R-B · 围绕 7250 反复穿插破位与收回（高位拉锯）",
-              prob: 30,
+              name: "路径 R-B · 向上推过 7500 上方 → 触发 CTA 大幅追涨带来顺势借力",
+              prob: 25,
               tone: "amber",
-              trigger: "距 12/31 尚早且养老金买盘递减，7164~7330 区间双向测试",
-              pathDesc: "越临近月末 7250 点位越重要，中途穿插破位再收回属正常震荡，保持平常心不涨看更高、不跌看崩",
-              points: [7301.33, 7260, 7225, 7275, 7245, 7295]
+              trigger: "被动买盘叠加年末推升突破 SPX 7500 关口",
+              pathDesc: "站上 7500 上方后 CTA 才会大幅追涨，形成顺势借力行情",
+              points: [7318.07, 7375, 7425, 7470, 7505, 7525]
             },
             {
               id: "RC",
-              name: "路径 R-C · 有效跌破 7250 → 买盘撤走、对冲基金顺势做空",
-              prob: 15,
+              name: "路径 R-C · 失守 7200 情绪底线 → 情绪急转直下、买盘撤走",
+              prob: 20,
               tone: "bear",
-              trigger: "抬轿买盘枯竭且标普有效失守 7250 无法迅速收回",
-              pathDesc: "支撑买盘撤走，对冲基金逢高做空动机增强（顺势不逆势），回测 7164 及下方 7050~7100",
-              points: [7301.33, 7240, 7185, 7130, 7090, 7050]
+              trigger: "被动买盘退潮后有效跌破 SPX 7200",
+              pathDesc: "守不住 7200 则市场情绪急转直下，对冲基金顺势做空，下探 7164 及下方 7050~7100",
+              points: [7318.07, 7260, 7205, 7160, 7105, 7060]
             }
           ],
-          actionAdvice: "圣诞老人已提前送礼，保持平常心：不要涨了就看更高、跌了就看崩。紧盯 12/31 最大未平仓锚 SPX 7250（越近月末越重要），7250 上方顺势拿稳，跌破防对冲基金顺势做空。",
+          actionAdvice: "当前位置尴尬、主动资金观望，保持平常心：本周能在 7300–7400 震荡并守住 7200 就很好；不追高也不恐慌，等 12/31 之后新年第一个交易日看真买盘是否进场（过 7500 才有 CTA 顺势大买）。",
           bullets: [
-            "<strong>抬轿者退场三部曲：</strong>① <strong>三巫日 gamma 平仓</strong>已做完、已消失；② <strong>养老金再平衡</strong>随股市上涨递减（买股金额变少）；③ <strong>CTA</strong> 在 7164 仅小买，需再涨至 <strong>7500 上方</strong>才触发大买单。",
-            "<strong>宽度与体感真相：</strong>本周 0 新高 vs 33 新低，剔除 AI 后标普持平；摩根大通统计近 6 个月下跌日占比升至 45.5%、夏普 -1.24，但平均涨日 +0.76% 略高于跌日 -0.7%，亏损高度集中在三大跌日。",
-            "<strong>7250 期权锚机制：</strong>12/31 最大未平仓集中在 7250，在其上方越近月底越有利 gamma 挤压；跌破则买盘撤走、CTA/对冲基金顺势做空。"
+            "<strong>12/22 资金面真相：</strong>基金没怎么动；主要是<strong>养老金再平衡、指数再平衡、做市商 Gamma 上周五到期</strong>等「不得不买」的资金在买，可买可不买的主动资金仍在观望（位置尴尬）。",
+            "<strong>12/22 关键位（7200 &amp; 7500）：</strong>守住 <strong>7200</strong> 情绪不会恶化，守不住则急转直下；往上到 <strong>7500 上方</strong> CTA 才会大幅追涨、带来顺势借力。",
+            "<strong>节前与新年节奏：</strong>本周就在 <strong>7300–7400</strong> 来回混也正常，本周能守住 7200 就很好；真正看得出买盘还进不进，要等 <strong>12/31 之后、新年第一个交易日</strong>。"
           ]
         },
         {
@@ -3543,9 +3543,9 @@
           svg += `<rect x="${W - padR + 5}" y="${y7250 - 8}" width="108" height="16" rx="4" fill="${pal.bullFill}" stroke="${pal.bull}" stroke-opacity="0.6"/>`;
           svg += `<text x="${W - padR + 59}" y="${y7250 + 3.5}" text-anchor="middle" fill="${pal.bullText}" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">7250 12/31期权锚</text>`;
 
-          const y7164 = yOf(7164);
-          svg += `<line x1="${padL}" y1="${y7164}" x2="${W - padR}" y2="${y7164}" stroke="${pal.amber}" stroke-opacity="0.6" stroke-dasharray="3 3" stroke-width="1.1"/>`;
-          svg += `<text x="${W - padR + 6}" y="${y7164 + 4.5}" fill="${pal.amber}" font-size="9.2" font-family="ui-monospace,monospace">7164 CTA小买位</text>`;
+          const y7200 = yOf(7200);
+          svg += `<line x1="${padL}" y1="${y7200}" x2="${W - padR}" y2="${y7200}" stroke="${pal.amber}" stroke-opacity="0.75" stroke-dasharray="4 3" stroke-width="1.3"/>`;
+          svg += `<text x="${W - padR + 6}" y="${y7200 + 6}" fill="${pal.amber}" font-size="9.2" font-weight="700" font-family="ui-monospace,monospace">7200 情绪底线</text>`;
 
           const y6800 = yOf(6800);
           svg += `<line x1="${padL}" y1="${y6800}" x2="${W - padR}" y2="${y6800}" stroke="${pal.slate}" stroke-opacity="0.55" stroke-dasharray="3 3" stroke-width="1"/>`;
@@ -3612,7 +3612,7 @@
           const endX = xOf(lastIdx + sc.points.length - 1);
           const endY = yOf(sc.points[sc.points.length - 1]);
           svg += `<circle cx="${endX}" cy="${endY}" r="${isHl ? 4.5 : 3.2}" fill="${color}" opacity="${op}"/>`;
-          const labelY = endY - 8 < padT + 24 ? endY + 14 : endY - 8;
+          const labelY = endY - 8 < padT + 28 ? endY + 18 : endY - 8;
           svg += `<text x="${endX - 6}" y="${labelY}" text-anchor="end" fill="${color}" opacity="${isHl ? 1 : 0.82}" font-size="10.5" font-weight="700">路径${sc.id} (${sc.prob}%)</text>`;
         });
       }
@@ -3770,13 +3770,13 @@
         badgeEl.className = basePrice >= 7250 ? "badge badge-bull" : "badge badge-bear";
         badgeEl.textContent = basePrice >= 7250 ? `稳在 7250 锚上方 (${spxTo7250}%)` : `已跌破 7250 锚`;
         levels = [
-          { price: 7500, label: "7,500+", desc: "CTA 触发大买单线 / 月底站上可稳妥看大涨", badge: "CTA大买线", cls: "badge-bull" },
-          { price: basePrice, label: fmtNum(basePrice), desc: `${latest.date.slice(5)} 三巫日官方收盘（7250锚上方）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
-          { price: 7250, label: "7,250", desc: "12/31 标普期权最大未平仓锚（守住有利挤压）", badge: "月末核心锚", cls: "badge-bull", breached: basePrice < 7250 },
-          { price: 7164, label: "7,164", desc: "CTA 触发小买位置（能量有限，跌破防加速）", badge: "CTA小买位", cls: "badge-amber" },
-          { price: 6800, label: "6,800", desc: "12/18 前期三巫结算底线（已平稳度过）", badge: "已度过", cls: "badge-slate" }
+          { price: 7500, label: "7,500+", desc: "CTA 大幅追涨线（站上才带来顺势借力）", badge: "CTA大追涨", cls: "badge-bull" },
+          { price: basePrice, label: fmtNum(basePrice), desc: `${latest.date.slice(5)} 美股官方收盘（7300–7400 震荡区）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
+          { price: 7250, label: "7,250", desc: "12/31 标普期权最大未平仓锚", badge: "月末期权锚", cls: "badge-bull", breached: basePrice < 7250 },
+          { price: 7200, label: "7,200", desc: "12/22 情绪底线（守住不恶化，守不住急转直下）", badge: "情绪底线", cls: "badge-amber", breached: basePrice < 7200 },
+          { price: 7164, label: "7,164", desc: "CTA 小买参考位", badge: "CTA小买位", cls: "badge-slate" }
         ];
-        calloutEl.innerHTML = `<strong style="color:var(--bull)">抬轿者退场 &amp; 7250 锚（Rhino 12/18）：</strong>三巫日 gamma 平仓已做完，养老金再平衡随上涨递减，CTA 距 7500 大买还差 ~200 点；<strong>12/31 最大未平仓集中在 7250</strong>，越临近月末点位越关键（1月第2周起季节性/被动利好出尽）。`;
+        calloutEl.innerHTML = `<strong style="color:var(--bull)">12/22 Rhino 最新核心：</strong>主动资金仍在观望，主力是「不得不买」的养老金/指数再平衡与上周五 Gamma 到期资金；本周在 <strong>7300–7400</strong> 混属正常，<strong>守住 7200 就很好</strong>（守不住急转直下），真买盘要等 <strong>12/31 后新年首日</strong>检验。`;
       } else if (sym === "QQQ") {
         basePrice = latest.qqq;
         const qqqTo675 = (((basePrice - 675.49) / 675.49) * 100).toFixed(2);
