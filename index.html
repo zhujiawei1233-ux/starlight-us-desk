@@ -1434,9 +1434,9 @@
                   <div class="card-sub" id="chartSubText">左侧为真实日K线与成交量（红跌放量、绿涨缩量），右侧为下周多路径分叉推演</div>
                 </div>
                 <div class="pill-group">
-                  <button class="pill-btn active" data-sym="SPY" onclick="setChartSymbol('SPY')">SPY (A姐·中短)</button>
-                  <button class="pill-btn" data-sym="SPX" onclick="setChartSymbol('SPX')">SPX (Rhino·★总权重#1)</button>
+                  <button class="pill-btn active" data-sym="SPX" onclick="setChartSymbol('SPX')">SPX (Rhino·★总权重#1)</button>
                   <button class="pill-btn" data-sym="QQQ" onclick="setChartSymbol('QQQ')">QQQ (猫姐·★短线#1)</button>
+                  <button class="pill-btn" data-sym="SPY" onclick="setChartSymbol('SPY')">SPY (A姐·中短)</button>
                   <button class="pill-btn" data-sym="IXIC" onclick="setChartSymbol('IXIC')">IXIC 纳指综合</button>
                 </div>
               </div>
@@ -1881,7 +1881,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-23 09:46 BJT",
+        updatedAt: "2026-12-23 09:48 BJT",
         asOfDate: "2026-12-23",
         lastMarketDate: "2026-12-22",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2965,8 +2965,8 @@
       horizonFilter: "all",
       showExpired: false,
       searchQuery: "",
-      chartSymbol: "SPY",
-      highlightedScenario: "A",
+      chartSymbol: "SPX",
+      highlightedScenario: "RA",
       quickTab: "short",
       stockBloggerFilter: "all",
       starsAnimated: true
@@ -3722,9 +3722,9 @@
           <div class="callout callout-cyan" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
             <div><strong>IXIC 纳斯达克综合为客观对照曲线：</strong>目前三位已激活博主均未使用 IXIC 点位作为下单标尺，请点击右侧按钮切换至各自独立体系查看推演剧本。</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-sm" onclick="setChartSymbol('SPY')">A姐 · SPY</button>
               <button class="btn btn-sm" onclick="setChartSymbol('SPX')">Rhino · SPX</button>
               <button class="btn btn-sm" onclick="setChartSymbol('QQQ')">猫姐 · QQQ</button>
+              <button class="btn btn-sm" onclick="setChartSymbol('SPY')">A姐 · SPY</button>
             </div>
           </div>
         `;
