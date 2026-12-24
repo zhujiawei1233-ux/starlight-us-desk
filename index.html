@@ -1478,7 +1478,7 @@
                   <div class="pill-group" role="group" aria-label="周期筛选">
                     <button class="pill-btn active" data-qtab="short" onclick="setQuickTab('short')">短期(4)</button>
                     <button class="pill-btn" data-qtab="medium" onclick="setQuickTab('medium')">中期(5)</button>
-                    <button class="pill-btn" data-qtab="long" onclick="setQuickTab('long')">长期(2)</button>
+                    <button class="pill-btn" data-qtab="long" onclick="setQuickTab('long')">长期(3)</button>
                   </div>
                   <button class="btn btn-sm" onclick="switchView('compare')">完整对比 →</button>
                 </div>
@@ -1881,7 +1881,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-24 18:45 BJT",
+        updatedAt: "2026-12-24 18:46 BJT",
         asOfDate: "2026-12-24",
         lastMarketDate: "2026-12-23",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2254,61 +2254,60 @@
           id: "fc-mao-20261214-short",
           bloggerId: "mao-jie",
           bloggerName: "猫姐（XTrader猫姐美股）",
-          system: "QQQ 675.49 右侧初确 / 640跳空 / 628.17防线 + 近满仓留微对冲",
-          benchmark: "QQQ / SOXL风向标",
+          system: "QQQ/SPY 基本右侧 · 下周回测660不怕(周五665+) · 2027波段天堂",
+          benchmark: "QQQ / SPY",
           horizon: "short",
-          horizonLabel: "短期 · 圣诞行情启动(站675.49)，盯新买家与SOXL 30 (12/18–12/26)",
-          publishedAt: "2026-12-22",
+          horizonLabel: "短期 · 基本进入右侧，下周回测660不怕/周五665+ (12/24–2027.01初)",
+          publishedAt: "2026-12-24",
           validFrom: "2026-12-14",
-          validUntil: "2026-12-26",
+          validUntil: "2027-01-03",
           sourceUrl: "https://www.youtube.com/watch?v=WSPBZTf5FZs",
-          sourceLabel: "12/22 盘后跟踪 + 12/18 周末复盘",
-          stanceScore: 52,
-          stanceLabel: "近满仓6-8成 · 盯新买家",
-          triggerAlert: "12/22 猫姐最新：节前清淡无话可说，股指延续「空头回补」行情、趋势未改；「第二次回测性质不变」定性坚决不动，多仓盈利继续持有、对冲可撤但留一点无妨，新买家指标虽有变化但不足以发提示，估计要等 1 月份。",
-          title: "节前清淡趋势未改（仍属空头回补 · 非新买家）：第二次回测性质不变，多仓盈利持有、对冲可撤留一点，新买家提示等 1 月",
-          summary: "12/22 最新跟踪：节前清淡、无话可说，股指继续行情、趋势未改，推动力仍是「空头回补」而非新买家进场。猫姐强调「第二次回测性质不变」的定性坚决不动——多仓在盈利就继续持有，对冲可撤但留一点无妨；新买家指标虽有变化但仍不足以发提示，估计要等 1 月份。下周仍盯 SOXL 30 风向标，SPY / QQQ 最新点位原图已原样归档于首页下方。",
+          sourceLabel: "12/24 更新（QQQ/SPY 基本右侧 · 节前横着就行）",
+          stanceScore: 58,
+          stanceLabel: "基本右侧 · 横盘过节",
+          triggerAlert: "12/24 猫姐最新：QQQ / SPY 均已（基本）进入右侧（QQQ 稍提前），下周再回测也不怕，「最艰难的回测已经过了」！回测到 660 都可以，周五最好在 665 以上；这两天大佬放假、小弟值班，横着就行。",
+          title: "QQQ / SPY 均基本进入右侧（最艰难回测已过）：下周回测到 660 都可以，周五最好 665+，节前横着就行",
+          summary: "12/24 更新：QQQ 与 SPY 均已（基本）进入右侧，QQQ 比 SPY 稍提前；下周再回测也不怕，「最艰难的回测已经过了」。下周回测到 QQQ 660 都可以，周五最好在 665 以上。这两天没人认真参与（大佬放假、小弟值班），指数横着就行。",
           keyLevels: [
-            { label: "QQQ 圣诞启动 / 右侧初确线", value: "QQQ 675.49", num: 675.49, type: "sup-major", status: "12/21收$677.99稳站上方" },
-            { label: "QQQ 跳空起飞线", value: "QQQ 640.0", num: 640, type: "pivot", status: "640跳空上来 · 短期回补概率不大" },
-            { label: "QQQ 第二道防线（加仓锚）", value: "QQQ 628.17", num: 628.17, type: "sup-weak", status: "周二三精准守住 · 已加至近满仓" },
-            { label: "下周第一风向标（必减红线）", value: "SOXL 30.0", num: null, type: "res", status: "跌破30必须减(不管有无半导体) · 右侧52.29" }
+            { label: "QQQ 右侧参考线", value: "QQQ 675.49", num: 675.49, type: "sup-major", status: "12/23收$677.26 · 基本进入右侧" },
+            { label: "下周周五最好守住", value: "QQQ 665.0", num: 665, type: "pivot", status: "周五最好在 665 以上" },
+            { label: "下周回测容忍底线", value: "QQQ 660.0", num: 660, type: "sup-weak", status: "回测到 660 都可以 · 最艰难已过" },
+            { label: "此前第二道防线 / 风向标", value: "QQQ 628.17 / SOXL 30", num: 628.17, type: "sup-weak", status: "12/18 628.17确认底部 · SOXL 30风向标" }
           ],
           scenarios: [
             {
               id: "M-A",
-              name: "路径 M-A · 周一再确认右侧 + 新买家进场 → 圣诞行情延续至新年（主剧本）",
-              prob: 55,
+              name: "路径 M-A · 节前横盘稳住 → 下周守在 665 以上延续右侧（主剧本）",
+              prob: 60,
               tone: "bull",
-              trigger: "QQQ 站稳 675.49、SOXL 守住 30，下周数据确认增量新买家开始介入",
-              pathDesc: "6–8 成近满仓坚定持有第二腿回测行情，待 SPY 同步确认完全右侧后再出掉极少量保险空头对冲",
-              points: [677.90, 682, 687, 691, 696, 702]
+              trigger: "这两天大佬放假横盘整理，下周周五收盘稳在 QQQ 665 以上",
+              pathDesc: "QQQ / SPY 均已基本进入右侧，最艰难的回测已过，多仓盈利继续持有",
+              points: [677.26, 678, 680, 684, 688, 694]
             },
             {
               id: "M-B",
-              name: "路径 M-B · 仍无新买家（纯空头回补）→ 顶多走一周、节后回撤",
+              name: "路径 M-B · 下周温和回测至 660–665 后再企稳收回 665+",
               prob: 30,
               tone: "amber",
-              trigger: "下周继续走强但后台数据仍未见新买家，仅靠空头回补推升",
-              pathDesc: "猫姐警示：全是空头回补则顶多再走一周，圣诞行情结束就没了，一月份可能再来回调（做部分止盈如 TSLA）",
-              points: [677.90, 683, 686, 681, 674, 666]
+              trigger: "节后出现正常回测，下探 QQQ 660 附近承接",
+              pathDesc: "猫姐明确「下周再回测也不怕，回测到 660 都可以，周五最好在 665 以上」",
+              points: [677.26, 672, 665, 661, 666, 672]
             },
             {
               id: "M-C",
-              name: "路径 M-C · 跌破 675.49 或 SOXL 失守 30 → 保险对冲触发挤压保护",
-              prob: 15,
+              name: "路径 M-C · 意外跌破 660 → 回测 640 跳空起飞线",
+              prob: 10,
               tone: "bear",
-              trigger: "意外回补 640 跳空缺口，或三倍半导体风向标 SOXL 跌破 30",
-              pathDesc: "VIX 翻倍式飙升时极少量空头保险发挥保护作用，并严格执行「SOXL 跌破 30 一定要减」纪律",
-              points: [677.90, 670, 660, 650, 642, 634]
+              trigger: "突发利空导致有效失守 660 容忍线",
+              pathDesc: "回测 640 跳空支撑并观察保险对冲保护效果",
+              points: [677.26, 668, 658, 648, 642, 636]
             }
           ],
-          actionAdvice: "周三已近满仓（6–8成）坚定持有，并在前低/下降趋势的 SPY 留极少量空头对冲当保险费（完全右侧再出）；下周把 SOXL 30 当第一指标（跌破必减），密切跟踪新买家数据决定能否拿进一月。",
+          actionAdvice: "这两天没人认真参与（大佬放假、小弟值班），横着就行；QQQ/SPY 均已基本进入右侧，下周就算回测到 660 也不怕（最艰难的回测已过），盯住周五最好在 665 以上。",
           bullets: [
-            "<strong>12/22 最新跟踪（节前清淡 · 定性不变）：</strong>节前清淡、无话可说，股指继续行情、趋势未改，仍是<strong>「空头回补」</strong>而非新买家进场。猫姐强调<strong>「第二次回测性质不变」</strong>的定性坚决不动——多仓在盈利就继续持有，对冲可撤但留一点无妨；新买家指标虽有变化但不足以发提示，估计要等 1 月份。",
-            "<strong>为什么先别高兴太早：</strong>美股空头回补极其迅猛，短期利好，但要延续到一月份必须靠新买家介入；若一直未见新买家，圣诞行情结束后 1 月仍防回调。",
-            "<strong>仓位与保险费逻辑：</strong>个人近满仓约 <strong>6–8 成</strong>（周三近 20 个指标过关加满），多仓盈利继续拿住，极少量空头对冲可撤也可留一点当保险。",
-            "<strong>下周第一风向标 SOXL：</strong>虽三倍杠杆有技术扭曲，但本次是市场资金风向标——<strong>跌破 30 一定要减（不管有没有半导体）</strong>，严格右侧看 52.29。",
+            "<strong>12/24 右侧确认：</strong>QQQ / SPY 均已（基本）进入右侧，<strong>QQQ 比 SPY 稍提前</strong>。",
+            "<strong>下周回测边界：</strong>下周再回测也不怕，<strong>「最艰难的回测已经过了」</strong>——回测到 <strong>660</strong> 都可以，周五最好在 <strong>665 以上</strong>。",
+            "<strong>节前盘面状态：</strong>这两天没人认真参与（大佬放假、小弟值班），指数横着就行。",
             "<strong>关键点位原图存档：</strong>猫姐最新 <strong>SPY / QQQ</strong> TradingView 关键点位原图已原样收入首页下方「猫姐关键点位图」专区（不做额外拆线解读，点击可放大）。"
           ]
         },
@@ -2355,6 +2354,53 @@
           actionAdvice: "盯紧下周新买家数据，不因两天大涨情绪化追高；对已获利筹码（如特斯拉）可适度左侧落袋一部分，一切以数据为锚。",
           bullets: [
             "<strong>与 Rhino 跨年视角高度共振：</strong>Rhino 提示 1 月第 2 周起被动利好出尽，猫姐同步警示若无新买家，圣诞后一月可能再回调，两家短中线风控完美呼应。"
+          ]
+        },
+        {
+          id: "fc-mao-20261224-long",
+          bloggerId: "mao-jie",
+          bloggerName: "猫姐（XTrader猫姐美股）",
+          system: "2027 交易环境定调：波段天堂 vs 按年持有艰难",
+          benchmark: "美股 2027 全年格局",
+          horizon: "long",
+          horizonLabel: "长期 · 2027 初步定调：波段好做、长持艰难 (2027全年)",
+          publishedAt: "2026-12-24",
+          validFrom: "2026-12-24",
+          validUntil: "2027-12-31",
+          sourceUrl: "",
+          sourceLabel: "12/24 2027 初步定调",
+          stanceScore: 20,
+          stanceLabel: "2027波段天堂 · 慎纯长持",
+          triggerAlert: null,
+          title: "2027 初步定调：仍是跌宕起伏的一年——波段交易的天堂（比 2026 好做很多），按年持有更艰难（哪来哪去都有可能）",
+          summary: "猫姐对 2027 年给出初步定调：2027 年仍将是跌宕起伏的一年，但对不同风格差异极大——从波段交易角度看是「波段交易的天堂」（比 2026 年好做很多）；但若按年死拿持有，则会比 2026 年更艰难，可能持有一年没啥收益，甚至「哪来哪去都有可能」。",
+          keyLevels: [
+            { label: "波段交易维度", value: "波段天堂", num: null, type: "sup-major", status: "比 2026 年好做很多" },
+            { label: "按年持有维度", value: "哪来哪去都有可能", num: null, type: "res", status: "比 26 年更难 · 可能持有一年没啥收益" }
+          ],
+          scenarios: [
+            {
+              id: "ML1",
+              name: "波段交易视角：跌宕起伏提供充足高低切换空间",
+              prob: 70,
+              tone: "bull",
+              trigger: "维持波段纪律与关键位买卖节奏",
+              pathDesc: "大波动带来丰富波段机会，比 2026 年好做很多"
+            },
+            {
+              id: "ML2",
+              name: "按年死拿视角：震荡拉锯吞噬时间收益",
+              prob: 30,
+              tone: "amber",
+              trigger: "全年仅买入持有不做波段或风控",
+              pathDesc: "按年持有比 26 年更难，可能持有一年没啥收益，「哪来哪去都有可能」"
+            }
+          ],
+          actionAdvice: "2027 年重在波段交易与节奏把控，不宜只靠闭眼躺赢持有，注意「哪来哪去」的大幅拉锯风险。",
+          bullets: [
+            "<strong>2027 初步定调：</strong>仍是跌宕起伏的一年。",
+            "<strong>波段交易的天堂：</strong>从波段交易角度，比 2026 年好做很多。",
+            "<strong>按年持有更艰难：</strong>比 26 年更难，可能持有一年没啥收益，「哪来哪去都有可能」。"
           ]
         },
         {
@@ -3795,13 +3841,14 @@
         badgeEl.className = basePrice >= 675.49 ? "badge badge-bull" : "badge badge-amber";
         badgeEl.textContent = basePrice >= 675.49 ? `站上 675.49 (+${qqqTo675}%) · 圣诞启动` : `距 675.49 启动线`;
         levels = [
-          { price: basePrice, label: "$" + fmtNum(basePrice), desc: `${latest.date.slice(5)} QQQ 官方收盘（右侧初确 · 近满仓6-8成）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
-          { price: 675.49, label: "$675.49", desc: "猫姐圣诞行情启动线（周五已站上，周一再确认）", badge: basePrice >= 675.49 ? "已站上启动" : "待站上", cls: "badge-bull" },
-          { price: 640.0, label: "$640.00", desc: "跳空起飞线（短期回补概率不大）", badge: "跳空支撑", cls: "badge-amber" },
-          { price: 628.17, label: "$628.17", desc: "夏天公开第二道防线（周二三精准守住）", badge: "第二道防线", cls: "badge-cyan" },
-          { price: 608.45, label: "$608.45", desc: "11/20 阶段急跌前低（极端保险底线）", badge: "前低参考", cls: "badge-slate" }
+          { price: basePrice, label: "$" + fmtNum(basePrice), desc: `${latest.date.slice(5)} QQQ 官方收盘（基本进入右侧）`, badge: "当前现价", cls: "badge-cyan", isNow: true },
+          { price: 675.49, label: "$675.49", desc: "猫姐右侧参考线（站稳延续圣诞行情）", badge: basePrice >= 675.49 ? "已站上启动" : "待站上", cls: "badge-bull" },
+          { price: 665.0, label: "$665.00", desc: "下周周五最好守住位（周五最好在 665 以上）", badge: "周五守住线", cls: "badge-bull" },
+          { price: 660.0, label: "$660.00", desc: "下周回测容忍底线（回测到 660 都可以，最艰难已过）", badge: "回测容忍底", cls: "badge-amber" },
+          { price: 640.0, label: "$640.00", desc: "跳空起飞线（短期回补概率不大）", badge: "跳空支撑", cls: "badge-slate" },
+          { price: 628.17, label: "$628.17", desc: "夏天公开第二道防线（已完成底部确认）", badge: "第二道防线", cls: "badge-cyan" }
         ];
-        calloutEl.innerHTML = `<strong style="color:var(--amber)">猫姐 12/18 核心警示：</strong>周三近 20 指标过关已加至 <strong>6–8 成近满仓</strong>，因 SPY 仍在下降趋势留<strong>极少量空头对冲当保险</strong>（完全右侧再出）；但周四周五全是<strong>空头回补</strong>、无新买家则顶多走一周！下周第一指标盯 <strong>SOXL 30</strong>（跌破必减）。`;
+        calloutEl.innerHTML = `<strong style="color:var(--bull)">12/24 猫姐最新（基本右侧）：</strong>QQQ / SPY 均已（基本）进入右侧，QQQ 稍提前；下周再回测也不怕（「最艰难的回测已经过了」），<strong>回测到 660 都可以，周五最好在 665 以上</strong>。这两天大佬放假、小弟值班，横着就行。`;
       } else if (sym === "IXIC") {
         // Show clean cross-blogger isolated boundary board when viewing IXIC
         titleEl.textContent = "三方独立标尺总览（严格分轨）";
