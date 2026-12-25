@@ -1881,7 +1881,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-25 06:26 BJT",
+        updatedAt: "2026-12-25 11:04 BJT",
         asOfDate: "2026-12-25",
         lastMarketDate: "2026-12-24",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -2255,61 +2255,61 @@
           id: "fc-mao-20261214-short",
           bloggerId: "mao-jie",
           bloggerName: "猫姐（XTrader猫姐美股）",
-          system: "QQQ/SPY 基本右侧 · 下周回测660不怕(周五665+) · 2027波段天堂",
+          system: "QQQ 675.49 反转线 / 640牛熊线 + SPY 缠动30分钟区间套回测",
           benchmark: "QQQ / SPY",
           horizon: "short",
-          horizonLabel: "短期 · 基本进入右侧，下周回测660不怕/周五665+ (12/24–2027.01初)",
-          publishedAt: "2026-12-24",
+          horizonLabel: "短期 · QQQ站稳675.49趋势反转 & SPY 30分钟区间套回测 (12/25–2027.01初)",
+          publishedAt: "2026-12-25",
           validFrom: "2026-12-14",
           validUntil: "2027-01-03",
           sourceUrl: "https://www.youtube.com/watch?v=WSPBZTf5FZs",
-          sourceLabel: "12/24 更新（QQQ/SPY 基本右侧 · 节前横着就行）",
+          sourceLabel: "12/25 更新（反转线 675.49 与缠动指标区间套）",
           stanceScore: 58,
-          stanceLabel: "基本右侧 · 横盘过节",
-          triggerAlert: "12/24 猫姐最新：QQQ / SPY 均已（基本）进入右侧（QQQ 稍提前），下周再回测也不怕，「最艰难的回测已经过了」！回测到 660 都可以，周五最好在 665 以上；这两天大佬放假、小弟值班，横着就行。",
-          title: "QQQ / SPY 均基本进入右侧（最艰难回测已过）：下周回测到 660 都可以，周五最好 665+，节前横着就行",
-          summary: "12/24 更新：QQQ 与 SPY 均已（基本）进入右侧，QQQ 比 SPY 稍提前；下周再回测也不怕，「最艰难的回测已经过了」。下周回测到 QQQ 660 都可以，周五最好在 665 以上。这两天没人认真参与（大佬放假、小弟值班），指数横着就行。",
+          stanceLabel: "675.49反转 · 盯新买家",
+          triggerAlert: "12/25 猫姐最新：QQQ 突破并停留红线 675.49 上方（12/24 收 $680.84）= 趋势反转，640 牛熊分界线不变，但仍属空头回补，必须有新买家进场否则两三天就结束！SPY 周四突破偏下降通道橙黄线上沿（日线刚冒头），下周回测结合 30 分钟图区间套确认（日线3K预警/5K确认）。",
+          title: "QQQ 站稳红线 675.49 趋势反转（仍需新买家续命）；SPY 突破橙黄线上沿，下周 30 分钟区间套回测确认",
+          summary: "12/25 更新：QQQ 突破上周给的红线 675.49 且一直停留其上 = 趋势反转，下方 640 牛熊分界线不变；但当前仍属空头回补，要延续行情去测试前高、创新高必须有新买家进场，否则两三天、三四天就结束（下周重点监测新买家入场情况）。SPY 缠动买卖点指标周四突破偏下降通道橙黄线上沿、日线刚冒头，下周回测特别重要——结合 30 分钟图做区间套确认（日线三根 K 预警、五根 K 确认），回测不跌破则信号有效（指标以稳健性优先、牺牲前瞻性，口播信号方向存在歧义）。",
           keyLevels: [
-            { label: "QQQ 右侧参考线", value: "QQQ 675.49", num: 675.49, type: "sup-major", status: "12/23收$677.26 · 基本进入右侧" },
-            { label: "下周周五最好守住", value: "QQQ 665.0", num: 665, type: "pivot", status: "周五最好在 665 以上" },
-            { label: "下周回测容忍底线", value: "QQQ 660.0", num: 660, type: "sup-weak", status: "回测到 660 都可以 · 最艰难已过" },
-            { label: "此前第二道防线 / 风向标", value: "QQQ 628.17 / SOXL 30", num: 628.17, type: "sup-weak", status: "12/18 628.17确认底部 · SOXL 30风向标" }
+            { label: "QQQ 趋势反转红线", value: "QQQ 675.49", num: 675.49, type: "sup-major", status: "突破且一直停留其上 = 趋势反转 (12/24收$680.84)" },
+            { label: "下周周五守住 / 回测容忍", value: "QQQ 665 / 660", num: 665, type: "pivot", status: "12/24提：回测660都可以，周五最好665+" },
+            { label: "QQQ 牛熊分界线（不变）", value: "QQQ 640.0", num: 640, type: "sup-weak", status: "下方 640 牛熊分界线不变" },
+            { label: "SPY 缠动区间套确认", value: "30分钟图 + 日线3K/5K", num: null, type: "pivot", status: "周四突破橙黄线上沿 · 下周回测不跌破则有效" }
           ],
           scenarios: [
             {
               id: "M-A",
-              name: "路径 M-A · 节前横盘稳住 → 下周守在 665 以上延续右侧（主剧本）",
-              prob: 60,
+              name: "路径 M-A · QQQ 稳在 675.49 上方且新买家进场 + SPY 回测不破确认（主剧本）",
+              prob: 55,
               tone: "bull",
-              trigger: "这两天大佬放假横盘整理，下周周五收盘稳在 QQQ 665 以上",
-              pathDesc: "QQQ / SPY 均已基本进入右侧，最艰难的回测已过，多仓盈利继续持有",
-              points: [677.26, 678, 680, 684, 688, 694]
+              trigger: "下周监测到新买家入场，且 SPY 结合 30 分钟区间套回测不跌破",
+              pathDesc: "趋势反转信号全面确认，延续行情去测试前高、创新高",
+              points: [680.84, 683, 686, 691, 697, 704]
             },
             {
               id: "M-B",
-              name: "路径 M-B · 下周温和回测至 660–665 后再企稳收回 665+",
+              name: "路径 M-B · 仍无新买家（纯空头回补）→ 两三天/三四天后回测 660–665",
               prob: 30,
               tone: "amber",
-              trigger: "节后出现正常回测，下探 QQQ 660 附近承接",
-              pathDesc: "猫姐明确「下周再回测也不怕，回测到 660 都可以，周五最好在 665 以上」",
-              points: [677.26, 672, 665, 661, 666, 672]
+              trigger: "下周新买家依旧缺席，短线空头回补动能耗尽",
+              pathDesc: "回测到 QQQ 660–665 区间（最艰难回测已过，周五最好 665 以上）",
+              points: [680.84, 684, 676, 667, 663, 669]
             },
             {
               id: "M-C",
-              name: "路径 M-C · 意外跌破 660 → 回测 640 跳空起飞线",
-              prob: 10,
+              name: "路径 M-C · 回测跌破 675.49 且 SPY 区间套失效 → 下探 640 牛熊分界线",
+              prob: 15,
               tone: "bear",
-              trigger: "突发利空导致有效失守 660 容忍线",
-              pathDesc: "回测 640 跳空支撑并观察保险对冲保护效果",
-              points: [677.26, 668, 658, 648, 642, 636]
+              trigger: "下周回测跌破 660 并失守 SPY 橙黄线上沿",
+              pathDesc: "重新回测下方 640 牛熊分界线支撑",
+              points: [680.84, 673, 662, 652, 644, 638]
             }
           ],
-          actionAdvice: "这两天没人认真参与（大佬放假、小弟值班），横着就行；QQQ/SPY 均已基本进入右侧，下周就算回测到 660 也不怕（最艰难的回测已过），盯住周五最好在 665 以上。",
+          actionAdvice: "下周核心盯两件事：① QQQ 能否一直停留在 675.49 上方 + 新买家是否真正入场（否则纯空头回补两三天、三四天就结束）；② SPY 结合 30 分钟图做区间套确认（日线三根 K 预警、五根 K 确认），回测不跌破则信号有效。",
           bullets: [
-            "<strong>12/24 右侧确认：</strong>QQQ / SPY 均已（基本）进入右侧，<strong>QQQ 比 SPY 稍提前</strong>。",
-            "<strong>下周回测边界：</strong>下周再回测也不怕，<strong>「最艰难的回测已经过了」</strong>——回测到 <strong>660</strong> 都可以，周五最好在 <strong>665 以上</strong>。",
-            "<strong>节前盘面状态：</strong>这两天没人认真参与（大佬放假、小弟值班），指数横着就行。",
-            "<strong>关键点位原图存档：</strong>猫姐最新 <strong>SPY / QQQ</strong> TradingView 关键点位原图已原样收入首页下方「猫姐关键点位图」专区（不做额外拆线解读，点击可放大）。"
+            "<strong>QQQ 反转线与新买家条件（12/25）：</strong>上周给的<strong>红线 675.49</strong> 突破且一直停留其上 = <strong>趋势反转</strong>；下方 <strong>640 牛熊分界线不变</strong>。但当前仍属<strong>空头回补</strong>，要延续行情去测试前高、创新高，<strong>必须有新买家进场</strong>，否则两三天、三四天就结束（下周重点监测新买家入场情况）。",
+            "<strong>SPY 缠动买卖点指标（12/25）：</strong>周四突破偏下降通道的橙黄线上沿，日线刚冒头。下周<strong>回测</strong>特别重要——结合 <strong>30 分钟图</strong>做区间套确认（<strong>日线三根 K 预警、五根 K 确认</strong>），回测不跌破则信号有效；指标以稳健性优先、牺牲前瞻性（口播信号方向存在歧义，见存疑表）。",
+            "<strong>下周回测边界（12/24）：</strong>最艰难的回测已经过了，下周回测到 660 都可以，周五最好在 665 以上。",
+            "<strong>关键点位原图存档：</strong>猫姐最新 <strong>SPY / QQQ</strong> TradingView 关键点位原图已原样收入首页下方「猫姐关键点位图」专区（点击可放大）。"
           ]
         },
         {
@@ -3849,7 +3849,7 @@
           { price: 640.0, label: "$640.00", desc: "跳空起飞线（短期回补概率不大）", badge: "跳空支撑", cls: "badge-slate" },
           { price: 628.17, label: "$628.17", desc: "夏天公开第二道防线（已完成底部确认）", badge: "第二道防线", cls: "badge-cyan" }
         ];
-        calloutEl.innerHTML = `<strong style="color:var(--bull)">12/24 猫姐最新（基本右侧）：</strong>QQQ / SPY 均已（基本）进入右侧，QQQ 稍提前；下周再回测也不怕（「最艰难的回测已经过了」），<strong>回测到 660 都可以，周五最好在 665 以上</strong>。这两天大佬放假、小弟值班，横着就行。`;
+        calloutEl.innerHTML = `<strong style="color:var(--bull)">12/25 猫姐最新（反转线 675.49 + 区间套）：</strong>QQQ 突破并停留在红线 <strong>675.49</strong> 上方 = <strong>趋势反转</strong>（640 牛熊线不变），但仍属空头回补，必须有<strong>新买家进场</strong>否则两三天就结束；SPY 突破橙黄线上沿，下周结合 <strong>30 分钟图区间套</strong>确认回测不跌破（日线3K预警/5K确认）。`;
       } else if (sym === "IXIC") {
         // Show clean cross-blogger isolated boundary board when viewing IXIC
         titleEl.textContent = "三方独立标尺总览（严格分轨）";
