@@ -343,6 +343,46 @@
       border: 1px solid var(--border);
     }
 
+    .nav-sublist {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin: 2px 0 4px 16px;
+      padding-left: 10px;
+      border-left: 1px dashed var(--border-strong);
+    }
+
+    .nav-subbtn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .nav-subbtn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .nav-subbtn.active {
+      background: linear-gradient(90deg, rgba(200, 166, 90, 0.16), rgba(185, 194, 179, 0.06));
+      border-color: var(--border-strong);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: inset 2px 0 0 var(--gold);
+    }
+
     .nav-btn.active .nav-count {
       color: var(--cyan);
       border-color: var(--cyan-border);
@@ -1369,6 +1409,12 @@
           <span class="nav-left">☰ 博主点位体系与归档</span>
           <span class="nav-count" id="cnt-bloggers">5</span>
         </button>
+        <div class="nav-sublist" aria-label="博主点位体系子目录">
+          <button class="nav-subbtn" data-view="victor-system" id="nav-victor-system" onclick="switchView('victor-system')">
+            <span>↳ Victor体系</span>
+            <span class="nav-count" style="font-size:10px;">长线</span>
+          </button>
+        </div>
       </nav>
 
       <div class="sidebar-footer">
@@ -1753,6 +1799,35 @@
 
           <div class="roster-grid" id="fullRosterGrid"></div>
         </section>
+
+        <!-- VIEW 7: SUB-PAGE - VICTOR SYSTEM (FULL PAGE, SINGLE SCROLLBAR) -->
+        <!-- VICTOR_SYSTEM_PAGE_START -->
+        <section class="view-section" id="view-victor-system">
+          <div class="page-header">
+            <div>
+              <h1>Victor 体系 · 长线投资与 9 序列量化框架</h1>
+              <p class="page-subtitle">独立完整页面（单滚动条）· 沿用璇玑点位观测台「玄金古玉 / 青瑶素月」双主题与卡片排版规范</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-cyan">长线投资 · 100% 仓位定力</span>
+              <button class="btn btn-sm" onclick="switchView('roster')">← 返回博主归档</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Victor 体系内容待接入区</h2>
+                <div class="card-sub">本页面预留给协作 Agent 直接编辑填充，支持使用现有 `.card`、`.grid-2`、`.table-wrap`、`.badge-*`、`.callout-*` 等统一组件与 CSS 变量</div>
+              </div>
+              <span class="badge badge-amber">待填充</span>
+            </div>
+            <div class="callout callout-cyan">
+              <strong>提示：</strong>点击左侧「↳ Victor体系」即可进入本完整页面（单滚动条，无小弹窗）。请将 Victor 体系的完整模块直接写入 <code>&lt;section class="view-section" id="view-victor-system"&gt;</code> 内。
+            </div>
+          </div>
+        </section>
+        <!-- VICTOR_SYSTEM_PAGE_END -->
       </main>
     </div>
   </div>
@@ -1884,7 +1959,7 @@
        ============================================================ */
     const INITIAL_DATA = {
       meta: {
-        updatedAt: "2026-12-31 06:28 BJT",
+        updatedAt: "2026-12-31 21:05 BJT",
         asOfDate: "2026-12-31",
         lastMarketDate: "2026-12-30",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
@@ -3325,8 +3400,9 @@
     function switchView(v) {
       state.view = v;
       document.querySelectorAll(".view-section").forEach(el => el.classList.toggle("active", el.id === "view-" + v));
-      document.querySelectorAll(".nav-btn").forEach(el => el.classList.toggle("active", el.dataset.view === v));
+      document.querySelectorAll(".nav-btn, .nav-subbtn").forEach(el => el.classList.toggle("active", el.dataset.view === v));
       document.getElementById("sidebar").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "instant" });
       renderAll();
     }
 
