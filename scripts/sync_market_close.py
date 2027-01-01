@@ -3,7 +3,7 @@
 Daily US Market Close Sync for Xuanji US Market Desk (璇玑点位观测台).
 Runs at 06:00 Beijing Time (22:00 UTC Mon–Fri) via GitHub Actions.
 Fetches official closing prices for SPX (^GSPC), SPY, IXIC (^IXIC), QQQ, DJI (^DJI), and VIX (^VIX),
-then updates INITIAL_DATA.marketHistory and INITIAL_DATA.meta inside index.html.
+then updates window.INITIAL_DATA.marketHistory and window.INITIAL_DATA.meta inside data.js.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX_HTML = ROOT / "index.html"
+DATA_JS = ROOT / "data.js"
 
 SYMBOLS = {
     "spx": "%5EGSPC",
@@ -101,7 +101,7 @@ def build_auto_note(
 
 
 def main() -> int:
-    html = INDEX_HTML.read_text(encoding="utf-8")
+    data_js = DATA_JS.read_text(encoding="utf-8")
 
     # Fetch all series
     series = {k: fetch_yahoo_daily(sym) for k, sym in SYMBOLS.items()}
@@ -165,9 +165,9 @@ def main() -> int:
 
     # Replace existing row ONLY inside marketHistory array, or append before its closing bracket
     hist_pat = re.compile(r'(marketHistory:\s*\[[\s\S]*?)(\n\s*\],)', re.MULTILINE)
-    m = hist_pat.search(html)
+    m = hist_pat.search(data_js)
     if not m:
-        print("Could not locate marketHistory array in index.html", file=sys.stderr)
+        print("Could not locate marketHistory array in data.js", file=sys.stderr)
         return 1
 
     hist_body = m.group(1)
@@ -180,18 +180,18 @@ def main() -> int:
             hist_body += ","
         hist_body = hist_body + "\n" + js_line
 
-    html = html[: m.start()] + hist_body + m.group(2) + html[m.end() :]
+    data_js = data_js[: m.start()] + hist_body + m.group(2) + data_js[m.end() :]
 
     # Update meta timestamps (Beijing Time UTC+8)
     bjt_now = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)
     updated_at = bjt_now.strftime("%Y-%m-%d %H:%M BJT")
     as_of = bjt_now.strftime("%Y-%m-%d")
 
-    html = re.sub(r'updatedAt:\s*"[^"]*"', f'updatedAt: "{updated_at}"', html, count=1)
-    html = re.sub(r'asOfDate:\s*"[^"]*"', f'asOfDate: "{as_of}"', html, count=1)
-    html = re.sub(r'lastMarketDate:\s*"[^"]*"', f'lastMarketDate: "{latest_date}"', html, count=1)
+    data_js = re.sub(r'updatedAt:\s*"[^"]*"', f'updatedAt: "{updated_at}"', data_js, count=1)
+    data_js = re.sub(r'asOfDate:\s*"[^"]*"', f'asOfDate: "{as_of}"', data_js, count=1)
+    data_js = re.sub(r'lastMarketDate:\s*"[^"]*"', f'lastMarketDate: "{latest_date}"', data_js, count=1)
 
-    INDEX_HTML.write_text(html, encoding="utf-8")
+    DATA_JS.write_text(data_js, encoding="utf-8")
     print(f"Synced {latest_date}: SPX={spx_c}, SPY={spy_c}, IXIC={ixic_c}, QQQ={qqq_c}, VIX={vix_c}")
     return 0
 
