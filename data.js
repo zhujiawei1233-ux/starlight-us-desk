@@ -2,8 +2,8 @@
 // 每日 06:00 BJT GitHub Actions 自动同步 marketHistory / updatedAt / asOfDate / lastMarketDate
 window.INITIAL_DATA = {
       meta: {
-        updatedAt: "2027-01-01 06:25 BJT",
-        asOfDate: "2027-01-01",
+        updatedAt: "2027-01-02 06:23 BJT",
+        asOfDate: "2027-01-02",
         lastMarketDate: "2026-12-31",
         scheduleNote: "每周二至周六 06:00 北京时间（对应美股周一至周五收盘）自动采集"
       },
@@ -122,7 +122,7 @@ window.INITIAL_DATA = {
         { date: "2026-12-28", spx: 7418.97, spxChg: -0.16, spy: 738.58, spyO: 736.55, spyH: 739.12, spyL: 734.78, spyChg: -0.22, spyVol: 37.38, ixic: 25090.63, ixicChg: -0.38, qqq: 678.67, qqqChg: -0.32, dji: 50481.92, vix: 15.43, note: "06:00 BJT 自动采集 (2026-12-28 收盘)；A姐: SPY 738.58 重返 690 上方；Rhino: SPX 7,418.97 守在 6800 上方；猫姐: QQQ 678.67 收复 640 撤对冲线；SPY -0.22%" },
         { date: "2026-12-29", spx: 7393.4, spxChg: -0.34, spy: 736.27, spyO: 737.67, spyH: 738.67, spyL: 734.55, spyChg: -0.31, spyVol: 32.44, ixic: 24936.33, ixicChg: -0.61, qqq: 674.72, qqqChg: -0.58, dji: 50455.94, vix: 15.55, note: "06:00 BJT 自动采集 (2026-12-29 收盘)；A姐: SPY 736.27 重返 690 上方；Rhino: SPX 7,393.40 守在 6800 上方；猫姐: QQQ 674.72 收复 640 撤对冲线；SPY -0.31%" },
         { date: "2026-12-30", spx: 7331.44, spxChg: -0.84, spy: 729.61, spyO: 736.42, spyH: 736.98, spyL: 726.93, spyChg: -0.9, spyVol: 49.91, ixic: 24729.82, ixicChg: -0.83, qqq: 669.63, qqqChg: -0.75, dji: 49962.51, vix: 16.82, note: "06:00 BJT 自动采集 (2026-12-30 收盘)；A姐: SPY 729.61 重返 690 上方；Rhino: SPX 7,331.44 守在 6800 上方；猫姐: QQQ 669.63 收复 640 撤对冲线；SPY -0.90%" },
-        { date: "2026-12-31", spx: 7265.61, spxChg: -0.9, spy: 723.41, spyO: 728.3, spyH: 729.18, spyL: 718.71, spyChg: -0.85, spyVol: 64.95, ixic: 24493.17, ixicChg: -0.96, qqq: 662.52, qqqChg: -1.06, dji: 49520.78, vix: 17.69, note: "06:00 BJT 自动采集 (2026-12-31 收盘)；A姐: SPY 723.41 重返 690 上方；Rhino: SPX 7,265.61 守在 6800 上方；猫姐: QQQ 662.52 收复 640 撤对冲线；SPY -0.85%" }
+        { date: "2026-12-31", spx: 7265.61, spxChg: -0.9, spy: 723.41, spyO: 728.3, spyH: 729.18, spyL: 718.71, spyChg: -0.85, spyVol: 65.46, ixic: 24493.17, ixicChg: -0.96, qqq: 662.52, qqqChg: -1.06, dji: 49520.78, vix: 17.69, note: "06:00 BJT 自动采集 (2026-12-31 收盘)；A姐: SPY 723.41 重返 690 上方；Rhino: SPX 7,265.61 守在 6800 上方；猫姐: QQQ 662.52 收复 640 撤对冲线；SPY -0.85%" }
       ],
       /* Structured Blogger Forecasts with Strict Horizon & Expiry */
       forecasts: [
